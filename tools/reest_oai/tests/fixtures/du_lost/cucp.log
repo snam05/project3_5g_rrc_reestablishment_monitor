@@ -1,0 +1,181 @@
+rfsim5g-oai-cucp  | 2026-12-02T14:04:19.637695360Z 2313.048030 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-12-02T14:04:20.682238476Z 2314.048061 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-12-02T14:04:21.637027378Z 2315.048097 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-12-02T14:04:22.636321061Z 2316.048053 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-12-02T14:04:23.636539944Z 2317.048044 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-12-02T14:04:24.636073101Z 2318.048021 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-12-02T14:04:25.637797824Z 2319.048311 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-12-02T14:04:26.636648652Z 2320.048021 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-12-02T14:04:27.637776566Z 2321.048026 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-12-02T14:04:28.637572591Z 2322.048019 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262611556Z 2322.673504 [F1AP]   D (F1AP_CU_task:109)              CU Task Received SCTP_DATA_IND for instance 0: sending SCTP message via assoc_id 0
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262627716Z 2322.673566 [F1AP]   E (f1ap_decode_pdu:108)           ----------------- ASN1 DECODER PRINT START----------------- 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262630196Z <F1AP-PDU>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262631996Z     <initiatingMessage>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262633716Z         <procedureCode>11</procedureCode>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262635636Z         <criticality><ignore/></criticality>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262637436Z         <value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262639116Z             <InitialULRRCMessageTransfer>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262640876Z                 <protocolIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262642676Z                     <InitialULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262644556Z                         <id>41</id>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262646476Z                         <criticality><reject/></criticality>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262648356Z                         <value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262650156Z                             <GNB-DU-UE-F1AP-ID>46426</GNB-DU-UE-F1AP-ID>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262652116Z                         </value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262653917Z                     </InitialULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262655757Z                     <InitialULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262657597Z                         <id>111</id>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262659717Z                         <criticality><reject/></criticality>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262661637Z                         <value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262663357Z                             <NRCGI>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262665157Z                                 <pLMN-Identity>02 F8 99</pLMN-Identity>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262667077Z                                 <nRCellIdentity>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262669197Z                                     000000000000101111000110000101001110
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262671357Z                                 </nRCellIdentity>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262673117Z                             </NRCGI>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262674917Z                         </value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262677037Z                     </InitialULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262678917Z                     <InitialULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262680677Z                         <id>95</id>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262691597Z                         <criticality><reject/></criticality>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262693877Z                         <value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262695597Z                             <C-RNTI>46426</C-RNTI>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262697517Z                         </value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262699237Z                     </InitialULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262700957Z                     <InitialULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262702797Z                         <id>50</id>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262704517Z                         <criticality><reject/></criticality>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262706357Z                         <value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262707997Z                             <RRCContainer>57 4A A0 05 AC 7C</RRCContainer>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262709957Z                         </value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262712117Z                     </InitialULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262713957Z                     <InitialULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262715717Z                         <id>128</id>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262717997Z                         <criticality><reject/></criticality>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262719837Z                         <value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262721557Z                             <DUtoCURRCContainer>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262723317Z                                 5C 00 B0 01 11 7A EC 70 10 61 F0 00 7C 02 02 68 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262725197Z                                 3C 08 00 04 12 49 81 95 00 01 FF FF 00 00 00 01 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262726957Z                                 0E E2 00 40 00 01 01 06 E2 88 40 00 10 02 C8 00 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262728797Z                                 00 90 53 09 1A A9 26 A0 00 08 01 01 00 02 00 34 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262730557Z                                 04 00 4E D9 24 60 3B 80 EC F1 35 79 A0 00 00 53 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262732397Z                                 42 00 40 00 4B 01 84 18 05 83 83 04 38 00 62 50 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262734157Z                                 38 20 00 42 BD E8 02 00 02 00 00 0C 80 02 80 00 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262735957Z                                 CA 82 80 31 10 05 40 00 00 00 00 50 80 20 00 05 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262737717Z                                 14 20 20 00 B1 80
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262739517Z                             </DUtoCURRCContainer>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262741277Z                         </value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262742997Z                     </InitialULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262744717Z                     <InitialULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262749277Z                         <id>78</id>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262751397Z                         <criticality><ignore/></criticality>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262753277Z                         <value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262754917Z                             <TransactionID>0</TransactionID>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262756797Z                         </value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262758437Z                     </InitialULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262760237Z                 </protocolIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262761877Z             </InitialULRRCMessageTransfer>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262763677Z         </value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262765277Z     </initiatingMessage>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262766997Z </F1AP-PDU>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262768597Z 2322.673597 [F1AP]   E (f1ap_decode_pdu:110)           ----------------- ASN1 DECODER PRINT END ----------------- 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262770517Z 2322.673598 [F1AP]   D (f1ap_handle_message:164)       Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262772317Z 2322.673681 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received F1AP_INITIAL_UL_RRC_MESSAGE for instance 0 from task TASK_CU_F1
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262774317Z 2322.673685 [NR_RRC] I (rrc_gNB_process_initial:2538)  Decoding CCCH: RNTI b55a, payload_size 6
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262776397Z 2322.673695 [NR_RRC] D (rrc_gNB_process_initial:2568)  Received RRCReestablishmentRequest on UL-CCCH-Message (UE RNTI b55a)
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262778437Z 2322.673698 [NR_RRC] I (rrc_handle_RRCReestabli:1546)  Reestablishment RNTI b55a req C-RNTI ba55 physCellId 0 cause Other Failure
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262780477Z 2322.673748 [NR_RRC] I (rrc_remove_ue_scells_fr:339)   Removing SCells from DU (assoc_id=14) for UE 1
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262782357Z 2322.673752 [NR_RRC] I (rrc_add_ue_serving_cell:303)   Adding new PCell (cell 12345678, assoc_id 14)
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262784157Z 2322.673755 [NR_RRC] I (rrc_gNB_generate_RRCRee:1248)  Reestablishment update key pci=0, earfcn_dl=641280
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262786037Z <DL-DCCH-Message>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262787717Z     <message>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262789357Z         <c1>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262790997Z             <rrcReestablishment>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262792677Z                 <rrc-TransactionIdentifier>2</rrc-TransactionIdentifier>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262794557Z                 <criticalExtensions>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262796237Z                     <rrcReestablishment>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262797917Z                         <nextHopChainingCount>0</nextHopChainingCount>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262799877Z                     </rrcReestablishment>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262801557Z                 </criticalExtensions>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262805597Z             </rrcReestablishment>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262807517Z         </c1>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262809477Z     </message>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262811157Z </DL-DCCH-Message>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262812797Z 2322.673777 [NR_RRC] D (do_RRCReestablishment:1100)    RRCReestablishment Encoded 13 bits (2 bytes)
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262814637Z 2322.673779 [NR_RRC] A (rrc_gNB_generate_RRCRee:1258)  Send RRCReestablishment [2 bytes] to RNTI b55a
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262816477Z 2322.673794 [NR_RRC] I (rrc_gNB_generate_RRCRee:1267)  Set PDCP security UE 1 RNTI b55a nea 0 nia 2 in RRCReestablishment
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262818397Z 2322.673797 [PDCP]   D (nr_pdcp_reestablishment:959)   UE 0001 re-establishment of SRB 1
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262820197Z 2322.673803 [PDCP]   I (nr_pdcp_reestablishment:961)   SRB 1 re-established
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262821957Z 2322.673805 [PDCP]   D (nr_pdcp_data_req_srb:801)      nr_pdcp_data_req_srb() called, size 2
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262823797Z 2322.673839 [F1AP]   D (F1AP_CU_task:109)              CU Task Received F1AP_DL_RRC_MESSAGE for instance 0: sending SCTP message via assoc_id 14
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.262825757Z 2322.673860 [F1AP]   D (CU_send_DL_RRC_MESSAGE_:62)    CU send DL_RRC_MESSAGE_TRANSFER 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404476138Z 2322.816517 [F1AP]   D (F1AP_CU_task:109)              CU Task Received SCTP_DATA_IND for instance 0: sending SCTP message via assoc_id 0
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404543138Z 2322.816575 [F1AP]   E (f1ap_decode_pdu:108)           ----------------- ASN1 DECODER PRINT START----------------- 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404547939Z <F1AP-PDU>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404550099Z     <initiatingMessage>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404551819Z         <procedureCode>13</procedureCode>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404553739Z         <criticality><ignore/></criticality>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404555659Z         <value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404557419Z             <ULRRCMessageTransfer>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404559139Z                 <protocolIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404560939Z                     <ULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404562739Z                         <id>40</id>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404564659Z                         <criticality><reject/></criticality>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404566659Z                         <value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404568539Z                             <GNB-CU-UE-F1AP-ID>1</GNB-CU-UE-F1AP-ID>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404592379Z                         </value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404597099Z                     </ULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404599019Z                     <ULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404617139Z                         <id>41</id>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404619379Z                         <criticality><reject/></criticality>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404621299Z                         <value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404622939Z                             <GNB-DU-UE-F1AP-ID>46426</GNB-DU-UE-F1AP-ID>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404624819Z                         </value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404626499Z                     </ULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404655859Z                     <ULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404660179Z                         <id>64</id>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404693979Z                         <criticality><reject/></criticality>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404696139Z                         <value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404697819Z                             <SRBID>1</SRBID>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404699619Z                         </value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404701379Z                     </ULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404703059Z                     <ULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404704859Z                         <id>50</id>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404706539Z                         <criticality><reject/></criticality>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404708459Z                         <value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404710099Z                             <RRCContainer>00 00 1C 00 21 36 3B 09</RRCContainer>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404712179Z                         </value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404714059Z                     </ULRRCMessageTransferIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404715859Z                 </protocolIEs>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404717579Z             </ULRRCMessageTransfer>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404719339Z         </value>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404720939Z     </initiatingMessage>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404736939Z </F1AP-PDU>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404740819Z 2322.816611 [F1AP]   E (f1ap_decode_pdu:110)           ----------------- ASN1 DECODER PRINT END ----------------- 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404742979Z 2322.816613 [F1AP]   D (f1ap_handle_message:164)       Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404744819Z 2322.816615 [F1AP]   D (CU_handle_UL_RRC_MESSAG:80)    CU_handle_UL_RRC_MESSAGE_TRANSFER 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404747379Z 2322.816619 [F1AP]   D (CU_handle_UL_RRC_MESSAG:106)   UL RRC MESSAGE for SRB 1 in DCCH 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404749419Z 2322.816620 [F1AP]   D (CU_handle_UL_RRC_MESSAG:116)   [UE 1] calling pdcp_data_ind for SRB 1 with size 8 (DCCH) 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404751339Z 2322.816739 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received F1AP_UL_RRC_MESSAGE for instance 0 from task TASK_PDCP_GNB
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404758219Z 2322.816749 [NR_RRC] D (rrc_gNB_decode_dcch:2414)      UE 1: Decoding DCCH 1 size 2
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404760379Z <UL-DCCH-Message>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404762019Z     <message>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404763699Z         <c1>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404765379Z             <rrcReestablishmentComplete>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404767099Z                 <rrc-TransactionIdentifier>2</rrc-TransactionIdentifier>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404768979Z                 <criticalExtensions>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404770659Z                     <rrcReestablishmentComplete>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404772379Z                     </rrcReestablishmentComplete>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404774099Z                 </criticalExtensions>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404775819Z             </rrcReestablishmentComplete>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404777499Z         </c1>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404779219Z     </message>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404780859Z </UL-DCCH-Message>
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404782619Z 2322.816765 [NR_RRC] A (rrc_gNB_decode_dcch:2516)      [UL] (cellID bc614e, UE ID 1 RNTI b55a) Received RRCReestablishmentComplete
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404784579Z 2322.816767 [NR_RRC] I (rrc_gNB_process_RRCRees:1315)  UE 1 Processing NR_RRCReestablishmentComplete from UE
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.404786579Z 2322.816783 [F1AP]   D (F1AP_CU_task:109)              CU Task Received F1AP_UE_CONTEXT_MODIFICATION_REQ for instance 0: sending SCTP message via assoc_id 14
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.405384182Z 2322.817443 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (SRB) 1 - rx_deliv = 1, rcvd_sn = 0 
+rfsim5g-oai-cucp  | 2026-12-02T14:04:29.636013568Z 2323.048029 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-12-02T14:04:30.638380077Z 2324.049437 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-12-02T14:04:31.636035644Z 2325.048031 [NR_RRC] D (rrc_gnb_task:3938)             RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER

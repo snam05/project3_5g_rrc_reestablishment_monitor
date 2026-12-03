@@ -1,0 +1,1124 @@
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.445994874Z 1216.856162 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 628
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.446005594Z 1216.856164 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.478197474Z 1216.890165 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 630
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.478199434Z 1216.890167 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.513435966Z 1216.925246 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 632
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.513438006Z 1216.925248 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.548518337Z 1216.960026 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 634
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.548520217Z 1216.960027 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.583373667Z 1216.994849 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 636
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.583375667Z 1216.994851 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.617977756Z 1217.029671 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 638
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.617979876Z 1217.029672 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.652982207Z 1217.064341 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 640
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.652984167Z 1217.064343 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.663632567Z 1217.071119 [NR_MAC] I (print_ue_mac_stats:99)         UE 0 RNTI 7635 stats sfn: 640.8, cumulated bad DCI 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.663658807Z     DL Chan: SSB 0 SINR 27.5 dB RSRP -52 dBm, RI 1 CQI: N/A
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.663661687Z     DL harq: 893/1/1/1 avg code rate 0.1, avg bit/symbol 2.0, avg per TB: (nb RBs 8.0, nb symbols 12.5)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.663663887Z     UL harq: 4836/0 avg code rate 0.3, avg bit/symbol 2.4, avg per TB: (nb RBs 8.3, nb symbols 10.2)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.686910213Z 1217.098058 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 642
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.686929493Z 1217.098059 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.720745620Z 1217.132739 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 644
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.720747660Z 1217.132740 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.755606950Z 1217.167630 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 646
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.755608910Z 1217.167631 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.790571080Z 1217.202541 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 648
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.790573720Z 1217.202542 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.828310141Z 1217.236648 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 650
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.828312981Z 1217.236649 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.858796815Z 1217.270809 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 652
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.858798695Z 1217.270810 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.893369224Z 1217.305336 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 654
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.893371104Z 1217.305337 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.927169830Z 1217.339175 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 656
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.927171710Z 1217.339177 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.962011241Z 1217.373182 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 658
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.962013241Z 1217.373183 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.996651450Z 1217.407975 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 660
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:03.996653410Z 1217.407977 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.031289019Z 1217.441829 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 662
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.031290939Z 1217.441830 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.065170505Z 1217.475379 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 664
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.065185105Z 1217.475380 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.098359709Z 1217.509633 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 666
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.098361749Z 1217.509634 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.133013318Z 1217.543517 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 668
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.133015278Z 1217.543519 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.165167278Z 1217.577163 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 670
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.165169318Z 1217.577165 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.199254765Z 1217.610726 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 672
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.199256925Z 1217.610727 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.233541773Z 1217.644977 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 674
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.233543773Z 1217.644979 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.267132858Z 1217.678854 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 676
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.267134818Z 1217.678856 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.302946312Z 1217.712744 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 678
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.302948232Z 1217.712746 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.335611233Z 1217.746327 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 680
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.335613273Z 1217.746330 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.374650139Z 1217.779889 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 682
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.374652139Z 1217.779890 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.401871680Z 1217.813523 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 684
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.401875360Z 1217.813524 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.435075804Z 1217.846972 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 686
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.435077804Z 1217.846974 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.469792813Z 1217.881194 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 688
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.469794853Z 1217.881195 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.506163229Z 1217.914656 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 690
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.506165189Z 1217.914658 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.536780223Z 1217.948242 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 692
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.536795463Z 1217.948245 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.570665509Z 1217.982662 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 694
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.570667469Z 1217.982663 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.605360319Z 1218.016495 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 696
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.605362239Z 1218.016497 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.638237721Z 1218.050206 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 698
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.638254601Z 1218.050207 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.672305568Z 1218.083769 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 700
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.672307688Z 1218.083770 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.705603452Z 1218.117582 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 702
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.705605612Z 1218.117583 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.739284858Z 1218.151143 [NR_RRC] D (rrc_ue_generate_measure:4106)  Generating MeasurementReport with 0 neighboring cells
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.739286858Z 1218.151158 [NR_RRC] I (do_nrMeasurementReport_:961)   MeasurementReport Encoded 53 bits (7 bytes)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.739314978Z 1218.151193 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 704
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.739316978Z 1218.151195 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.779400567Z 1218.185491 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 706
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.779403287Z 1218.185492 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.808431876Z 1218.220217 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 708
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.808433796Z 1218.220219 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.842632803Z 1218.254635 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 710
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.842635523Z 1218.254636 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.877938175Z 1218.289301 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 712
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.877940215Z 1218.289302 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.913657588Z 1218.323858 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 714
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.913659588Z 1218.323859 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.946426270Z 1218.358384 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 716
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.946428270Z 1218.358386 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.980271116Z 1218.392280 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 718
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:04.980274116Z 1218.392282 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.014615844Z 1218.426048 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 720
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.014617844Z 1218.426050 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.047461486Z 1218.459478 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 722
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.047463486Z 1218.459479 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.081757734Z 1218.493233 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 724
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.081759734Z 1218.493234 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.115108578Z 1218.527016 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 726
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.115110498Z 1218.527017 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.149033824Z 1218.561011 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 728
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.149035704Z 1218.561013 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.182747469Z 1218.594486 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 730
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.182749469Z 1218.594488 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.215869673Z 1218.627844 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 732
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.215871673Z 1218.627846 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.250327001Z 1218.661811 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 734
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.250335001Z 1218.661813 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.284581808Z 1218.696536 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 736
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.284600368Z 1218.696537 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.318793256Z 1218.730768 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 738
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.318795176Z 1218.730769 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.353122143Z 1218.765151 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 740
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.353124103Z 1218.765152 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.387219710Z 1218.799156 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 742
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.387222070Z 1218.799158 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.420964276Z 1218.832897 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 744
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.420966196Z 1218.832899 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.454825322Z 1218.866814 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 746
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.454827202Z 1218.866816 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.488958489Z 1218.900801 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 748
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.488960449Z 1218.900803 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.523006895Z 1218.934958 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 750
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.523009015Z 1218.934960 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.559325831Z 1218.969233 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 752
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.559343751Z 1218.969234 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.592258953Z 1219.003218 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 754
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.592260833Z 1219.003219 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.625712838Z 1219.037100 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 756
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.625714878Z 1219.037102 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.659487923Z 1219.071399 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 758
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.659508603Z 1219.071401 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.693392689Z 1219.105311 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 760
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.693394649Z 1219.105312 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.728477940Z 1219.138974 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 762
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.728483220Z 1219.138975 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.761091861Z 1219.172533 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 764
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.761093901Z 1219.172535 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.795472149Z 1219.206911 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 766
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.795474149Z 1219.206913 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.829254955Z 1219.241122 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 768
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.829256995Z 1219.241124 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.836038380Z 1219.248048 [NR_MAC] I (print_ue_mac_stats:99)         UE 0 RNTI 7635 stats sfn: 768.8, cumulated bad DCI 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.836068220Z     DL Chan: SSB 0 SINR 28.2 dB RSRP -52 dBm, RI 1 CQI: N/A
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.836071020Z     DL harq: 911/1/1/1 avg code rate 0.1, avg bit/symbol 2.0, avg per TB: (nb RBs 8.2, nb symbols 12.5)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.836072940Z     UL harq: 4905/0 avg code rate 0.3, avg bit/symbol 2.4, avg per TB: (nb RBs 8.5, nb symbols 10.1)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.873921001Z 1219.276610 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 770
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.873922961Z 1219.276612 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.900372979Z 1219.310506 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 772
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.900375059Z 1219.310508 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.932648620Z 1219.344635 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 774
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.932650660Z 1219.344637 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.967437469Z 1219.377892 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 776
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:05.967439429Z 1219.377894 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.001153874Z 1219.412055 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 778
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.001155754Z 1219.412056 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.034394198Z 1219.445898 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 780
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.034396238Z 1219.445899 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.068446404Z 1219.479761 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 782
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.068448484Z 1219.479762 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.102981133Z 1219.513430 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 784
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.102983133Z 1219.513431 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.153450360Z 1219.547532 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND frame 786
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.153452760Z 1219.547533 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.500028567Z 1219.908999 [NR_RRC] D (rrc_ue_generate_measure:4106)  Generating MeasurementReport with 0 neighboring cells
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.500030567Z 1219.909029 [NR_RRC] I (do_nrMeasurementReport_:961)   MeasurementReport Encoded 53 bits (7 bytes)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.700598552Z 1220.111955 [NR_MAC] W (nr_ue_get_SR:2694)             [UE 0] SR not served! SR counter 64 reached sr_MaxTransmissions 64
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.700625232Z 1220.111970 [NR_MAC] W (trigger_MAC_UE_RA:1103)        Triggering new RA procedure for UE with RNTI 7635
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.707043696Z 1220.112754 [MAC]    I (init_RA:849)                   Initialization of 4-Step CBRA procedure
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.707072976Z 1220.112770 [NR_MAC] I (configure_prach_occasio:446)   [UE 0] selected PRACH occasion: start_symbol 0 fdm 0 slot 19 format 162
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.719934784Z 1220.129684 [NR_MAC] I (nr_ue_prach_scheduler:1607)    PRACH scheduler: Selected RO Frame 819, Slot 19, Symbol 0, Fdm 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.719990624Z 1220.129797 [PHY]    I (generate_nr_prach:183)         PRACH [UE 0] in frame.slot 819.19, placing PRACH in position 2828, Msg1/MsgA-Preamble frequency start 0 (k1 0), preamble_offset 5, first_nonzero_root_idx 0, preambleIndex = 20
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.738370652Z 1220.149547 [MAC]    W (nr_rar_not_successful:1076)    [UE 0] Response window timer expired, RAR reception failed
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.739047775Z 1220.149632 [NR_MAC] I (configure_prach_occasio:446)   [UE 0] selected PRACH occasion: start_symbol 8 fdm 0 slot 19 format 162
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.751983943Z 1220.162736 [NR_MAC] I (nr_ue_prach_scheduler:1607)    PRACH scheduler: Selected RO Frame 821, Slot 19, Symbol 8, Fdm 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.752015023Z 1220.162771 [PHY]    I (generate_nr_prach:183)         PRACH [UE 0] in frame.slot 821.19, placing PRACH in position 2828, Msg1/MsgA-Preamble frequency start 0 (k1 0), preamble_offset 4, first_nonzero_root_idx 0, preambleIndex = 17
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.784205943Z 1220.183229 [MAC]    W (nr_rar_not_successful:1076)    [UE 0] Response window timer expired, RAR reception failed
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.784243623Z 1220.183322 [NR_MAC] I (configure_prach_occasio:446)   [UE 0] selected PRACH occasion: start_symbol 0 fdm 0 slot 19 format 162
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.784245703Z 1220.196198 [NR_MAC] I (nr_ue_prach_scheduler:1607)    PRACH scheduler: Selected RO Frame 823, Slot 19, Symbol 0, Fdm 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.784247743Z 1220.196211 [PHY]    I (generate_nr_prach:183)         PRACH [UE 0] in frame.slot 823.19, placing PRACH in position 2828, Msg1/MsgA-Preamble frequency start 0 (k1 0), preamble_offset 7, first_nonzero_root_idx 0, preambleIndex = 31
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.828947189Z 1220.216128 [MAC]    W (nr_rar_not_successful:1076)    [UE 0] Response window timer expired, RAR reception failed
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.828985989Z 1220.216205 [NR_MAC] I (configure_prach_occasio:446)   [UE 0] selected PRACH occasion: start_symbol 0 fdm 0 slot 19 format 162
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.829004709Z 1220.229069 [NR_MAC] I (nr_ue_prach_scheduler:1607)    PRACH scheduler: Selected RO Frame 825, Slot 19, Symbol 0, Fdm 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.829007229Z 1220.229082 [PHY]    I (generate_nr_prach:183)         PRACH [UE 0] in frame.slot 825.19, placing PRACH in position 2828, Msg1/MsgA-Preamble frequency start 0 (k1 0), preamble_offset 5, first_nonzero_root_idx 0, preambleIndex = 21
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.847067016Z 1220.248974 [MAC]    W (nr_rar_not_successful:1076)    [UE 0] Response window timer expired, RAR reception failed
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.847103536Z 1220.249074 [NR_MAC] I (configure_prach_occasio:446)   [UE 0] selected PRACH occasion: start_symbol 0 fdm 0 slot 19 format 162
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.848953303Z [TELNETSRV] Command received: readc 13 filled 13 "rfsimu vtime"
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.849714626Z 1220.261728 [NR_MAC] I (nr_ue_prach_scheduler:1607)    PRACH scheduler: Selected RO Frame 827, Slot 19, Symbol 0, Fdm 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.849727786Z 1220.261742 [PHY]    I (generate_nr_prach:183)         PRACH [UE 0] in frame.slot 827.19, placing PRACH in position 2828, Msg1/MsgA-Preamble frequency start 0 (k1 0), preamble_offset 14, first_nonzero_root_idx 0, preambleIndex = 59
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.870510863Z 1220.281723 [MAC]    W (nr_rar_not_successful:1076)    [UE 0] Response window timer expired, RAR reception failed
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.870863665Z 1220.281801 [NR_MAC] I (configure_prach_occasio:446)   [UE 0] selected PRACH occasion: start_symbol 0 fdm 0 slot 19 format 162
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.870995025Z [TELNETSRV] Command received: readc 13 filled 13 "rfsimu vtime"
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.882981550Z 1220.294588 [NR_MAC] I (nr_ue_prach_scheduler:1607)    PRACH scheduler: Selected RO Frame 829, Slot 19, Symbol 0, Fdm 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.883009710Z 1220.294606 [PHY]    I (generate_nr_prach:183)         PRACH [UE 0] in frame.slot 829.19, placing PRACH in position 2828, Msg1/MsgA-Preamble frequency start 0 (k1 0), preamble_offset 11, first_nonzero_root_idx 0, preambleIndex = 45
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.903208385Z 1220.314291 [MAC]    W (nr_rar_not_successful:1076)    [UE 0] Response window timer expired, RAR reception failed
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.903241025Z 1220.314369 [NR_MAC] I (configure_prach_occasio:446)   [UE 0] selected PRACH occasion: start_symbol 0 fdm 0 slot 19 format 162
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.916615154Z 1220.327255 [NR_MAC] I (nr_ue_prach_scheduler:1607)    PRACH scheduler: Selected RO Frame 831, Slot 19, Symbol 0, Fdm 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.916646395Z 1220.327273 [PHY]    I (generate_nr_prach:183)         PRACH [UE 0] in frame.slot 831.19, placing PRACH in position 2828, Msg1/MsgA-Preamble frequency start 0 (k1 0), preamble_offset 10, first_nonzero_root_idx 0, preambleIndex = 41
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.947010547Z 1220.347017 [MAC]    W (nr_rar_not_successful:1076)    [UE 0] Response window timer expired, RAR reception failed
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.947081348Z 1220.347106 [NR_MAC] I (configure_prach_occasio:446)   [UE 0] selected PRACH occasion: start_symbol 8 fdm 0 slot 19 format 162
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.947083388Z [TELNETSRV] Command received: readc 13 filled 13 "rfsimu vtime"
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.947839350Z 1220.359870 [NR_MAC] I (nr_ue_prach_scheduler:1607)    PRACH scheduler: Selected RO Frame 833, Slot 19, Symbol 8, Fdm 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.947850070Z 1220.359888 [PHY]    I (generate_nr_prach:183)         PRACH [UE 0] in frame.slot 833.19, placing PRACH in position 2828, Msg1/MsgA-Preamble frequency start 0 (k1 0), preamble_offset 11, first_nonzero_root_idx 0, preambleIndex = 47
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.968542827Z 1220.379794 [MAC]    W (nr_rar_not_successful:1076)    [UE 0] Response window timer expired, RAR reception failed
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.969211350Z 1220.379865 [NR_MAC] I (configure_prach_occasio:446)   [UE 0] selected PRACH occasion: start_symbol 0 fdm 0 slot 19 format 162
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.982847720Z 1220.392876 [NR_MAC] I (nr_ue_prach_scheduler:1607)    PRACH scheduler: Selected RO Frame 835, Slot 19, Symbol 0, Fdm 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:06.982867001Z 1220.392898 [PHY]    I (generate_nr_prach:183)         PRACH [UE 0] in frame.slot 835.19, placing PRACH in position 2828, Msg1/MsgA-Preamble frequency start 0 (k1 0), preamble_offset 2, first_nonzero_root_idx 0, preambleIndex = 8
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.001037948Z 1220.412810 [MAC]    W (nr_rar_not_successful:1076)    [UE 0] Response window timer expired, RAR reception failed
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.001068748Z 1220.412879 [NR_MAC] I (configure_prach_occasio:446)   [UE 0] selected PRACH occasion: start_symbol 8 fdm 0 slot 19 format 162
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.013906516Z 1220.425623 [NR_MAC] I (nr_ue_prach_scheduler:1607)    PRACH scheduler: Selected RO Frame 837, Slot 19, Symbol 8, Fdm 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.013962036Z 1220.425645 [PHY]    I (generate_nr_prach:183)         PRACH [UE 0] in frame.slot 837.19, placing PRACH in position 2828, Msg1/MsgA-Preamble frequency start 0 (k1 0), preamble_offset 7, first_nonzero_root_idx 0, preambleIndex = 28
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.033480388Z 1220.445465 [MAC]    W (nr_rar_not_successful:1076)    [UE 0] Response window timer expired, RAR reception failed
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.033517708Z 1220.445484 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_RA_IND frame 839
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.033519708Z 1220.445486 [NR_RRC] D (rrc_nrue:3487)                 [UE 0] RNTI 0x7635 Received NR_RRC_MAC_RA_IND: RA failed
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.033540469Z 1220.445489 [NR_RRC] A (nr_rrc_initiate_rrcRees:3703)  [UE 0] RNTI 0x7635 Initiating RRC re-establishment (cause=otherFailure)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.033544629Z 1220.445547 [NR_MAC] I (configure_prach_occasio:446)   [UE 0] selected PRACH occasion: start_symbol 8 fdm 0 slot 19 format 162
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.034253711Z 1220.446316 [NR_MAC] A (nr_mac_start_ra:2210)          RA re-establishment: starting cell selection
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.061287771Z [TELNETSRV] Command received: readc 13 filled 13 "rfsimu vtime"
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.183954706Z 1220.595919 [PHY]    W (UE_thread:1100)                SSB position provided
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.184038946Z 1220.595949 [NR_PHY] W (UE_synch:205)                  Starting sync detection
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.184043226Z 1220.595954 [PHY]    I (UE_synch:208)                  [UE thread Synch] Running Initial Synch 
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.184045707Z 1220.595957 [NR_PHY] I (nr_initial_sync:392)           Starting cell search with center freq: 3619200000, bandwidth: 106. Scanning for 1 number of GSCN.
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.184406348Z 1220.596461 [NR_PHY] I (nr_initial_sync:416)           Scanning GSCN: 0, with SSB offset: 516, SSB Freq: 0.000000
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:07.197692477Z [TELNETSRV] Command received: readc 13 filled 13 "rfsimu vtime"
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:08.557492995Z 1221.969033 [PHY]    W (UE_thread:1100)                SSB position provided
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:08.557528995Z 1221.969132 [NR_PHY] W (UE_synch:205)                  Starting sync detection
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:08.557533275Z 1221.969151 [PHY]    I (UE_synch:208)                  [UE thread Synch] Running Initial Synch 
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:08.557535315Z 1221.969153 [NR_PHY] I (nr_initial_sync:392)           Starting cell search with center freq: 3619200000, bandwidth: 106. Scanning for 1 number of GSCN.
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:08.557593235Z 1221.969577 [NR_PHY] I (nr_initial_sync:416)           Scanning GSCN: 0, with SSB offset: 516, SSB Freq: 0.000000
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:08.567407992Z [TELNETSRV] Command received: readc 13 filled 13 "rfsimu vtime"
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:09.988793406Z 1223.382677 [PHY]    W (UE_thread:1100)                SSB position provided
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:09.988847366Z 1223.382711 [NR_PHY] W (UE_synch:205)                  Starting sync detection
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:09.988853086Z 1223.382715 [PHY]    I (UE_synch:208)                  [UE thread Synch] Running Initial Synch 
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:09.988855846Z 1223.382718 [NR_PHY] I (nr_initial_sync:392)           Starting cell search with center freq: 3619200000, bandwidth: 106. Scanning for 1 number of GSCN.
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:09.988876406Z 1223.383193 [NR_PHY] I (nr_initial_sync:416)           Scanning GSCN: 0, with SSB offset: 516, SSB Freq: 0.000000
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:11.378020247Z 1224.789547 [PHY]    W (UE_thread:1100)                SSB position provided
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:11.378049647Z 1224.789573 [NR_PHY] W (UE_synch:205)                  Starting sync detection
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:11.378066288Z 1224.789579 [PHY]    I (UE_synch:208)                  [UE thread Synch] Running Initial Synch 
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:11.378068808Z 1224.789581 [NR_PHY] I (nr_initial_sync:392)           Starting cell search with center freq: 3619200000, bandwidth: 106. Scanning for 1 number of GSCN.
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:11.380628377Z 1224.790039 [NR_PHY] I (nr_initial_sync:416)           Scanning GSCN: 0, with SSB offset: 516, SSB Freq: 0.000000
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:11.418109875Z [TELNETSRV] Command received: readc 13 filled 13 "rfsimu vtime"
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:12.776233550Z 1226.188147 [PHY]    W (UE_thread:1100)                SSB position provided
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:12.776267310Z 1226.188183 [NR_PHY] W (UE_synch:205)                  Starting sync detection
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:12.776270030Z 1226.188189 [PHY]    I (UE_synch:208)                  [UE thread Synch] Running Initial Synch 
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:12.776272190Z 1226.188192 [NR_PHY] I (nr_initial_sync:392)           Starting cell search with center freq: 3619200000, bandwidth: 106. Scanning for 1 number of GSCN.
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:12.776664952Z 1226.188680 [NR_PHY] I (nr_initial_sync:416)           Scanning GSCN: 0, with SSB offset: 516, SSB Freq: 0.000000
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:12.792128609Z [TELNETSRV] Command received: readc 13 filled 13 "rfsimu vtime"
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.180010381Z 1227.591945 [PHY]    W (UE_thread:1100)                SSB position provided
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.180038861Z 1227.591982 [NR_PHY] W (UE_synch:205)                  Starting sync detection
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.180041541Z 1227.591986 [PHY]    I (UE_synch:208)                  [UE thread Synch] Running Initial Synch 
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.180043541Z 1227.591988 [NR_PHY] I (nr_initial_sync:392)           Starting cell search with center freq: 3619200000, bandwidth: 106. Scanning for 1 number of GSCN.
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.180430303Z 1227.592469 [NR_PHY] I (nr_initial_sync:416)           Scanning GSCN: 0, with SSB offset: 516, SSB Freq: 0.000000
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.891231106Z 1228.298958 [NR_RRC] W (nr_rrc_handle_timers:220)      [UE 0] RNTI 0x7635 Timer T311 expired! No suitable cell found in time after initiation of re-establishment
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.891233306Z 1228.298963 [PDCP]   I (nr_pdcp_release_drb:939)       release DRB 1 of UE 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.891235146Z 1228.301092 [SDAP]   I (nr_sdap_tun_stop_reader:200)   TUN reader stopped
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.891237026Z 1228.301099 [SDAP]   I (nr_sdap_delete_ue_entit:799)   Successfully deleted SDAP entity for UE 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.891238946Z 1228.301107 [UTIL]   I (threadCreate:259)              threadCreate() for ue_tun_idle_0_p1: creating thread with affinity ffffffff, priority 1
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.891241066Z 1228.301214 [SDAP]   I (nr_sdap_tun_start_idle_:279)   UE 0 PDU session 1: TUN idle listener started
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.891258346Z 1228.301233 [NR_RRC] I (nr_rrc_release_rlc_enti:946)   [UE 0] RNTI 0x7635 RRC Released RLC entity lc_id=1
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.891260986Z 1228.301242 [NR_RRC] I (nr_rrc_release_rlc_enti:946)   [UE 0] RNTI 0x7635 RRC Released RLC entity lc_id=2
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.891262906Z 1228.301632 [NR_RRC] I (nr_rrc_release_rlc_enti:946)   [UE 0] RNTI 0x7635 RRC Released RLC entity lc_id=4
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.891264826Z 1228.301638 [NR_RRC] I (nr_rrc_going_to_IDLE:3981)     [UE 0] RNTI 0x7635 RRC moved into IDLE state
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:14.891268546Z 1228.301817 [NAS]    I (nas_nrue:2820)                 [UE 0] Received NR_NAS_CONN_RELEASE_IND: cause RRC_CONNECTION_FAILURE
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.139286054Z 1228.551102 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x0000 Received NAS_MO_UL_DATA_IND frame 122
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.139317254Z 1228.551140 [SDAP]   I (nr_sdap_tun_stop_reader:200)   TUN reader stopped
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.139322014Z 1228.551156 [NAS]    I (generateServiceRequest:1040)   Generate initial NAS message: Service Request
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.139323974Z 1228.551206 [NAS]    I (initiate_service_reques:2386)  [UE 0] Service Request (44 B) sent to RRC (NAS_INITIAL_UL_TRANSFER_REQ)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.139326014Z 1228.551211 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x0000 Received NAS_KENB_REFRESH_REQ frame 122
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.139329934Z 1228.551214 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x0000 Received NAS_INITIAL_UL_TRANSFER_REQ frame 122
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.139332094Z 1228.551215 [NR_RRC] I (rrc_nrue:3579)                 [UE 0] RNTI 0x0000 Initial NAS UL: no SRB yet; buffered 44 B for RRCSetupComplete dedicatedNAS (RRC state=0)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.504645990Z 1228.916618 [PHY]    A (nr_pbch_detection:127)         Initial sync: pbch decoded sucessfully, ssb index 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.504703670Z 1228.916639 [PHY]    I (nr_scan_ssb:376)               pbch rx ok. rsrp:41 dB/RE, adjust_rxgain:9 dB
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.504707870Z 1228.916683 [NR_PHY] I (nr_initial_sync:432)           UE: 0 Cell Detected with GSCN: 0, SSB SC offset: 516, SSB Ref: 0.000000, PSS Corr peak: 83 dB, PSS Corr Average: 63
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.504710350Z 1228.916701 [PHY]    I (nr_initial_sync:493)           [UE0] In synch, rx_offset 550736 samples
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.504712550Z 1228.916703 [PHY]    I (nr_initial_sync:494)           [UE 0] Measured Carrier Frequency offset 1 Hz
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.504714390Z 1228.916704 [PHY]    A (nr_initial_sync:495)           Initial sync successful, PCI: 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.504716310Z 1228.916707 [PHY]    I (nr_rf_card_config_freq:82)     HW: Configuring channel 0 (rf_chain 0): setting tx_freq 3619200008 Hz, rx_freq 3619200008 Hz, tune_offset 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.504718350Z 1228.916712 [PHY]    I (UE_synch:244)                  Got synch: hw_slot_offset 36, carrier off 1 Hz
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.504724430Z 1228.916728 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x0000 Received NR_RRC_MAC_BCCH_DATA_IND frame 136
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.504726430Z 1228.916730 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x0000 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.518859762Z 1228.930521 [NR_MAC] I (nr_ue_init_mac:76)             [UE0] Initializing MAC
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.518944962Z 1228.930561 [PHY]    A (UE_thread:1029)                UE synchronized! decoded_frame_rx=86 skipped_frames=54 decoded_frame_offset=0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.569312866Z 1228.981302 [PHY]    W (UE_thread:1100)                SSB position provided
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.569339626Z 1228.981329 [NR_PHY] W (UE_synch:205)                  Starting sync detection
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.569342226Z 1228.981336 [PHY]    I (UE_synch:208)                  [UE thread Synch] Running Initial Synch 
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.569347786Z 1228.981339 [NR_PHY] I (nr_initial_sync:392)           Starting cell search with center freq: 3619200000, bandwidth: 106. Scanning for 1 number of GSCN.
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:15.569760508Z 1228.981798 [NR_PHY] I (nr_initial_sync:416)           Scanning GSCN: 0, with SSB offset: 516, SSB Freq: 0.000000
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.899035683Z 1230.311043 [PHY]    A (nr_pbch_detection:127)         Initial sync: pbch decoded sucessfully, ssb index 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.899107603Z 1230.311108 [PHY]    I (nr_scan_ssb:376)               pbch rx ok. rsrp:41 dB/RE, adjust_rxgain:9 dB
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.899118523Z 1230.311131 [NR_PHY] I (nr_initial_sync:432)           UE: 0 Cell Detected with GSCN: 0, SSB SC offset: 516, SSB Ref: 0.000000, PSS Corr peak: 83 dB, PSS Corr Average: 63
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.899121603Z 1230.311147 [PHY]    I (nr_initial_sync:493)           [UE0] In synch, rx_offset 550736 samples
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.899123883Z 1230.311149 [PHY]    I (nr_initial_sync:494)           [UE 0] Measured Carrier Frequency offset 1 Hz
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.899126003Z 1230.311150 [PHY]    A (nr_initial_sync:495)           Initial sync successful, PCI: 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.899128083Z 1230.311153 [PHY]    I (nr_rf_card_config_freq:82)     HW: Configuring channel 0 (rf_chain 0): setting tx_freq 3619200009 Hz, rx_freq 3619200009 Hz, tune_offset 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.899130283Z 1230.311157 [PHY]    I (UE_synch:244)                  Got synch: hw_slot_offset 36, carrier off 1 Hz
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.899136163Z 1230.311180 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x0000 Received NR_RRC_MAC_BCCH_DATA_IND frame 892
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.899188243Z 1230.311266 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x0000 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.947986861Z 1230.359968 [PHY]    A (UE_thread:1029)                UE synchronized! decoded_frame_rx=140 skipped_frames=56 decoded_frame_offset=0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.948015141Z 1230.359983 [PHY]    I (syncInFrame:797)               Resynchronizing RX by 550736 samples
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.970998745Z 1230.382073 [HW]     W (nrue_ru_write_reorder_c:596)   [UE 0] received write reorder clear context
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.971029505Z 1230.382156 [PHY]    I (UE_thread:1128)                max_pos_acc = 2, drift during the initial sync 0 samples (56 frames)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.971692908Z 1230.383723 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x0000 Received NR_RRC_MAC_BCCH_DATA_IND frame 196
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.971695268Z 1230.383725 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x0000 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.973990596Z 1230.383906 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x0000 Received NR_RRC_MAC_BCCH_DATA_IND frame 196
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974038076Z 1230.383919 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x0000 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974042916Z <SIB1>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974045316Z     <cellSelectionInfo>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974047356Z         <q-RxLevMin>-65</q-RxLevMin>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974049556Z     </cellSelectionInfo>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974051436Z     <cellAccessRelatedInfo>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974053476Z         <plmn-IdentityInfoList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974055516Z             <PLMN-IdentityInfo>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974057556Z                 <plmn-IdentityList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974059516Z                     <PLMN-Identity>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974061716Z                         <mcc>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974201117Z                             <MCC-MNC-Digit>2</MCC-MNC-Digit>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974207557Z                             <MCC-MNC-Digit>0</MCC-MNC-Digit>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974209997Z                             <MCC-MNC-Digit>8</MCC-MNC-Digit>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974212037Z                         </mcc>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974213757Z                         <mnc>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974215597Z                             <MCC-MNC-Digit>9</MCC-MNC-Digit>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974217397Z                             <MCC-MNC-Digit>9</MCC-MNC-Digit>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974219557Z                         </mnc>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974221317Z                     </PLMN-Identity>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974223237Z                 </plmn-IdentityList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974225077Z                 <trackingAreaCode>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974226877Z                     000000000000000000000001
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974228757Z                 </trackingAreaCode>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974230557Z                 <cellIdentity>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974232357Z                     000000000000101111000110000101001110
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974234277Z                 </cellIdentity>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974236077Z                 <cellReservedForOperatorUse><notReserved/></cellReservedForOperatorUse>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974238477Z             </PLMN-IdentityInfo>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974240277Z         </plmn-IdentityInfoList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974242437Z     </cellAccessRelatedInfo>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974256277Z     <servingCellConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974258517Z         <downlinkConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974260357Z             <frequencyInfoDL>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974262077Z                 <frequencyBandList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974263837Z                     <NR-MultiBandInfo>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974265597Z                         <freqBandIndicatorNR>78</freqBandIndicatorNR>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974267597Z                     </NR-MultiBandInfo>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974269397Z                 </frequencyBandList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974271197Z                 <offsetToPointA>86</offsetToPointA>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974273077Z                 <scs-SpecificCarrierList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974275717Z                     <SCS-SpecificCarrier>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974277557Z                         <offsetToCarrier>0</offsetToCarrier>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974279557Z                         <subcarrierSpacing><kHz30/></subcarrierSpacing>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974282917Z                         <carrierBandwidth>106</carrierBandwidth>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974284997Z                     </SCS-SpecificCarrier>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974286797Z                 </scs-SpecificCarrierList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974288517Z             </frequencyInfoDL>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974290317Z             <initialDownlinkBWP>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974292077Z                 <genericParameters>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974293757Z                     <locationAndBandwidth>28875</locationAndBandwidth>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974295757Z                     <subcarrierSpacing><kHz30/></subcarrierSpacing>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974297637Z                 </genericParameters>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974299437Z                 <pdcch-ConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974301197Z                     <setup>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974302837Z                         <controlResourceSetZero>12</controlResourceSetZero>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974304797Z                         <searchSpaceZero>0</searchSpaceZero>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974306637Z                         <commonSearchSpaceList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974308437Z                             <SearchSpace>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974310277Z                                 <searchSpaceId>1</searchSpaceId>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974312197Z                                 <controlResourceSetId>0</controlResourceSetId>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974314157Z                                 <monitoringSlotPeriodicityAndOffset>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974319037Z                                     <sl1></sl1>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974321157Z                                 </monitoringSlotPeriodicityAndOffset>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974322957Z                                 <monitoringSymbolsWithinSlot>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974324757Z                                     10000000000000
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974326437Z                                 </monitoringSymbolsWithinSlot>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974328197Z                                 <nrofCandidates>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974329917Z                                     <aggregationLevel1><n0/></aggregationLevel1>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974331917Z                                     <aggregationLevel2><n0/></aggregationLevel2>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974333797Z                                     <aggregationLevel4><n2/></aggregationLevel4>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974335677Z                                     <aggregationLevel8><n0/></aggregationLevel8>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974337517Z                                     <aggregationLevel16><n0/></aggregationLevel16>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974339477Z                                 </nrofCandidates>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974341197Z                                 <searchSpaceType>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974342917Z                                     <common>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974344677Z                                         <dci-Format0-0-AndFormat1-0>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974346557Z                                         </dci-Format0-0-AndFormat1-0>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974348357Z                                     </common>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974350157Z                                 </searchSpaceType>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974352197Z                             </SearchSpace>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974354037Z                             <SearchSpace>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974376398Z                                 <searchSpaceId>2</searchSpaceId>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974379438Z                                 <controlResourceSetId>0</controlResourceSetId>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974383238Z                                 <monitoringSlotPeriodicityAndOffset>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974385198Z                                     <sl1></sl1>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974387598Z                                 </monitoringSlotPeriodicityAndOffset>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974389638Z                                 <monitoringSymbolsWithinSlot>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974391518Z                                     10000000000000
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.974393318Z                                 </monitoringSymbolsWithinSlot>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975273961Z                                 <nrofCandidates>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975291801Z                                     <aggregationLevel1><n0/></aggregationLevel1>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975294561Z                                     <aggregationLevel2><n0/></aggregationLevel2>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975296601Z                                     <aggregationLevel4><n2/></aggregationLevel4>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975298721Z                                     <aggregationLevel8><n0/></aggregationLevel8>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975300721Z                                     <aggregationLevel16><n0/></aggregationLevel16>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975302761Z                                 </nrofCandidates>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975304601Z                                 <searchSpaceType>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975306401Z                                     <common>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975308281Z                                         <dci-Format0-0-AndFormat1-0>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975310241Z                                         </dci-Format0-0-AndFormat1-0>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975312161Z                                     </common>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975314041Z                                 </searchSpaceType>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975316041Z                             </SearchSpace>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975318201Z                             <SearchSpace>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975320041Z                                 <searchSpaceId>3</searchSpaceId>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975322001Z                                 <controlResourceSetId>0</controlResourceSetId>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975324041Z                                 <monitoringSlotPeriodicityAndOffset>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975326001Z                                     <sl1></sl1>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975327881Z                                 </monitoringSlotPeriodicityAndOffset>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975329761Z                                 <monitoringSymbolsWithinSlot>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975331641Z                                     10000000000000
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975333481Z                                 </monitoringSymbolsWithinSlot>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975335361Z                                 <nrofCandidates>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975340361Z                                     <aggregationLevel1><n0/></aggregationLevel1>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975344721Z                                     <aggregationLevel2><n0/></aggregationLevel2>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975346721Z                                     <aggregationLevel4><n2/></aggregationLevel4>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975348801Z                                     <aggregationLevel8><n0/></aggregationLevel8>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975360361Z                                     <aggregationLevel16><n0/></aggregationLevel16>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975362801Z                                 </nrofCandidates>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975364681Z                                 <searchSpaceType>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975366481Z                                     <common>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975368281Z                                         <dci-Format0-0-AndFormat1-0>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975370161Z                                         </dci-Format0-0-AndFormat1-0>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975372121Z                                     </common>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975373881Z                                 </searchSpaceType>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975375721Z                             </SearchSpace>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975377441Z                         </commonSearchSpaceList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975379281Z                         <searchSpaceSIB1>0</searchSpaceSIB1>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975381121Z                         <searchSpaceOtherSystemInformation>3</searchSpaceOtherSystemInformation>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975383201Z                         <pagingSearchSpace>2</pagingSearchSpace>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975385121Z                         <ra-SearchSpace>1</ra-SearchSpace>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975386961Z                     </setup>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975388721Z                 </pdcch-ConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975390441Z                 <pdsch-ConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975392241Z                     <setup>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975393881Z                         <pdsch-TimeDomainAllocationList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975395841Z                             <PDSCH-TimeDomainResourceAllocation>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975397681Z                                 <mappingType><typeA/></mappingType>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975399681Z                                 <startSymbolAndLength>40</startSymbolAndLength>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975401721Z                             </PDSCH-TimeDomainResourceAllocation>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975403641Z                             <PDSCH-TimeDomainResourceAllocation>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975405441Z                                 <mappingType><typeA/></mappingType>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975407441Z                                 <startSymbolAndLength>54</startSymbolAndLength>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975409441Z                             </PDSCH-TimeDomainResourceAllocation>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975411241Z                             <PDSCH-TimeDomainResourceAllocation>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975415521Z                                 <mappingType><typeA/></mappingType>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975418401Z                                 <startSymbolAndLength>57</startSymbolAndLength>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975420401Z                             </PDSCH-TimeDomainResourceAllocation>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975422161Z                         </pdsch-TimeDomainAllocationList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975423961Z                     </setup>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975425681Z                 </pdsch-ConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975427401Z             </initialDownlinkBWP>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975429121Z             <bcch-Config>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975430881Z                 <modificationPeriodCoeff><n2/></modificationPeriodCoeff>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975432881Z             </bcch-Config>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975434641Z             <pcch-Config>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975436281Z                 <defaultPagingCycle><rf256/></defaultPagingCycle>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975438201Z                 <nAndPagingFrameOffset>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975440001Z                     <quarterT>1</quarterT>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975441841Z                 </nAndPagingFrameOffset>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975443561Z                 <ns><one/></ns>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975445881Z                 <firstPDCCH-MonitoringOccasionOfPO>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975447681Z                     <sCS120KHZoneT-SCS60KHZhalfT-SCS30KHZquarterT-SCS15KHZoneEighthT>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975449641Z                         <INTEGER>0</INTEGER>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975451481Z                     </sCS120KHZoneT-SCS60KHZhalfT-SCS30KHZquarterT-SCS15KHZoneEighthT>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975453361Z                 </firstPDCCH-MonitoringOccasionOfPO>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975455121Z             </pcch-Config>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975456762Z         </downlinkConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975458442Z         <uplinkConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975460282Z             <frequencyInfoUL>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975462002Z                 <scs-SpecificCarrierList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975463722Z                     <SCS-SpecificCarrier>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975465402Z                         <offsetToCarrier>0</offsetToCarrier>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975467522Z                         <subcarrierSpacing><kHz30/></subcarrierSpacing>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975469402Z                         <carrierBandwidth>106</carrierBandwidth>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975473522Z                     </SCS-SpecificCarrier>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975475482Z                 </scs-SpecificCarrierList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975477642Z                 <p-Max>20</p-Max>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975479402Z             </frequencyInfoUL>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975481202Z             <initialUplinkBWP>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975482922Z                 <genericParameters>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975484682Z                     <locationAndBandwidth>28875</locationAndBandwidth>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975486562Z                     <subcarrierSpacing><kHz30/></subcarrierSpacing>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975488562Z                 </genericParameters>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975490282Z                 <rach-ConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975492042Z                     <setup>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975493722Z                         <rach-ConfigGeneric>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975495522Z                             <prach-ConfigurationIndex>98</prach-ConfigurationIndex>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975497442Z                             <msg1-FDM><one/></msg1-FDM>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975499922Z                             <msg1-FrequencyStart>0</msg1-FrequencyStart>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975501842Z                             <zeroCorrelationZoneConfig>13</zeroCorrelationZoneConfig>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975503882Z                             <preambleReceivedTargetPower>-96</preambleReceivedTargetPower>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975505802Z                             <preambleTransMax><n10/></preambleTransMax>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975507682Z                             <powerRampingStep><dB2/></powerRampingStep>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975509562Z                             <ra-ResponseWindow><sl20/></ra-ResponseWindow>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975511482Z                         </rach-ConfigGeneric>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975513202Z                         <ssb-perRACH-OccasionAndCB-PreamblesPerSSB>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975515042Z                             <one><n60/></one>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975516842Z                         </ssb-perRACH-OccasionAndCB-PreamblesPerSSB>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975518682Z                         <ra-ContentionResolutionTimer><sf64/></ra-ContentionResolutionTimer>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975520642Z                         <rsrp-ThresholdSSB>19</rsrp-ThresholdSSB>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975522522Z                         <prach-RootSequenceIndex>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975524242Z                             <l139>1</l139>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975526042Z                         </prach-RootSequenceIndex>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975530402Z                         <msg1-SubcarrierSpacing><kHz30/></msg1-SubcarrierSpacing>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975532562Z                         <restrictedSetConfig><unrestrictedSet/></restrictedSetConfig>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975534522Z                     </setup>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975536202Z                 </rach-ConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975537922Z                 <pusch-ConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975540082Z                     <setup>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975541802Z                         <pusch-TimeDomainAllocationList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975543522Z                             <PUSCH-TimeDomainResourceAllocation>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975545322Z                                 <k2>6</k2>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975547122Z                                 <mappingType><typeB/></mappingType>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975549042Z                                 <startSymbolAndLength>41</startSymbolAndLength>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975550922Z                             </PUSCH-TimeDomainResourceAllocation>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975552722Z                             <PUSCH-TimeDomainResourceAllocation>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975554482Z                                 <k2>6</k2>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975556282Z                                 <mappingType><typeB/></mappingType>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975558162Z                                 <startSymbolAndLength>38</startSymbolAndLength>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975560042Z                             </PUSCH-TimeDomainResourceAllocation>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975561842Z                         </pusch-TimeDomainAllocationList>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975563882Z                         <msg3-DeltaPreamble>1</msg3-DeltaPreamble>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975565802Z                         <p0-NominalWithGrant>-90</p0-NominalWithGrant>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975567682Z                     </setup>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975569362Z                 </pusch-ConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975571082Z                 <pucch-ConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975572802Z                     <setup>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975574442Z                         <pucch-ResourceCommon>0</pucch-ResourceCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975576322Z                         <pucch-GroupHopping><neither/></pucch-GroupHopping>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975578242Z                         <hoppingId>40</hoppingId>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975580042Z                         <p0-nominal>-90</p0-nominal>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975584082Z                     </setup>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975586042Z                 </pucch-ConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975587722Z             </initialUplinkBWP>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975589522Z             <timeAlignmentTimerCommon><infinity/></timeAlignmentTimerCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975591442Z         </uplinkConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975593162Z         <ssb-PositionsInBurst>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975594842Z             <inOneGroup>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975596522Z                 10000000
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975598122Z             </inOneGroup>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975599802Z         </ssb-PositionsInBurst>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975601442Z         <ssb-PeriodicityServingCell><ms20/></ssb-PeriodicityServingCell>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975603402Z         <tdd-UL-DL-ConfigurationCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975605122Z             <referenceSubcarrierSpacing><kHz30/></referenceSubcarrierSpacing>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975607042Z             <pattern1>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975608722Z                 <dl-UL-TransmissionPeriodicity><ms5/></dl-UL-TransmissionPeriodicity>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975610722Z                 <nrofDownlinkSlots>7</nrofDownlinkSlots>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975612562Z                 <nrofDownlinkSymbols>6</nrofDownlinkSymbols>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975614402Z                 <nrofUplinkSlots>2</nrofUplinkSlots>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975616242Z                 <nrofUplinkSymbols>4</nrofUplinkSymbols>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975618082Z             </pattern1>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975619722Z         </tdd-UL-DL-ConfigurationCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975621482Z         <ss-PBCH-BlockPower>-25</ss-PBCH-BlockPower>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975623282Z     </servingCellConfigCommon>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975624962Z     <ue-TimersAndConstants>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975626682Z         <t300><ms400/></t300>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975628842Z         <t301><ms400/></t301>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975630642Z         <t310><ms2000/></t310>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975632482Z         <n310><n10/></n310>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975634242Z         <t311><ms3000/></t311>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975635962Z         <n311><n1/></n311>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975637682Z         <t319><ms400/></t319>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975639442Z     </ue-TimersAndConstants>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975643682Z </SIB1>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975645522Z 1230.384145 [NR_RRC] A (nr_rrc_process_sib1:489)       [UE 0] RNTI 0x0000 SIB1 decoded
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975649762Z 1230.384929 [NR_MAC] I (config_common_ue_sa:125)       [UE 0] Initial cell selection: dl_frequency=3600120 kHz (from command-line, band=78, scs=1)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975651882Z 1230.384934 [NR_MAC] I (config_common_ue_sa:160)       Initial cell selection: uplink_frequency=3600120 kHz (from dl_frequency=3600120 kHz)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975653962Z 1230.384939 [NR_MAC] I (get_tdd_period_idx:64)         TDD period index = 6, based on the sum of dl_UL_TransmissionPeriodicity from Pattern1 (5.000000 ms) and Pattern2 (0.000000 ms): Total = 5.000000 ms
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975658482Z 1230.384943 [NR_MAC] I (set_tdd_bmap_period:123)       Set TDD configuration period to: 8 DL slots, 3 UL slots, 10 slots per period (NR_TDD_UL_DL_Pattern is 7 DL slots, 2 UL slots, 6 DL symbols, 4 UL symbols)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.975660802Z 1230.384945 [NR_MAC] I (config_tdd_patterns:168)       Configured 1 TDD patterns (total slots: pattern1 = 10, pattern2 = 0)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.976955967Z 1230.386725 [MAC]    I (init_RA:849)                   Initialization of 4-Step CBRA procedure
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.976973287Z 1230.386744 [NR_MAC] I (configure_prach_occasio:446)   [UE 0] selected PRACH occasion: start_symbol 4 fdm 0 slot 19 format 162
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.976975967Z 1230.386966 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x0000 Received NR_RRC_MAC_MSG3_IND frame 196
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.976978087Z 1230.386971 [NR_RRC] D (nr_rrc_ue_prepare_RRCSe:380)   [UE 0] RNTI 0x0000 Generation of RRCSetupRequest
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.976980087Z 1230.386974 [NR_RRC] D (do_RRCSetupRequest:728)        5G-S-TMSI: 281187199031, set the ue-Identity to ng-5G-S-TMSI-Part1 281187199031
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:16.976982167Z 1230.386982 [NR_RRC] D (do_RRCSetupRequest:753)        [UE] RRCSetupRequest Encoded 48 bits (6 bytes)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.000917814Z 1230.412863 [NR_MAC] I (nr_ue_prach_scheduler:1607)    PRACH scheduler: Selected RO Frame 197, Slot 19, Symbol 4, Fdm 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.000946455Z 1230.412961 [PHY]    I (generate_nr_prach:183)         PRACH [UE 0] in frame.slot 197.19, placing PRACH in position 2828, Msg1/MsgA-Preamble frequency start 0 (k1 0), preamble_offset 8, first_nonzero_root_idx 0, preambleIndex = 33
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.005757912Z 1230.416511 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x0000 Received NR_RRC_MAC_BCCH_DATA_IND frame 198
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.005759952Z 1230.416527 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0x0000 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.013354500Z 1230.425352 [PHY]    I (nr_ue_dl_processing:352)       [UE 0] RAR-Msg2 decoded
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.013383020Z 1230.425376 [NR_MAC] I (nr_ue_process_rar:3488)        [UE 0][RAPROC][RA-RNTI 010f] Got BI RAR subPDU 5 ms
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.013385940Z 1230.425378 [NR_MAC] I (nr_ue_process_rar:3483)        [UE 0][RAPROC][RA-RNTI 010f] Got RAPID RAR subPDU
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.013388060Z 1230.425380 [NR_MAC] A (nr_ue_process_rar:3501)        [UE 0][RAPROC][198.10] Found RAR with the intended RAPID 33
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.013394660Z 1230.425453 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0x0000 Received NR_RRC_MAC_MSG3_IND frame 198
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.018414998Z 1230.430448 [NR_MAC] A (nr_ue_ul_scheduler:2734)       [RAPROC][198.19] RA-Msg3 transmitted
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.040724599Z 1230.452715 [NR_MAC] A (nr_ra_succeeded:1016)          [UE 0][199.10][RAPROC] 4-Step RA procedure succeeded. CBRA: Contention Resolution is successful.
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.040768320Z 1230.452785 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_RA_IND frame 199
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.040771160Z 1230.452787 [NR_RRC] D (rrc_nrue:3487)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_RA_IND: RA successful
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.040775200Z 1230.452792 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_CCCH_DATA_IND frame 199
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.040777240Z 1230.452794 [NR_RRC] D (nr_rrc_ue_decode_ccch:2562)    [UE 0] RNTI 0xe931 Decoding DL-CCCH message (139 bytes), State 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.040835040Z 1230.452808 [NR_RRC] I (nr_rrc_ue_decode_ccch:2588)    [UE 0] RNTI 0xe931 [RAPROC] Logical Channel DL-CCCH (SRB0), Received NR_RRCSetup
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.043238249Z 1230.452930 [RLC]    I (nr_rlc_add_srb:775)            Added srb 1 to UE 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.043262169Z 1230.452939 [NR_RRC] D (nr_rrc_ue_process_maste:1201)  [UE 0] RNTI 0xe931 Sending CellGroupConfig to MAC the pointer will be managed by mac
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.043264729Z 1230.452994 [NR_RRC] I (nr_rrc_ue_process_Radio:923)   [UE 0] RNTI 0xe931 State = NR_RRC_CONNECTED
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.043266729Z 1230.453032 [NR_RRC] I (rrc_ue_generate_RRCSetu:2380)  [UE 0] RNTI 0xe931 Using pending initial NAS message for RRCSetupComplete
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.043268769Z 1230.453035 [NR_RRC] D (do_RRCSetupComplete:856)       5G-S-TMSI 281187199031 in RRCSetupComplete
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.043270609Z 1230.453043 [NR_RRC] D (do_RRCSetupComplete:876)       RRCSetupComplete Encoded 427 bits (54 bytes)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.043272489Z 1230.453046 [NR_RRC] I (rrc_ue_generate_RRCSetu:2414)  [UE 0] RNTI 0xe931 [RAPROC] Logical Channel UL-DCCH (SRB1), Generating RRCSetupComplete (bytes54)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.043274529Z 1230.453047 [NR_RRC] D (rrc_ue_generate_RRCSetu:2416)  [UE 0] RNTI 0xe931 PDCP_DATA_REQ/54 Bytes RRCSetupComplete ---> 1
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.043278529Z 1230.453120 [NAS]    I (nas_nrue:2775)                 [UE 0] Received NR_NAS_CONN_ESTABLISH_IND: asCause 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.043280409Z 1230.453635 [MAC]    I (nr_rrc_mac_config_req_c:3131)  [UE 0] Applying CellGroupConfig from gNodeB
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.049722472Z 1230.461699 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 200
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.049724392Z 1230.461700 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.084792560Z 1230.496420 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 202
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.084794520Z 1230.496421 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.112247700Z 1230.524262 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_DCCH_DATA_IND frame 203
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.112268780Z 1230.524277 [NR_RRC] D (nr_rrc_ue_decode_dcch:2948)    [UE 0] RNTI 0xe931 Decoding DL-DCCH Message
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.112271140Z 1230.524288 [NR_RRC] I (nr_rrc_ue_decode_dcch:3053)    [UE 0] RNTI 0xe931 Received securityModeCommand (gNB 0)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.112273260Z 1230.524290 [NR_RRC] I (nr_rrc_ue_process_secur:2646)  [UE 0] RNTI 0xe931 Receiving from SRB1 (DL-DCCH), Processing securityModeCommand
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.112275300Z 1230.524292 [NR_RRC] I (nr_rrc_ue_process_secur:2660)  [UE 0] RNTI 0xe931 Security algorithm is set to nea0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.112277380Z 1230.524293 [NR_RRC] I (nr_rrc_ue_process_secur:2673)  [UE 0] RNTI 0xe931 Integrity protection algorithm is set to nia2
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.112284100Z 1230.524355 [NR_RRC] I (nr_rrc_ue_process_secur:2747)  [UE 0] RNTI 0xe931 Receiving from SRB1 (DL-DCCH), encoding securityModeComplete, rrc_TransactionIdentifier: 3
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.112286620Z 1230.524368 [NR_RRC] D (nr_rrc_ue_process_secur:2758)  [UE 0] RNTI 0xe931 securityModeComplete Encoded 10 bits (2 bytes)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.119348126Z 1230.531405 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 204
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.119350126Z 1230.531406 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.153061969Z 1230.565041 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 206
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.153063889Z 1230.565043 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179064944Z 1230.591058 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_DCCH_DATA_IND frame 207
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179087424Z 1230.591073 [NR_RRC] D (nr_rrc_ue_decode_dcch:2948)    [UE 0] RNTI 0xe931 Decoding DL-DCCH Message
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179089824Z 1230.591086 [NR_RRC] I (nr_rrc_ue_decode_dcch:3009)    [UE 0] RNTI 0xe931 Received Capability Enquiry (gNB 0)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179124144Z 1230.591088 [NR_RRC] I (nr_rrc_ue_process_ueCap:2878)  [UE 0] RNTI 0xe931 Receiving from SRB1 (DL-DCCH), Processing UECapabilityEnquiry
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179127944Z 1230.524336 [NR_RRC] I (noFunc:0)                      deriving kRRCenc, kRRCint from KgNB=63 e0 82 ac 10 f6 83 0e 80 c2 c6 42 ab 1b fe 71 dc 6f 78 ed d2 5e 97 3d 7e 82 3e 6a 68 92 28 6d 
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179130224Z 1230.524366 [NR_RRC] I (noFunc:0)                      securityModeComplete payload: 2e 00 03 3c 9c ff 00 00 30 d8 ff 5f 9c ff 00 00 
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179133144Z <UE-NR-Capability>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179135424Z     <accessStratumRelease><rel15/></accessStratumRelease>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179137304Z     <pdcp-Parameters>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179139104Z         <supportedROHC-Profiles>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179141024Z             <profile0x0000><false/></profile0x0000>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179142984Z             <profile0x0001><false/></profile0x0001>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179144904Z             <profile0x0002><false/></profile0x0002>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179146664Z             <profile0x0003><false/></profile0x0003>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179148544Z             <profile0x0004><false/></profile0x0004>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179150624Z             <profile0x0006><false/></profile0x0006>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179152424Z             <profile0x0101><false/></profile0x0101>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179154184Z             <profile0x0102><false/></profile0x0102>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179156024Z             <profile0x0103><false/></profile0x0103>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179157784Z             <profile0x0104><false/></profile0x0104>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179159544Z         </supportedROHC-Profiles>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179161264Z         <maxNumberROHC-ContextSessions><cs2/></maxNumberROHC-ContextSessions>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179163224Z     </pdcp-Parameters>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179164904Z     <phy-Parameters>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179166584Z     </phy-Parameters>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179168264Z     <rf-Parameters>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179169904Z         <supportedBandListNR>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179171584Z             <BandNR>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179173224Z                 <bandNR>1</bandNR>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179175024Z             </BandNR>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179176744Z         </supportedBandListNR>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179178424Z     </rf-Parameters>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179180024Z </UE-NR-Capability>
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179184424Z 1230.591115 [NR_RRC] I (nr_rrc_ue_process_ueCap:2899)  [UE 0] RNTI 0xe931 NR Capability encoded, 10 bytes (86 bits)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.179187144Z 1230.591120 [NR_RRC] I (nr_rrc_ue_process_ueCap:2926)  [UE 0] RNTI 0xe931 UECapabilityInformation Encoded 106 bits (14 bytes)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.186702691Z 1230.598713 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 208
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.186719851Z 1230.598714 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.220862016Z 1230.632294 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 210
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.220863896Z 1230.632296 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.246681230Z 1230.658693 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_DCCH_DATA_IND frame 211
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.246700350Z 1230.658708 [NR_RRC] D (nr_rrc_ue_decode_dcch:2948)    [UE 0] RNTI 0xe931 Decoding DL-DCCH Message
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.246786710Z 1230.658873 [RLC]    I (nr_rlc_add_srb:775)            Added srb 2 to UE 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.246830671Z 1230.658903 [RLC]    I (add_drb_am:840)                Added drb 1 to UE 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.246834871Z 1230.658910 [RLC]    I (nr_rlc_add_drb:1025)           Added DRB to UE 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.246836871Z 1230.658911 [NR_RRC] D (nr_rrc_ue_process_maste:1201)  [UE 0] RNTI 0xe931 Sending CellGroupConfig to MAC the pointer will be managed by mac
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.246838991Z 1230.658914 [NR_RRC] I (nr_rrc_ue_process_rrcRe:1808)  [UE 0] RNTI 0xe931 RRCReconfiguration includes radio Bearer Configuration
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.247427833Z 1230.659494 [MAC]    I (nr_rrc_mac_config_req_c:3131)  [UE 0] Applying CellGroupConfig from gNodeB
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.247608313Z 1230.659655 [SDAP]   I (nr_sdap_add_entity:609)        Creating SDAP entity ue_id=0 pdu_session_id=1
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.247614153Z 1230.659669 [SDAP]   I (nr_sdap_add_entity:640)        Default DRB for the created SDAP entity: DRB 1 
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.247616553Z 1230.659673 [PDCP]   I (nr_pdcp_add_drb:624)           Added DRB 1 to UE ID 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.247618433Z 1230.659675 [NR_RRC] I (nr_rrc_ue_process_Radio:923)   [UE 0] RNTI 0xe931 State = NR_RRC_CONNECTED
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.247620393Z 1230.659686 [NR_RRC] I (nr_rrc_ue_process_rrcRe:1854)  [UE 0] RNTI 0xe931 RRCReconfiguration includes Measurement Configuration
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.247648313Z 1230.659696 [NR_RRC] D (extract_neighbor_cells_:1635)  Skipping serving cell PCI 0 from neighbor list
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.247677754Z 1230.659698 [NR_RRC] W (nr_rrc_ue_process_measC:1782)  Measurement gaps not yet supported!
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.247681754Z 1230.659704 [NR_RRC] I (do_NR_RRCReconfiguratio:811)   rrcReconfigurationComplete Encoded 10 bits (2 bytes)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.247683794Z 1230.659707 [NR_RRC] I (nr_rrc_ue_generate_RRCR:2783)  [UE 0] RNTI 0xe931  Logical Channel UL-DCCH (SRB1), Generating RRCReconfigurationComplete (bytes 2)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.247685914Z 1230.659708 [NR_RRC] D (nr_rrc_ue_generate_RRCR:2785)  [UE 0] RNTI 0xe931 RRC sent PDCP_DATA_REQ/2 Bytes (RRCReconfigurationComplete) --->][PDCP][RB 01]
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.248121315Z 1230.660190 [NAS]    I (nas_nrue:2784)                 [UE 0] Received NAS_CONN_ESTABLI_CNF: errCode 1, length 18
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.248129995Z 1230.660216 [NAS]    I (handle_service_accept:2567)    Received NAS Service Accept message
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.248185955Z 1230.660265 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NAS_TUN_REQ frame 211
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.248190435Z 1230.660279 [UTIL]   I (threadCreate:259)              threadCreate() for ue_tun_read_0_p1: creating thread with affinity ffffffff, priority 1
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.248297156Z 1230.660389 [SDAP]   I (nr_sdap_tun_start_reade:185)   UE 0 PDU session 1: started TUN reader 'ue_tun_read_0_p1'
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.254376938Z 1230.666404 [NR_RRC] D (rrc_ue_generate_measure:4106)  Generating MeasurementReport with 0 neighboring cells
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.254379018Z 1230.666420 [NR_RRC] I (do_nrMeasurementReport_:961)   MeasurementReport Encoded 53 bits (7 bytes)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.254450658Z 1230.666459 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 212
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.254452618Z 1230.666460 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.288930864Z 1230.700646 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 214
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.288932864Z 1230.700648 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.324161672Z 1230.736169 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 216
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.324163632Z 1230.736170 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.358610838Z 1230.770508 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 218
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.358612798Z 1230.770509 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.392293761Z 1230.804289 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 220
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.392295721Z 1230.804291 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.425999363Z 1230.837945 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 222
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.426001283Z 1230.837948 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.459350685Z 1230.871358 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 224
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.459352565Z 1230.871360 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.493213808Z 1230.905306 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 226
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.493215888Z 1230.905308 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.526828531Z 1230.938842 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 228
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.526830451Z 1230.938844 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.560830855Z 1230.972289 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 230
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.560833055Z 1230.972290 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.593776655Z 1231.005686 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 232
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.593778535Z 1231.005688 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.627260377Z 1231.039259 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 234
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.627262257Z 1231.039260 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.661404981Z 1231.073457 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 236
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.661406861Z 1231.073459 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.695588266Z 1231.107064 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 238
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.695590146Z 1231.107066 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.729802390Z 1231.141550 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 240
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.729816710Z 1231.141551 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.763238192Z 1231.175211 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 242
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.763240112Z 1231.175213 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.796818515Z 1231.208822 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 244
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.796820555Z 1231.208824 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.830346437Z 1231.242349 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 246
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.830348477Z 1231.242351 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.863849639Z 1231.275800 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 248
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.863851639Z 1231.275802 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.897381001Z 1231.309379 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 250
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.897399121Z 1231.309381 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.931630806Z 1231.343541 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 252
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.931632806Z 1231.343542 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.966259732Z 1231.378229 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 254
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:17.966261612Z 1231.378231 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.000475897Z 1231.412480 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 256
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.000478377Z 1231.412481 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.007182161Z 1231.419212 [NR_MAC] I (print_ue_mac_stats:99)         UE 0 RNTI e931 stats sfn: 256.8, cumulated bad DCI 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.007207161Z     DL Chan: SSB 0 SINR 27.7 dB RSRP -52 dBm, RI 1 CQI: N/A
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.007209441Z     DL harq: 930/1/1/1 avg code rate 0.1, avg bit/symbol 2.0, avg per TB: (nb RBs 8.5, nb symbols 12.4)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.007229281Z     UL harq: 4969/0 avg code rate 0.3, avg bit/symbol 2.4, avg per TB: (nb RBs 8.8, nb symbols 10.0)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.035773985Z 1231.447235 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 258
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.035776065Z 1231.447236 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.071065233Z 1231.481050 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 260
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.071067114Z 1231.481051 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.102803829Z 1231.514765 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 262
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.102805829Z 1231.514766 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.137143474Z 1231.548545 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 264
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.137145634Z 1231.548546 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.170975917Z 1231.582601 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 266
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.170977957Z 1231.582602 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.204894640Z 1231.616204 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 268
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.204896880Z 1231.616205 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.237801480Z 1231.649775 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 270
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.237803480Z 1231.649777 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.273404730Z 1231.683173 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 272
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.273406610Z 1231.683174 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.305067685Z 1231.717091 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 274
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.305069725Z 1231.717092 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.339917491Z 1231.751394 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 276
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.339919451Z 1231.751395 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.373367373Z 1231.784860 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 278
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.373369253Z 1231.784862 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.408906582Z 1231.819451 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 280
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.408909262Z 1231.819453 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.442327304Z 1231.853739 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 282
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.442344424Z 1231.853741 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.476734389Z 1231.888672 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 284
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.476786269Z 1231.888673 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.512387479Z 1231.922969 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 286
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.512389479Z 1231.922971 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.545336479Z 1231.956552 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 288
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.545338959Z 1231.956553 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.579830404Z 1231.991114 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 290
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.579845164Z 1231.991115 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.613482887Z 1232.024850 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 292
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.613484967Z 1232.024851 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.648122573Z 1232.058761 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 294
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.648125133Z 1232.058762 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.681087173Z 1232.093019 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 296
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.681089213Z 1232.093021 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.715934819Z 1232.127296 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 298
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.715936779Z 1232.127297 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.750062943Z 1232.162051 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 300
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.750064903Z 1232.162052 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.784492549Z 1232.196286 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 302
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.784494509Z 1232.196287 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.818355832Z 1232.230361 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 304
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.818358432Z 1232.230362 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.852569916Z 1232.264555 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 306
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.852571916Z 1232.264556 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.887333003Z 1232.298810 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 308
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.887335043Z 1232.298812 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.921111126Z 1232.333032 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 310
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.921113126Z 1232.333034 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.954609408Z 1232.366578 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 312
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.954611328Z 1232.366580 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.988102249Z 1232.400162 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 314
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:18.988104369Z 1232.400164 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.005052071Z 1232.416966 [NR_RRC] D (rrc_ue_generate_measure:4106)  Generating MeasurementReport with 0 neighboring cells
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.005054031Z 1232.416982 [NR_RRC] I (do_nrMeasurementReport_:961)   MeasurementReport Encoded 53 bits (7 bytes)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.021781612Z 1232.433789 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 316
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.021783532Z 1232.433790 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.055647215Z 1232.467679 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 318
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.055649175Z 1232.467681 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.090033500Z 1232.501406 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 320
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.090052660Z 1232.501407 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.123756982Z 1232.535716 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 322
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.123758982Z 1232.535718 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.157950786Z 1232.569937 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 324
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.157952786Z 1232.569939 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.192618232Z 1232.604198 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 326
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.192620712Z 1232.604200 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.225508512Z 1232.637573 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 328
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.225510552Z 1232.637574 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.259465795Z 1232.670884 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 330
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.259467675Z 1232.670886 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.292984797Z 1232.704468 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 332
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.292986797Z 1232.704469 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.326503078Z 1232.738487 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 334
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.326505118Z 1232.738488 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.361488845Z 1232.773176 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 336
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.361490725Z 1232.773177 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.395295408Z 1232.807274 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 338
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.395297288Z 1232.807275 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.429501292Z 1232.841168 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 340
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.429503252Z 1232.841170 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.462524612Z 1232.874516 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 342
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.462526532Z 1232.874518 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.497132498Z 1232.909090 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 344
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.497134618Z 1232.909091 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.530755740Z 1232.942728 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 346
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.530757860Z 1232.942729 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.564417862Z 1232.976423 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 348
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.564419942Z 1232.976425 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.598622027Z 1233.010632 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 350
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.598623907Z 1233.010634 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.632517710Z 1233.044415 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 352
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.632519630Z 1233.044416 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.666325032Z 1233.078287 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 354
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.666328672Z 1233.078289 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.700846118Z 1233.112773 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 356
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.700847998Z 1233.112774 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.734754721Z 1233.146733 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 358
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.734756761Z 1233.146734 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.769439127Z 1233.179976 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 360
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.769441087Z 1233.179977 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.801837804Z 1233.213823 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 362
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.801839964Z 1233.213824 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.836083809Z 1233.247520 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 364
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.836085769Z 1233.247522 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.869144009Z 1233.281138 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 366
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.869145969Z 1233.281139 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.903292573Z 1233.315219 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 368
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.903294453Z 1233.315220 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.937289656Z 1233.349017 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 370
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.937308016Z 1233.349018 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.975277914Z 1233.382644 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 372
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:19.975279834Z 1233.382646 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.005008662Z 1233.416547 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 374
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.005010542Z 1233.416549 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.049401383Z 1233.450487 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 376
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.049403903Z 1233.450488 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.072977669Z 1233.484700 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 378
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.072979629Z 1233.484702 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.107261913Z 1233.518687 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 380
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.107263953Z 1233.518689 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.141487117Z 1233.552975 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 382
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.141489037Z 1233.552976 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.176435804Z 1233.587041 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 384
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.176437764Z 1233.587042 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.188526648Z 1233.593861 [NR_MAC] I (print_ue_mac_stats:99)         UE 0 RNTI e931 stats sfn: 384.8, cumulated bad DCI 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.188555688Z     DL Chan: SSB 0 SINR 29.1 dB RSRP -52 dBm, RI 1 CQI: N/A
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.188893409Z     DL harq: 948/1/1/1 avg code rate 0.1, avg bit/symbol 2.0, avg per TB: (nb RBs 8.6, nb symbols 12.4)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.188970769Z     UL harq: 5029/0 avg code rate 0.3, avg bit/symbol 2.4, avg per TB: (nb RBs 9.0, nb symbols 10.0)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.210989369Z 1233.620982 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 386
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.210991609Z 1233.620983 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.243270486Z 1233.654664 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 388
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.243272486Z 1233.654665 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.278965855Z 1233.688289 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 390
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.278967855Z 1233.688290 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.312232856Z 1233.722074 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 392
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.312235016Z 1233.722075 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.345117055Z 1233.757065 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 394
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.345119135Z 1233.757067 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.387606849Z 1233.799616 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 396
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.387624089Z 1233.799617 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.429273640Z 1233.841164 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 398
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.429275720Z 1233.841166 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.470245629Z 1233.882242 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 400
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.470247629Z 1233.882243 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.511809820Z 1233.923653 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 402
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.511824700Z 1233.923654 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.552833848Z 1233.963486 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 404
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.552835808Z 1233.963487 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.585412806Z 1233.997505 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 406
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.585414766Z 1233.997507 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.620146612Z 1234.031724 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 408
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.620149012Z 1234.031725 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.654081575Z 1234.065449 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 410
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.654083575Z 1234.065450 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.688170219Z 1234.099416 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 412
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.688172179Z 1234.099418 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.724598071Z 1234.133430 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 414
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.724600911Z 1234.133431 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.755673584Z 1234.167238 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 416
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.755675544Z 1234.167239 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.791147952Z 1234.201525 [NR_RRC] D (rrc_ue_generate_measure:4106)  Generating MeasurementReport with 0 neighboring cells
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.791150072Z 1234.201542 [NR_RRC] I (do_nrMeasurementReport_:961)   MeasurementReport Encoded 53 bits (7 bytes)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.791164752Z 1234.201574 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 418
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.791166712Z 1234.201575 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.824618274Z 1234.235188 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 420
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.824620154Z 1234.235190 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.857860394Z 1234.269469 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 422
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.857862354Z 1234.269471 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.891984198Z 1234.303386 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 424
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.891986398Z 1234.303387 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.925618560Z 1234.337278 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 426
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.925620440Z 1234.337280 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.961335409Z 1234.372431 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 428
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.961337369Z 1234.372432 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.995274292Z 1234.407025 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 430
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:20.995276612Z 1234.407026 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.029587056Z 1234.441267 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 432
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.029589056Z 1234.441269 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.064406502Z 1234.475776 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 434
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.064408542Z 1234.475778 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.097436502Z 1234.509425 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 436
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.097438742Z 1234.509427 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.131846947Z 1234.543242 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 438
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.131848827Z 1234.543243 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.166222911Z 1234.578227 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 440
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.166242751Z 1234.578229 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.199812713Z 1234.611826 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 442
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.199814833Z 1234.611827 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.234219037Z 1234.646094 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 444
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.234221037Z 1234.646095 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.267828479Z 1234.679863 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 446
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.267830919Z 1234.679864 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.302564324Z 1234.714350 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 448
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.302566284Z 1234.714352 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.338052253Z 1234.748711 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 450
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.338054293Z 1234.748713 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.371020372Z 1234.782808 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 452
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.371022412Z 1234.782810 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.405268496Z 1234.816818 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 454
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.405270696Z 1234.816820 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.439456500Z 1234.850600 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 456
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.439458420Z 1234.850601 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.473295822Z 1234.884715 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 458
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.473297702Z 1234.884716 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.507508506Z 1234.919170 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 460
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.507510626Z 1234.919172 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.543069915Z 1234.953105 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 462
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.543072035Z 1234.953106 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.576600876Z 1234.987727 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 464
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.576602916Z 1234.987728 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.611120641Z 1235.022392 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 466
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.611122721Z 1235.022393 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.646428649Z 1235.057045 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 468
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.646431049Z 1235.057047 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.680992174Z 1235.091852 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 470
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.680994294Z 1235.091853 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.715267498Z 1235.126127 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 472
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.715269498Z 1235.126128 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.748258977Z 1235.160252 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 474
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.748260977Z 1235.160254 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.783914426Z 1235.195219 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 476
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.783916386Z 1235.195220 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.819591716Z 1235.229909 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 478
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.819593876Z 1235.229910 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.853740159Z 1235.264268 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 480
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.853742559Z 1235.264270 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.886927359Z 1235.298856 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 482
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.886950439Z 1235.298858 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.922277047Z 1235.333717 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 484
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.922279007Z 1235.333718 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.956366851Z 1235.367819 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 486
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.956368811Z 1235.367820 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.991118456Z 1235.401560 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 488
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:21.991120376Z 1235.401561 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.024091496Z 1235.435402 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 490
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.024110656Z 1235.435403 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.057534656Z 1235.469194 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 492
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.057536816Z 1235.469195 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.091436819Z 1235.502952 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 494
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.091438659Z 1235.502954 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.124672739Z 1235.536701 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 496
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.124676099Z 1235.536703 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.158929063Z 1235.570892 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 498
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.158931063Z 1235.570894 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.193120306Z 1235.605106 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 500
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.193122266Z 1235.605108 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.227179189Z 1235.639121 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 502
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.227181149Z 1235.639123 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.261136032Z 1235.672571 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 504
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.261138192Z 1235.672572 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.294304152Z 1235.706350 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 506
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.294306152Z 1235.706351 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.327812193Z 1235.739738 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 508
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.327814153Z 1235.739739 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.361513355Z 1235.773531 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 510
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.361515475Z 1235.773532 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.395501237Z 1235.807502 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 512
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.395503277Z 1235.807504 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.402392062Z 1235.814399 [NR_MAC] I (print_ue_mac_stats:99)         UE 0 RNTI e931 stats sfn: 512.8, cumulated bad DCI 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.402411062Z     DL Chan: SSB 0 SINR 28.3 dB RSRP -52 dBm, RI 1 CQI: N/A
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.402413422Z     DL harq: 968/1/1/1 avg code rate 0.1, avg bit/symbol 2.0, avg per TB: (nb RBs 8.8, nb symbols 12.4)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.402415382Z     UL harq: 5081/0 avg code rate 0.3, avg bit/symbol 2.4, avg per TB: (nb RBs 9.0, nb symbols 9.9)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.433939856Z 1235.845880 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 514
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.433941736Z 1235.845881 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.463466283Z 1235.875477 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 516
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.463483843Z 1235.875479 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.497665607Z 1235.909365 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 518
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.497667607Z 1235.909367 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.531424529Z 1235.943445 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 520
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.531426409Z 1235.943446 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.548472190Z 1235.960455 [NR_RRC] D (rrc_ue_generate_measure:4106)  Generating MeasurementReport with 0 neighboring cells
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.548474070Z 1235.960472 [NR_RRC] I (do_nrMeasurementReport_:961)   MeasurementReport Encoded 53 bits (7 bytes)
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.565607372Z 1235.977348 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 522
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.565609332Z 1235.977349 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.599217613Z 1236.011192 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 524
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.599219653Z 1236.011194 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.632958815Z 1236.044926 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 526
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.632960735Z 1236.044928 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.666353056Z 1236.078304 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 528
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.666354976Z 1236.078305 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.700042778Z 1236.112046 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 530
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.700044738Z 1236.112048 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.734778503Z 1236.146780 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 532
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.734780423Z 1236.146781 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.769022467Z 1236.180430 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 534
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.769024427Z 1236.180431 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.803169950Z 1236.215220 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 536
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.803171990Z 1236.215221 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.836581511Z 1236.248592 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 538
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.836583711Z 1236.248593 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.871013075Z 1236.282327 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 540
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.871015315Z 1236.282328 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.903744394Z 1236.315707 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 542
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.903746394Z 1236.315709 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.937429675Z 1236.349457 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 544
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.937431635Z 1236.349458 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.972162321Z 1236.383516 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 546
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:22.972164241Z 1236.383517 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.005518001Z 1236.417502 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 548
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.005520081Z 1236.417503 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.038925202Z 1236.450980 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 550
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.038927202Z 1236.450981 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.073056525Z 1236.484554 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 552
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.073058445Z 1236.484556 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.106469366Z 1236.518330 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 554
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.106486886Z 1236.518331 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.143909181Z 1236.552047 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 556
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.143911101Z 1236.552049 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.174045369Z 1236.586014 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 558
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.174047329Z 1236.586015 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.208617574Z 1236.620339 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 560
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.208634854Z 1236.620341 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.244378583Z 1236.654042 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 562
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.244380503Z 1236.654043 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.275520935Z 1236.687498 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 564
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.275522855Z 1236.687499 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.310464501Z 1236.720993 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 566
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.310467141Z 1236.720994 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.342822378Z 1236.754235 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 568
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.342824378Z 1236.754236 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.375846737Z 1236.787600 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 570
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.375852377Z 1236.787602 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.409407218Z 1236.821437 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 572
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.409409178Z 1236.821438 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.443498381Z 1236.855535 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 574
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.443500621Z 1236.855537 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.478251906Z 1236.889457 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 576
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.478253866Z 1236.889458 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.511462466Z 1236.922818 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 578
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.511464466Z 1236.922819 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.545971431Z 1236.957244 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 580
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.545973631Z 1236.957245 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.580302635Z 1236.991550 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 582
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.580304595Z 1236.991552 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.614591478Z 1237.025986 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 584
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.614593518Z 1237.025987 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.648484361Z 1237.059982 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 586
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.648486441Z 1237.059983 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.682278522Z 1237.093557 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 588
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.682280842Z 1237.093558 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.716458566Z 1237.127139 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 590
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.716460486Z 1237.127140 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.748999883Z 1237.160850 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 592
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.749001883Z 1237.160851 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.782621284Z 1237.194306 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 594
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.782623244Z 1237.194308 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.815800644Z 1237.227693 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 596
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.815803204Z 1237.227695 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.849555846Z 1237.261522 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 598
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.849557766Z 1237.261524 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.883661049Z 1237.295609 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 600
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.883663049Z 1237.295611 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.917666171Z 1237.329631 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 602
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.917668171Z 1237.329632 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.951633254Z 1237.363226 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 604
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.951635214Z 1237.363228 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.985777497Z 1237.397296 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 606
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:23.985779417Z 1237.397297 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.019289418Z 1237.431264 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 608
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.019291378Z 1237.431266 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.053916823Z 1237.465288 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 610
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.053931503Z 1237.465289 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.088171146Z 1237.500175 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 612
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.088173266Z 1237.500176 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.122852511Z 1237.534777 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 614
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.122854591Z 1237.534778 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.157599116Z 1237.569566 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 616
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.157601476Z 1237.569568 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.192498602Z 1237.604533 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 618
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.192500602Z 1237.604534 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.228138210Z 1237.639556 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 620
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.228140170Z 1237.639558 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.261724451Z 1237.673174 [NR_RRC] D (rrc_nrue:3425)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND frame 622
+rfsim5g-oai-nr-ue  | 2026-12-02T13:46:24.261726731Z 1237.673175 [NR_RRC] D (rrc_nrue:3492)                 [UE 0] RNTI 0xe931 Received NR_RRC_MAC_BCCH_DATA_IND: gNB 0

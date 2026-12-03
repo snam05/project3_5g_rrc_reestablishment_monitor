@@ -1,0 +1,59 @@
+rfsim5g-oai-upf  | 2026-12-02T16:08:04.202810697Z [2026-12-02 17:08:04.202] [pfcp_switch] [debug] tun queue balance -- q0: rx 10 tx 5; rcu retired 0, peak 0
+rfsim5g-oai-upf  | 2026-12-02T16:08:11.825641126Z [2026-12-02 17:08:11.825] [upf_n4 ] [info] handle_receive(16 bytes)
+rfsim5g-oai-upf  | 2026-12-02T16:08:11.825651726Z [2026-12-02 17:08:11.825] [upf_n4 ] [info] Received SX HEARTBEAT REQUEST
+rfsim5g-oai-upf  | 2026-12-02T16:08:14.397410139Z [2026-12-02 17:08:14.392] [pfcp_switch] [debug] tun queue balance -- q0: rx 19 tx 14; rcu retired 0, peak 0
+rfsim5g-oai-upf  | 2026-12-02T16:08:21.827007632Z [2026-12-02 17:08:21.826] [upf_n4 ] [info] handle_receive(16 bytes)
+rfsim5g-oai-upf  | 2026-12-02T16:08:21.827017712Z [2026-12-02 17:08:21.826] [upf_n4 ] [info] Received SX HEARTBEAT REQUEST
+rfsim5g-oai-upf  | 2026-12-02T16:08:24.564482677Z [2026-12-02 17:08:24.563] [pfcp_switch] [debug] tun queue balance -- q0: rx 48 tx 44; rcu retired 0, peak 0
+rfsim5g-oai-upf  | 2026-12-02T16:08:31.833514232Z [2026-12-02 17:08:31.833] [upf_n4 ] [info] handle_receive(16 bytes)
+rfsim5g-oai-upf  | 2026-12-02T16:08:31.833533192Z [2026-12-02 17:08:31.833] [upf_n4 ] [info] Received SX HEARTBEAT REQUEST
+rfsim5g-oai-upf  | 2026-12-02T16:08:34.596607367Z [2026-12-02 17:08:34.595] [pfcp_switch] [debug] tun queue balance -- q0: rx 88 tx 84; rcu retired 0, peak 0
+rfsim5g-oai-upf  | 2026-12-02T16:08:41.837006377Z [2026-12-02 17:08:41.836] [upf_n4 ] [info] handle_receive(16 bytes)
+rfsim5g-oai-upf  | 2026-12-02T16:08:41.837013337Z [2026-12-02 17:08:41.836] [upf_n4 ] [info] Received SX HEARTBEAT REQUEST
+rfsim5g-oai-smf  | 2026-12-02T16:08:06.824129009Z [2026-12-02 17:08:06.824] [smf_n4 ] [info] TIME-OUT event timer id 34
+rfsim5g-oai-smf  | 2026-12-02T16:08:11.825531046Z [2026-12-02 17:08:11.825] [smf_n4 ] [info] TIME-OUT event timer id 35
+rfsim5g-oai-smf  | 2026-12-02T16:08:11.825561326Z [2026-12-02 17:08:11.825] [smf_n4 ] [info] PFCP HEARTBEAT PROCEDURE hash 16073795300291001156 starting
+rfsim5g-oai-smf  | 2026-12-02T16:08:11.825577846Z [2026-12-02 17:08:11.825] [smf_n4 ] [info] handle_receive(16 bytes)
+rfsim5g-oai-smf  | 2026-12-02T16:08:11.825581486Z [2026-12-02 17:08:11.825] [smf_n4 ] [debug] handle_receive_pfcp_msg msg type 2 length 12
+rfsim5g-oai-smf  | 2026-12-02T16:08:16.827607124Z [2026-12-02 17:08:16.827] [smf_n4 ] [info] TIME-OUT event timer id 38
+rfsim5g-oai-smf  | 2026-12-02T16:08:21.826910271Z [2026-12-02 17:08:21.826] [smf_n4 ] [info] TIME-OUT event timer id 39
+rfsim5g-oai-smf  | 2026-12-02T16:08:21.826946631Z [2026-12-02 17:08:21.826] [smf_n4 ] [info] PFCP HEARTBEAT PROCEDURE hash 16073795300291001156 starting
+rfsim5g-oai-smf  | 2026-12-02T16:08:21.829137039Z [2026-12-02 17:08:21.829] [smf_n4 ] [info] handle_receive(16 bytes)
+rfsim5g-oai-smf  | 2026-12-02T16:08:21.829219160Z [2026-12-02 17:08:21.829] [smf_n4 ] [debug] handle_receive_pfcp_msg msg type 2 length 12
+rfsim5g-oai-smf  | 2026-12-02T16:08:26.828104944Z [2026-12-02 17:08:26.827] [smf_n4 ] [info] TIME-OUT event timer id 42
+rfsim5g-oai-smf  | 2026-12-02T16:08:31.833541272Z [2026-12-02 17:08:31.832] [smf_n4 ] [info] TIME-OUT event timer id 43
+rfsim5g-oai-smf  | 2026-12-02T16:08:31.833564512Z [2026-12-02 17:08:31.832] [smf_n4 ] [info] PFCP HEARTBEAT PROCEDURE hash 16073795300291001156 starting
+rfsim5g-oai-smf  | 2026-12-02T16:08:31.836080841Z [2026-12-02 17:08:31.835] [smf_n4 ] [info] handle_receive(16 bytes)
+rfsim5g-oai-smf  | 2026-12-02T16:08:31.836165241Z [2026-12-02 17:08:31.835] [smf_n4 ] [debug] handle_receive_pfcp_msg msg type 2 length 12
+rfsim5g-oai-smf  | 2026-12-02T16:08:36.835977187Z [2026-12-02 17:08:36.835] [smf_n4 ] [info] TIME-OUT event timer id 46
+rfsim5g-oai-smf  | 2026-12-02T16:08:41.836934337Z [2026-12-02 17:08:41.836] [smf_n4 ] [info] TIME-OUT event timer id 47
+rfsim5g-oai-smf  | 2026-12-02T16:08:41.836957017Z [2026-12-02 17:08:41.836] [smf_n4 ] [info] PFCP HEARTBEAT PROCEDURE hash 16073795300291001156 starting
+rfsim5g-oai-smf  | 2026-12-02T16:08:41.836992217Z [2026-12-02 17:08:41.836] [smf_n4 ] [info] handle_receive(16 bytes)
+rfsim5g-oai-smf  | 2026-12-02T16:08:41.836996377Z [2026-12-02 17:08:41.836] [smf_n4 ] [debug] handle_receive_pfcp_msg msg type 2 length 12
+rfsim5g-oai-upf  | 2026-12-02T16:08:44.620190663Z [2026-12-02 17:08:44.618] [pfcp_switch] [debug] tun queue balance -- q0: rx 128 tx 124; rcu retired 0, peak 0
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543090851Z [2026-12-02 16:08:10.542] [amf_app] [info] 
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543131012Z    |------------------------------------------------------------------------------------------------------------------------------------------------------------|
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543134492Z    |----------------------------------------------------------------------gNBs' Information---------------------------------------------------------------------|
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543136732Z    |  Index |               Status               |              Global Id             |              gNB Name              |                PLMN                |
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543138892Z    |    1   |              Connected             |               0x0E00               |               gNB-OAI              |               208,99               |
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543140972Z    |------------------------------------------------------------------------------------------------------------------------------------------------------------|
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543143012Z 
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543144612Z    |-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543146772Z    |---------------------------------------------------------------------UEs' Information----------------------------------------------------------------------|
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543149132Z    |  Index |     5GMM State     |                IMSI/SUPI               |        GUTI        |   RAN UE NGAP ID   |   AMF UE NGAP ID   |        PLMN        |       Cell Id      |
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543151412Z    |    1   |   5GMM-REGISTERED  |             208990100001100            |20899010041135190152|        0x01        |        0x01        |       208,99       |      0000e014e     |
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543153652Z    |-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+rfsim5g-oai-amf  | 2026-12-02T16:08:10.543155692Z 
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542733369Z [2026-12-02 16:08:30.542] [amf_app] [info] 
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542769009Z    |------------------------------------------------------------------------------------------------------------------------------------------------------------|
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542806569Z    |----------------------------------------------------------------------gNBs' Information---------------------------------------------------------------------|
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542823689Z    |  Index |               Status               |              Global Id             |              gNB Name              |                PLMN                |
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542826329Z    |    1   |              Connected             |               0x0E00               |               gNB-OAI              |               208,99               |
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542828729Z    |------------------------------------------------------------------------------------------------------------------------------------------------------------|
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542830769Z 
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542832449Z    |-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542834449Z    |---------------------------------------------------------------------UEs' Information----------------------------------------------------------------------|
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542836569Z    |  Index |     5GMM State     |                IMSI/SUPI               |        GUTI        |   RAN UE NGAP ID   |   AMF UE NGAP ID   |        PLMN        |       Cell Id      |
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542838649Z    |    1   |   5GMM-REGISTERED  |             208990100001100            |20899010041135190152|        0x01        |        0x01        |       208,99       |      0000e014e     |
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542841609Z    |-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+rfsim5g-oai-amf  | 2026-12-02T16:08:30.542843689Z 

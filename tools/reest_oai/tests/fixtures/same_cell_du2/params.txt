@@ -1,0 +1,4 @@
+mode=split scenario=fade seconds=2.0 extra_args= serving_du=oai-du2
+trigger=2026-12-02T16:17:03.666638822Z since=2026-12-02T16:16:53.666638822Z
+capture_pre=10 capture_post=5 capture_max=90 capture_idle=20 capture_wait=5
+until=2026-12-02T16:17:29.878591790Z stop=final last_check=sessions=1,final=1,outcomes=FAILED

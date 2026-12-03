@@ -1,0 +1,120 @@
+rfsim5g-oai-cucp  | 2026-11-30T10:32:05.160116358Z 878996.997756 [F1AP]   D CU Task Received SCTP_DATA_IND for instance 0: sending SCTP message via assoc_id 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:05.160147878Z 878996.998011 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:05.160150798Z 878996.998017 [F1AP]   D CU_handle_UL_RRC_MESSAGE_TRANSFER 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:05.160152998Z 878996.998022 [F1AP]   D UL RRC MESSAGE for SRB 1 in DCCH 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:05.160155038Z 878996.998023 [F1AP]   D [UE 1] calling pdcp_data_ind for SRB 1 with size 13 (DCCH) 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:05.160156998Z 878997.019667 [NR_RRC] D RRC GNB Task Received F1AP_UL_RRC_MESSAGE for instance 0 from task TASK_PDCP_GNB
+rfsim5g-oai-cucp  | 2026-11-30T10:32:05.160159038Z 878997.019679 [NR_RRC] D UE 1: Decoding DCCH 1 size 7
+rfsim5g-oai-cucp  | 2026-11-30T10:32:05.160160758Z 878997.019698 [NR_RRC] D HO LOG: Meas Id is found: 1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:05.160162558Z 878997.019847 [PDCP]   D nr_pdcp_entity_recv_pdu: entity (SRB) 1 - rx_deliv = 21, rcvd_sn = 20 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:05.256918238Z 878997.112018 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-11-30T10:32:06.251769661Z 878998.112549 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-11-30T10:32:06.836944919Z 878998.697759 [F1AP]   D CU Task Received SCTP_DATA_IND for instance 0: sending SCTP message via assoc_id 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:06.837002839Z 878998.697852 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:06.837007479Z 878998.697857 [F1AP]   D CU_handle_UL_RRC_MESSAGE_TRANSFER 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:06.837009599Z 878998.697862 [F1AP]   D UL RRC MESSAGE for SRB 1 in DCCH 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:06.837011479Z 878998.697864 [F1AP]   D [UE 1] calling pdcp_data_ind for SRB 1 with size 13 (DCCH) 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:06.838141163Z 878998.698550 [NR_RRC] D RRC GNB Task Received F1AP_UL_RRC_MESSAGE for instance 0 from task TASK_PDCP_GNB
+rfsim5g-oai-cucp  | 2026-11-30T10:32:06.838161963Z 878998.698564 [NR_RRC] D UE 1: Decoding DCCH 1 size 7
+rfsim5g-oai-cucp  | 2026-11-30T10:32:06.838164403Z 878998.698608 [NR_RRC] D HO LOG: Meas Id is found: 1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:06.838166283Z 878998.698620 [PDCP]   D nr_pdcp_entity_recv_pdu: entity (SRB) 1 - rx_deliv = 22, rcvd_sn = 21 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:07.251676022Z 878999.112268 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-11-30T10:32:08.251191782Z 879000.112020 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-11-30T10:32:09.251270664Z 879001.112018 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-11-30T10:32:10.251230145Z 879002.112069 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-11-30T10:32:11.251420548Z 879003.112061 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-11-30T10:32:12.251552030Z 879004.112028 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-11-30T10:32:13.251400151Z 879005.112181 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.251233672Z 879006.112015 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.337956595Z 879006.198740 [F1AP]   D CU Task Received SCTP_DATA_IND for instance 0: sending SCTP message via assoc_id 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.338568998Z 879006.199389 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.338665358Z 879006.199569 [NR_RRC] D RRC GNB Task Received F1AP_INITIAL_UL_RRC_MESSAGE for instance 0 from task TASK_CU_F1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.338739238Z 879006.199626 [NR_RRC] I Decoding CCCH: RNTI a8f9, payload_size 6
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.338746878Z 879006.199642 [NR_RRC] D Received RRCReestablishmentRequest on UL-CCCH-Message (UE RNTI a8f9)
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.338750118Z 879006.199644 [NR_RRC] I Reestablishment RNTI a8f9 req C-RNTI 281b physCellId 0 cause Other Failure
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.338861559Z 879006.199745 [NR_RRC] I Removing SCells from DU (assoc_id=24) for UE 1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.338877479Z 879006.199775 [NR_RRC] I Adding new PCell (cell 12345678, assoc_id 24)
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.338904639Z 879006.199817 [NR_RRC] I Reestablishment update key pci=0, earfcn_dl=641280
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.339015719Z 879006.199903 [NR_RRC] D RRCReestablishment Encoded 13 bits (2 bytes)
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.339529801Z 879006.200360 [NR_RRC] A Send RRCReestablishment [2 bytes] to RNTI a8f9
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.339545281Z 879006.200427 [NR_RRC] I Set PDCP security UE 1 RNTI a8f9 nea 0 nia 2 in RRCReestablishment
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.339641242Z 879006.200503 [PDCP]   D UE 0001 re-establishment of SRB 1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.339651722Z 879006.200523 [PDCP]   I SRB 1 re-established
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.339654122Z 879006.200527 [PDCP]   D nr_pdcp_data_req_srb() called, size 2
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.339696522Z 879006.200563 [F1AP]   D CU Task Received F1AP_DL_RRC_MESSAGE for instance 0: sending SCTP message via assoc_id 24
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.339703682Z 879006.200587 [F1AP]   D CU send DL_RRC_MESSAGE_TRANSFER 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548234778Z 879006.409093 [F1AP]   D CU Task Received SCTP_DATA_IND for instance 0: sending SCTP message via assoc_id 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548248538Z 879006.409128 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548250818Z 879006.409131 [F1AP]   D CU_handle_UL_RRC_MESSAGE_TRANSFER 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548252738Z 879006.409135 [F1AP]   D UL RRC MESSAGE for SRB 1 in DCCH 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548254578Z 879006.409137 [F1AP]   D [UE 1] calling pdcp_data_ind for SRB 1 with size 8 (DCCH) 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548308378Z 879006.409148 [F1AP]   D CU Task Received SCTP_DATA_IND for instance 0: sending SCTP message via assoc_id 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548313178Z 879006.409152 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548315098Z 879006.409153 [F1AP]   D CU_handle_UL_RRC_MESSAGE_TRANSFER 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548316978Z 879006.409155 [F1AP]   D UL RRC MESSAGE for SRB 1 in DCCH 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548318778Z 879006.409156 [F1AP]   D [UE 1] calling pdcp_data_ind for SRB 1 with size 13 (DCCH) 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548372018Z 879006.409254 [PDCP]   D nr_pdcp_entity_recv_pdu: entity (SRB) 1 - rx_deliv = 1, rcvd_sn = 0 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548376338Z 879006.409277 [PDCP]   D nr_pdcp_entity_recv_pdu: entity (SRB) 1 - rx_deliv = 2, rcvd_sn = 1 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548378498Z 879006.409283 [NR_RRC] D RRC GNB Task Received F1AP_UL_RRC_MESSAGE for instance 0 from task TASK_PDCP_GNB
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548380618Z 879006.409288 [NR_RRC] D UE 1: Decoding DCCH 1 size 2
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548382778Z 879006.409297 [NR_RRC] A [UL] (cellID bc614e, UE ID 1 RNTI a8f9) Received RRCReestablishmentComplete
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.548384738Z 879006.409299 [NR_RRC] I UE 1 Processing NR_RRCReestablishmentComplete from UE
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552157312Z 879006.409312 [NR_RRC] D RRC GNB Task Received F1AP_UL_RRC_MESSAGE for instance 0 from task TASK_PDCP_GNB
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552175673Z 879006.409315 [NR_RRC] D UE 1: Decoding DCCH 1 size 7
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552178073Z 879006.409326 [NR_RRC] D HO LOG: Meas Id is found: 1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552179953Z 879006.409365 [F1AP]   D CU Task Received F1AP_UE_CONTEXT_MODIFICATION_REQ for instance 0: sending SCTP message via assoc_id 24
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552182313Z 879006.410599 [F1AP]   D CU Task Received SCTP_DATA_IND for instance 0: sending SCTP message via assoc_id 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552199273Z 879006.411112 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552201633Z 879006.411156 [NR_RRC] D RRC GNB Task Received F1AP_UE_CONTEXT_MODIFICATION_RESP for instance 0 from task TASK_DU_F1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552203633Z 879006.411162 [RRC]    D UE a8f9 storing CellGroupConfig encoded bytes for transparent forwarding (len=148)
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552205593Z 879006.411328 [NR_RRC] D Adding QFI 1 to PDU Session 1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552207313Z 879006.411336 [NR_RRC] D Transparent forwarding CellGroupConfig (len=148 bytes)
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552209233Z 879006.411400 [NR_RRC] D RRCReconfiguration: Encoded (204 bytes)
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552211673Z 879006.411494 [PDCP]   D UE 0001 re-establishment of SRB 2
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552213473Z 879006.411511 [PDCP]   I SRB 2 re-established
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552215313Z 879006.411536 [RRC]    D UE 1 using CU-UP assoc_id 22
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552217113Z 879006.411591 [NR_RRC] A [DL] (cellID bc614e, UE ID 1 RNTI a8f9) Generate RRCReconfiguration after re-establishment (bytes 204, xid 1)
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552219153Z 879006.411594 [PDCP]   D nr_pdcp_data_req_srb() called, size 204
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552220913Z 879006.411606 [E1AP]   D CUCP received E1AP_BEARER_CONTEXT_MODIFICATION_REQ for instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552222713Z 879006.411618 [F1AP]   D CU Task Received F1AP_DL_RRC_MESSAGE for instance 0: sending SCTP message via assoc_id 24
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552224633Z 879006.411636 [F1AP]   D CU send DL_RRC_MESSAGE_TRANSFER 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552226353Z 879006.411650 [E1AP]   D e1apCUCP_send_BEARER_CONTEXT_MODIFICATION_REQUEST: Sending ITTI message to SCTP Task
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552780835Z 879006.412907 [E1AP]   D CUCP received SCTP_DATA_IND for instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552792675Z 879006.412934 [E1AP]   D Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552795355Z 879006.412973 [NR_RRC] D RRC GNB Task Received E1AP_BEARER_CONTEXT_MODIFICATION_RESP for instance 0 from task TASK_CUUP_E1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552797635Z 879006.412977 [NR_RRC] I Received E1AP Bearer Context Modification Response for UE CU-CP ID 1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.552799595Z 879006.412979 [RRC]    I UE 1: PDU session ID 1 modified 1 bearers, setup 0 bearers
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.680894992Z 879006.541734 [F1AP]   D CU Task Received SCTP_DATA_IND for instance 0: sending SCTP message via assoc_id 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.680908752Z 879006.541769 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.680911032Z 879006.541772 [F1AP]   D CU_handle_UL_RRC_MESSAGE_TRANSFER 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.680912952Z 879006.541777 [F1AP]   D UL RRC MESSAGE for SRB 1 in DCCH 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.680914832Z 879006.541778 [F1AP]   D [UE 1] calling pdcp_data_ind for SRB 1 with size 8 (DCCH) 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.682973759Z 879006.541894 [NR_RRC] D RRC GNB Task Received F1AP_UL_RRC_MESSAGE for instance 0 from task TASK_PDCP_GNB
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.682985519Z 879006.541902 [NR_RRC] D UE 1: Decoding DCCH 1 size 2
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.683003639Z 879006.541938 [NR_RRC] A [UL] (cellID bc614e, UE ID 1 RNTI a8f9) Received RRCReconfigurationComplete
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.683006199Z 879006.541981 [F1AP]   D CU Task Received F1AP_UE_CONTEXT_MODIFICATION_REQ for instance 0: sending SCTP message via assoc_id 24
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.683008560Z 879006.542068 [PDCP]   D nr_pdcp_entity_recv_pdu: entity (SRB) 1 - rx_deliv = 3, rcvd_sn = 2 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.683781962Z 879006.544609 [F1AP]   D CU Task Received SCTP_DATA_IND for instance 0: sending SCTP message via assoc_id 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.683808922Z 879006.544656 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.683812802Z 879006.544689 [NR_RRC] D RRC GNB Task Received F1AP_UE_CONTEXT_MODIFICATION_RESP for instance 0 from task TASK_DU_F1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.689362863Z 879006.549995 [F1AP]   D CU Task Received SCTP_DATA_IND for instance 0: sending SCTP message via assoc_id 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.689380543Z 879006.550032 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.689382863Z 879006.550035 [F1AP]   D CU_handle_UL_RRC_MESSAGE_TRANSFER 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.689384783Z 879006.550038 [F1AP]   D UL RRC MESSAGE for SRB 1 in DCCH 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.689396343Z 879006.550040 [F1AP]   D [UE 1] calling pdcp_data_ind for SRB 1 with size 13 (DCCH) 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.691270830Z 879006.552135 [PDCP]   D nr_pdcp_entity_recv_pdu: entity (SRB) 1 - rx_deliv = 4, rcvd_sn = 3 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.691282510Z 879006.552143 [NR_RRC] D RRC GNB Task Received F1AP_UL_RRC_MESSAGE for instance 0 from task TASK_PDCP_GNB
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.691284990Z 879006.552151 [NR_RRC] D UE 1: Decoding DCCH 1 size 7
+rfsim5g-oai-cucp  | 2026-11-30T10:32:14.691287150Z 879006.552168 [NR_RRC] D HO LOG: Meas Id is found: 1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:15.252779520Z 879007.112072 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-11-30T10:32:16.251298917Z 879008.112022 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
+rfsim5g-oai-cucp  | 2026-11-30T10:32:16.457124803Z 879008.317979 [F1AP]   D CU Task Received SCTP_DATA_IND for instance 0: sending SCTP message via assoc_id 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:16.457140363Z 879008.318021 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-cucp  | 2026-11-30T10:32:16.457142563Z 879008.318025 [F1AP]   D CU_handle_UL_RRC_MESSAGE_TRANSFER 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:16.457144363Z 879008.318029 [F1AP]   D UL RRC MESSAGE for SRB 1 in DCCH 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:16.457146163Z 879008.318031 [F1AP]   D [UE 1] calling pdcp_data_ind for SRB 1 with size 13 (DCCH) 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:16.457258163Z 879008.318127 [NR_RRC] D RRC GNB Task Received F1AP_UL_RRC_MESSAGE for instance 0 from task TASK_PDCP_GNB
+rfsim5g-oai-cucp  | 2026-11-30T10:32:16.458464568Z 879008.318167 [NR_RRC] D UE 1: Decoding DCCH 1 size 7
+rfsim5g-oai-cucp  | 2026-11-30T10:32:16.458484608Z 879008.318195 [NR_RRC] D HO LOG: Meas Id is found: 1
+rfsim5g-oai-cucp  | 2026-11-30T10:32:16.458487408Z 879008.318370 [PDCP]   D nr_pdcp_entity_recv_pdu: entity (SRB) 1 - rx_deliv = 5, rcvd_sn = 4 
+rfsim5g-oai-cucp  | 2026-11-30T10:32:17.251258198Z 879009.112029 [NR_RRC] D RRC GNB Task Received TIMER_HAS_EXPIRED for instance 0 from task TASK_TIMER
