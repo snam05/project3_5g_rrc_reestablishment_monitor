@@ -33,7 +33,7 @@ Một mạng 5G SA thu nhỏ gồm 7 container Docker (theo Compose mẫu của 
 | Thành phần | Container · IP | Vai trò | Ghi nhớ khi bảo vệ |
 |---|---|---|---|
 | UE mô phỏng | `oai-nr-ue` · 192.168.71.150 | `nr-uesoftmodem`: điện thoại 5G (RRC/PDCP/RLC/MAC/PHY + NAS) | Là client RFsim; bật `chanmod` và telnet :9090 để vặn suy hao |
-| gNB | `oai-gnb` · 192.168.71.140 | `nr-softmodem` monolithic (CU+DU một tiến trình) | Là server RFsim (TCP 4043); nhận `RRCReestablishmentRequest` |
+| CU-CP, CU-UP, DU | `oai-cucp`, `oai-cuup`, `oai-du` (IP cần xác minh) | `nr-softmodem` (CU-CP, DU) và `nr-cuup`, ba tiến trình tách, F1AP và E1AP qua SCTP | Là server RFsim (TCP 4043); nhận `RRCReestablishmentRequest` |
 | AMF | `oai-amf` · .71.132 | Đăng ký, di động, NAS; N2 (NGAP/SCTP 38412) | Cấu hình "mini": AMF tự làm AUSF/UDM, đọc thuê bao từ MySQL |
 | SMF | `oai-smf` · .71.133 | Quản lý PDU session, cấp IP UE, điều khiển UPF qua N4 (PFCP) | Giữ **UE pool** 12.1.1.0/24 |
 | UPF | `oai-upf` · .71.134 (N3) / .72.134 (N6) | Chuyển gói user plane: GTP-U ↔ IP | Đầu cuối tunnel GTP-U phía core |
@@ -89,13 +89,13 @@ Sơ đồ chi tiết (12 khối, nhãn OAI/3GPP): https://claude.ai/artifact/Hy7
 
 **Kiến trúc**
 
-1. *Lab gồm những gì?* 7 container: UE, gNB, AMF, SMF, UPF, MySQL, ext-dn; theo Compose mẫu của OAI, dự án chỉ thêm lớp phủ `compose.lab.yaml` và script `lab.sh`.
+1. *Lab gồm những gì?* 9 container: UE, CU-CP, CU-UP, DU, AMF, SMF, UPF, MySQL, ext-dn; theo Compose mẫu của OAI, dự án chỉ thêm lớp phủ `compose.split.yaml` và script `lab.sh`.
 2. *Không có radio thì "sóng" ở đâu?* RFsimulator: gNB và UE trao đổi mẫu IQ qua TCP 4043. Channel model của UE thêm suy hao và nhiễu AWGN vào mẫu downlink.
 3. *Vì sao hai mạng 192.168.71 và 72?* 71 là mạng nhà mạng (RAN, N2, N3, N4, SBI); 72 là N6 ra mạng dữ liệu. Tách đúng như kiến trúc 5G.
 4. *`oaitun_ue1` là gì?* Giao diện TUN UE tạo khi có PDU session; ứng dụng gửi gói vào đây thì gói đi qua ngăn xếp 5G.
 5. *UE lấy IP ở đâu?* SMF cấp từ UE pool 12.1.1.0/24 của DNN `oai`, gửi về UE trong NAS PDU Session Establishment Accept.
 6. *GTP-U khác VPN thế nào?* Cùng ý tưởng bọc IP trong IP/UDP, nhưng không mã hóa, mỗi PDU session một tunnel (TEID), và tunnel do SMF dựng qua PFCP/NGAP.
-7. *gNB monolithic nghĩa là gì?* CU và DU chạy chung một tiến trình; trong OAI các khối vẫn trao đổi bằng bản tin F1AP/E1AP nhưng truyền nội bộ.
+7. *Lab chạy CU/DU thế nào?* CU-CP, CU-UP và DU là ba container riêng; F1AP (CU-CP↔DU) và E1AP (CU-CP↔CU-UP) đi qua SCTP thật.
 8. *Vì sao ghim tag 2026.w47 cho cả mã và image?* Để mã đọc được trùng với binary đang chạy (hash in ra lúc khởi động trùng commit checkout).
 
 **Thủ tục**
@@ -163,7 +163,7 @@ Kỳ vọng: 7 container healthy, `oaitun_ue1: 12.1.1.x/24`, ping 0% loss, TTL 6
 ```bash
 lab/lab.sh baseline  # lưu lab/runs/<UTC>-baseline/
 ```
-Đọc lại luồng gắn mạng trong `gnb.log`/`ue.log` và so với PDF Hình 8 (RA → RRCSetup → Security → Registration Accept → PDU Session → DRB 1).
+Đọc lại luồng gắn mạng trong `cucp.log`, `cuup.log`, `du.log` và `ue.log` và so với PDF Hình 8 (RA → RRCSetup → Security → Registration Accept → PDU Session → DRB 1).
 
 ### 2.5 Khi một bước không qua
 
@@ -236,7 +236,7 @@ Mỗi lượt `rlf` tạo `lab/runs/<UTC>-rlf/`:
 
 | File | Nguồn | Đồng hồ trên mỗi dòng |
 |---|---|---|
-| `gnb.log` | `docker compose logs --timestamps oai-gnb` | UTC của Docker **và** monotonic của OAI (giây) |
+| `cucp.log`, `cuup.log`, `du.log` | `docker compose logs --timestamps oai-cucp` (tương tự `oai-cuup`, `oai-du`) | UTC của Docker **và** monotonic của OAI (giây) |
 | `ue.log` | như trên, `oai-nr-ue` | UTC Docker + monotonic OAI; dòng `[TELNETSRV]` chỉ có UTC |
 | `ping.txt` | `ping -D` trong UE | epoch (giây) |
 | `fade.txt` | stdout `fade.py` | không có; chỉ có `virtual=… wall=…` |
@@ -254,9 +254,9 @@ Chưa thu nhưng nên thêm: `core.log` (AMF/SMF/UPF) cho ca fallback (thấy NG
 
 ### 4.3 Bật mức log chi tiết
 
-- Hiện tại lab có `--log_config.global_log_options level,nocolor,time` (UE). ⚠️ Cần xác minh gNB có cùng cờ không: `lab/lab.sh compose config oai-gnb | grep USE_ADDITIONAL_OPTIONS`.
+- Hiện tại lab có `--log_config.global_log_options level,nocolor,time` (UE). `compose.split.yaml` đã đặt `USE_ADDITIONAL_OPTIONS` riêng cho CU-CP, CU-UP, DU (kèm cờ debug); xem bằng `lab/lab.sh compose config oai-du | grep USE_ADDITIONAL_OPTIONS`.
 - Mức log theo module dùng dạng `--log_config.<module>_log_level <level>` (ví dụ `debug`), thêm vào `USE_ADDITIONAL_OPTIONS`. ⚠️ Tên module chính xác (nr_rrc, nr_mac, pdcp…) cần đọc `common/utils/LOG/` tại tag 2026.w47.
-- Muốn đổi cho gNB phải thêm khối `oai-gnb.environment.USE_ADDITIONAL_OPTIONS` vào `compose.lab.yaml`, chép nguyên chuỗi gốc của OAI rồi nối cờ mới (Compose thay cả chuỗi, PDF §4.2).
+- Muốn đổi cho CU-CP/CU-UP/DU sửa khối `environment.USE_ADDITIONAL_OPTIONS` tương ứng trong `compose.split.yaml`, chép nguyên chuỗi gốc của OAI rồi nối cờ mới (Compose thay cả chuỗi, PDF §4.2).
 - ⚠️ Telnet của OAI có lệnh đổi mức log lúc đang chạy; cú pháp cần kiểm trong `telnetsrv.md`.
 - Không bật debug cho mọi thứ khi đo: log nhiều làm chậm RFsim và lệch số đo. Bật debug chỉ để hiểu; khi đo dùng `info` + log `[MEAS]`.
 
@@ -270,7 +270,7 @@ sudo tcpdump -i rfsim5g-public -w lab/runs/<UTC>-rlf/cp_n3.pcap 'sctp or udp por
 sudo tcpdump -i rfsim5g-traffic -w lab/runs/<UTC>-rlf/n6.pcap
 ```
 - Không bắt TCP 4043: đó là mẫu IQ, Wireshark không giải được.
-- Bản tin RRC không đi trên mạng Docker (gNB monolithic, RRC nằm trong mẫu IQ). Muốn thấy RRC trong Wireshark cần module pcap/tracer của OAI. ⚠️ Cần xác minh ở tag w47: tùy chọn `--opt.type pcap --opt.path …` (MAC-NR pcap) hoặc T tracer.
+- Bản tin RRC không đi trên mạng Docker (RRC của UE↔DU nằm trong mẫu IQ của RFsim; F1AP/E1AP giữa các container có đi trên mạng Docker). Muốn thấy RRC trong Wireshark cần module pcap/tracer của OAI. ⚠️ Cần xác minh ở tag w47: tùy chọn `--opt.type pcap --opt.path …` (MAC-NR pcap) hoặc T tracer.
 - Nên tích hợp tcpdump vào `lab.sh rlf` (chạy nền, dừng khi hết cửa sổ).
 
 ### 4.5 Điểm đo `[MEAS]` trong gNB (PDF §10.1)
