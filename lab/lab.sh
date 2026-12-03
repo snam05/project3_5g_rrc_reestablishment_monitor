@@ -10,20 +10,33 @@ versions_env="$lab_dir/versions.env"
 export TAG
 
 oai_dir="$lab_dir/upstream/openairinterface5g"
-compose_dir="$oai_dir/ci-scripts/yaml_files/5g_rfsimulator"
 runs_dir="$lab_dir/runs"
 ext_dn_ip=192.168.72.135
 core_services=(mysql oai-amf oai-smf oai-upf oai-ext-dn)
-ran_services=(oai-gnb oai-nr-ue)
 
 say() { printf '\n==> %s\n' "$*"; }
 die() { printf 'lỗi: %s\n' "$*" >&2; exit 1; }
 
-# File OAI nạp trước, compose.lab.yaml nạp sau để ghi đè. --project-directory giữ cho các đường dẫn
-# tương đối trong file OAI (../../conf_files/...) được hiểu từ thư mục 5g_rfsimulator.
+# Lab chỉ chạy chế độ tách: một gNB gồm CU-CP, CU-UP và hai DU (oai-du PCI 0, oai-du2 PCI 1), mỗi khối một container.
+compose_dir="$oai_dir/ci-scripts/yaml_files/5g_rfsimulator_e1"
+overlay="$lab_dir/compose.split.yaml"
+du_services=(oai-du oai-du2)
+gnb_services=(oai-cucp oai-cuup "${du_services[@]}")
+ran_services=("${gnb_services[@]}" oai-nr-ue)
+# Tên file log mỗi lần chạy: cucp.log, cuup.log, du.log, du2.log.
+log_name() { # service
+  case "$1" in oai-cucp) echo cucp ;; oai-cuup) echo cuup ;; oai-du) echo du ;; oai-du2) echo du2 ;; esac
+}
+# Model kênh rfsim ở UE ứng với mỗi DU (thứ tự DU nối vào UE, xem compose.split.yaml).
+du_model() { # service
+  case "$1" in oai-du) echo 0 ;; oai-du2) echo 1 ;; esac
+}
+
+# File OAI nạp trước, compose.split.yaml nạp sau để ghi đè. --project-directory giữ cho các đường dẫn
+# tương đối trong file OAI (../../conf_files/...) được hiểu từ thư mục 5g_rfsimulator_e1.
 dc() {
   docker compose --project-directory "$compose_dir" --env-file "$versions_env" \
-    -f "$compose_dir/docker-compose.yaml" -f "$lab_dir/compose.lab.yaml" "$@"
+    -f "$compose_dir/docker-compose.yaml" -f "$overlay" "$@"
 }
 
 need_checkout() {
@@ -32,7 +45,8 @@ need_checkout() {
 
 wait_for_log() { # service, regex, timeout(s)
   local svc=$1 pattern=$2 timeout=$3 t=0
-  until dc logs --no-color "$svc" 2>/dev/null | grep -qE "$pattern"; do
+  # grep đọc hết đầu vào (không -q): grep -q thoát sớm làm "docker compose logs" nhận SIGPIPE, pipefail báo lỗi.
+  until dc logs --no-color "$svc" 2>/dev/null | grep -E "$pattern" > /dev/null; do
     ((t += 2)) && ((t <= timeout)) || die "$svc: không thấy '$pattern' sau ${timeout}s (xem: $0 logs)"
     sleep 2
   done
@@ -70,7 +84,7 @@ write_versions() { # file
     dc images -q | sort -u | xargs -r docker image inspect \
       --format '{{index .RepoTags 0}} {{index .RepoDigests 0}} {{.Architecture}}'
     echo "# revision mà binary gNB/UE in ra khi khởi động"
-    dc logs --no-color oai-gnb oai-nr-ue 2>/dev/null | grep -m 4 -E 'Version:|Hash' || true
+    dc logs --no-color "${gnb_services[@]}" oai-nr-ue 2>/dev/null | grep -m 4 -E 'Version:|Hash' || true
   } > "$1"
 }
 
@@ -103,12 +117,21 @@ cmd_up() {
   need_checkout
   say "5G Core: ${core_services[*]}"
   dc up -d --wait --wait-timeout 180 "${core_services[@]}"
-  say "gNB"
-  dc up -d --no-deps --wait --wait-timeout 120 oai-gnb
-  wait_for_log oai-gnb 'Received NGSetupResponse' 90
-  say "NR-UE"
+  say "CU-CP"
+  dc up -d --no-deps --wait --wait-timeout 120 oai-cucp
+  wait_for_log oai-cucp 'Received NGSetupResponse' 90
+  say "CU-UP (E1 Setup với CU-CP)"
+  dc up -d --no-deps --wait --wait-timeout 120 oai-cuup
+  # UE là server rfsim nên lên trước; oai-du nối vào trước (model 0), oai-du2 sau (model 1, đỗ ở 65 dB).
+  say "NR-UE (server rfsim)"
   dc up -d --no-deps --wait --wait-timeout 120 oai-nr-ue
+  say "DU PCI 0 (F1 Setup với CU-CP)"
+  dc up -d --no-deps --wait --wait-timeout 120 oai-du
+  wait_for_log oai-du 'received F1 Setup Response' 90
   wait_for_ue_ip 120
+  say "DU2 PCI 1 (F1 Setup với CU-CP)"
+  dc up -d --no-deps --wait --wait-timeout 120 oai-du2
+  wait_for_log oai-du2 'received F1 Setup Response' 90
   cmd_status
 }
 
@@ -116,6 +139,7 @@ cmd_status() {
   need_checkout
   dc ps -a --format 'table {{.Name}}\t{{.Image}}\t{{.Status}}'
   echo "oaitun_ue1: $(ue_ip || true)"
+  echo "DU đang phục vụ UE: $(serving_du || echo 'không xác định')"
   dc exec -T oai-nr-ue ping -n -I oaitun_ue1 -c 5 -W 2 "$ext_dn_ip"
 }
 
@@ -125,7 +149,7 @@ cmd_baseline() {
   dir="$(new_run_dir baseline)"
   dc ps -a > "$dir/compose-ps.txt"
   dc logs --no-color --timestamps "${core_services[@]}" > "$dir/core.log"
-  dc logs --no-color --timestamps oai-gnb > "$dir/gnb.log"
+  for svc in "${gnb_services[@]}"; do dc logs --no-color --timestamps "$svc" > "$dir/$(log_name "$svc").log"; done
   dc logs --no-color --timestamps oai-nr-ue > "$dir/ue.log"
   dc exec -T oai-nr-ue ip -4 addr show oaitun_ue1 > "$dir/ue-tun.txt"
   dc exec -T oai-nr-ue ping -n -I oaitun_ue1 -c 10 -W 2 "$ext_dn_ip" | tee "$dir/ping.txt"
@@ -139,46 +163,330 @@ ping_gap() { # ping.txt
     END { if (n) printf "replies=%d max_gap=%.3fs (%.3f -> %.3f)\n", n, gap, a, b; else print "replies=0" }' "$1"
 }
 
-cmd_rlf() {
-  need_checkout
-  local seconds="${1:-2.0}" window="${PING_WINDOW:-30}" dir started fade_rc=0 ping_pid
-  shift || true
-  [ -n "$(ue_ip)" ] || die "UE chưa có IP, chạy $0 status trước"
-  dir="$(new_run_dir rlf)"
-  started="$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)"
-  echo "seconds=$seconds extra_args=$* ping_window=${window}s started=$started" > "$dir/params.txt"
+# Chép log của mọi container trong cùng một cửa sổ [since, until] (UTC ISO; until rỗng = tới hiện tại).
+snapshot_logs() { # dir, since, until
+  local dir=$1 since=$2 until=$3 svc win=(--since "$2")
+  [ -n "$until" ] && win+=(--until "$until")
+  for svc in "${gnb_services[@]}"; do
+    dc logs --no-color --timestamps "${win[@]}" "$svc" > "$dir/$(log_name "$svc").log"
+  done
+  dc logs --no-color --timestamps "${win[@]}" oai-nr-ue > "$dir/ue.log"
+  dc logs --no-color --timestamps "${win[@]}" "${core_services[@]}" > "$dir/core.log"
+}
 
-  # Ping 4 gói/giây trong suốt cửa sổ quan sát để thấy đoạn mất và lúc user plane trở lại.
-  dc exec -T oai-nr-ue ping -D -n -I oaitun_ue1 -i 0.25 -W 1 -w "$window" "$ext_dn_ip" \
-    < /dev/null > "$dir/ping.txt" 2>&1 &
-  ping_pid=$!
-  sleep 2
-  say "fade ${seconds}s (thời gian ảo)"
-  dc exec -T oai-nr-ue python3 - "$seconds" "$@" < "$lab_dir/fade.py" 2>&1 | tee "$dir/fade.txt" \
-    || fade_rc=$?
-  say "chờ hết cửa sổ ping ${window}s"
-  wait "$ping_pid" || true
-
-  dc logs --no-color --timestamps --since "$started" oai-gnb > "$dir/gnb.log"
-  dc logs --no-color --timestamps --since "$started" oai-nr-ue > "$dir/ue.log"
+# Thu log của một lần chạy vào thư mục run: 4 log RAN, core.log, versions.txt, summary.txt.
+collect_run() { # dir, since, until (UTC ISO)
+  local dir=$1 since=$2 until=$3 gnb_logs=() svc
+  snapshot_logs "$dir" "$since" "$until"
+  for svc in "${gnb_services[@]}"; do gnb_logs+=("$dir/$(log_name "$svc").log"); done
+  write_versions "$dir/versions.txt"
   {
     echo "# UE"
     grep -nE 'RLF|T310|T311|T301|re-establishment|Reestablishment|re-established|RRCSetup' "$dir/ue.log" || true
     echo "# gNB"
     grep -nE 'Reestablishment RNTI|RRCReestablishment|Received RRC(Reestablishment|Reconfiguration)Complete|RRCSetup|Release' \
-      "$dir/gnb.log" || true
-    echo "# ping"
-    ping_gap "$dir/ping.txt"
-    tail -2 "$dir/ping.txt"
+      "${gnb_logs[@]}" || true
+    if [ -f "$dir/ping.txt" ]; then
+      echo "# ping"
+      ping_gap "$dir/ping.txt"
+      tail -2 "$dir/ping.txt"
+    fi
   } > "$dir/summary.txt"
   cat "$dir/summary.txt"
   echo "đã lưu: $dir"
+}
+
+# Ping 4 gói/giây suốt lượt chạy để có gói DRB cho bước 15 và thấy đoạn mất (chạy nền). stop_ping dừng nó
+# khi thu xong; -w chỉ là giới hạn an toàn nếu lab.sh bị ngắt.
+start_ping() { # dir
+  dc exec -T oai-nr-ue ping -D -n -I oaitun_ue1 -i 0.25 -W 1 -w "$((capture_max + 60))" "$ext_dn_ip" \
+    < /dev/null > "$1/ping.txt" 2>&1 &
+  ping_pid=$!
+}
+
+stop_ping() {
+  # SIGINT để ping in dòng thống kê cuối.
+  dc exec -T oai-nr-ue pkill -INT -f "^ping -D -n -I oaitun_ue1" > /dev/null 2>&1 || true
+  wait "$ping_pid" 2>/dev/null || true
+}
+
+# ---- Cắt log theo sự kiện (dùng chung cho rlf và scenario) ----------------------------------------
+# Đầu: mốc gây sự cố trừ CAPTURE_PRE giây (Docker còn giữ log cũ nên lấy lùi được).
+# Cuối: mọi phiên re-establishment đã có kết luận cuối (tool --check), chờ thêm CAPTURE_POST giây cho bản tin
+#   đến muộn; không có phiên nào sau CAPTURE_IDLE giây kể từ lúc gây sự cố -> dừng, "không xảy ra
+#   re-establishment"; quá CAPTURE_MAX giây -> dừng, phiên dở dang là "Chưa đủ log".
+# Khi đang thu, tool chỉ chấp nhận kết luận "chặn" sau khi log đã chạy quá bằng chứng cuối CAPTURE_WAIT giây.
+# Mọi container dùng chung một cặp --since/--until.
+capture_pre="${CAPTURE_PRE:-10}"
+capture_post="${CAPTURE_POST:-5}"
+capture_max="${CAPTURE_MAX:-90}"
+capture_idle="${CAPTURE_IDLE:-20}"
+capture_wait="${CAPTURE_WAIT:-5}"
+reest_py="$lab_dir/../tools/reest_oai/reest_oai.py"
+
+utc_iso() { # epoch (giây, có phần lẻ) -> UTC ISO tới nano giây
+  date -u -d "@$1" +%Y-%m-%dT%H:%M:%S.%NZ
+}
+
+capture_begin() { # dir: ghi mốc gây sự cố; đặt trigger_epoch, trigger_iso, since_iso
+  trigger_epoch="$(date +%s.%N)"
+  trigger_iso="$(utc_iso "$trigger_epoch")"
+  since_iso="$(utc_iso "$(echo "$trigger_epoch - $capture_pre" | bc)")"
+  {
+    echo "trigger=$trigger_iso since=$since_iso"
+    echo "capture_pre=$capture_pre capture_post=$capture_post capture_max=$capture_max" \
+      "capture_idle=$capture_idle capture_wait=$capture_wait"
+  } >> "$1/params.txt"
+}
+
+capture_status() { # thư mục log tạm -> "sessions=N final=0|1 outcomes=..."
+  python3 "$reest_py" "$1" --check --gap "$capture_wait" 2>/dev/null | tail -1
+}
+
+# Chờ tới khi đủ điều kiện dừng, rồi dừng ping và chép log cuối vào thư mục run.
+capture_end() { # dir
+  local dir=$1 tmp st elapsed reason="" final_at=""
+  tmp="$(mktemp -d)"
+  say "chờ kết luận (tối đa ${capture_max}s từ lúc gây sự cố)"
+  while :; do
+    snapshot_logs "$tmp" "$since_iso" ""
+    st="$(capture_status "$tmp")"
+    elapsed="$(echo "$(date +%s.%N) - $trigger_epoch" | bc)"
+    printf '  +%5.1fs  %s\n' "$elapsed" "${st:-tool không trả kết quả}"
+    if [[ "$st" == *"final=1"* ]]; then
+      if [ -n "$final_at" ] && (($(echo "$elapsed - $final_at >= $capture_post" | bc))); then
+        reason="final"
+        break
+      fi
+      [ -n "$final_at" ] || final_at="$elapsed"
+    else
+      final_at=""
+      if [[ "$st" == "sessions=0 "* ]] && (($(echo "$elapsed >= $capture_idle" | bc))); then
+        reason="no_reestab"
+        break
+      fi
+    fi
+    if (($(echo "$elapsed >= $capture_max" | bc))); then
+      reason="max"
+      break
+    fi
+    sleep 2
+  done
+  rm -rf "$tmp"
+  stop_ping
+  until_iso="$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)"
+  echo "until=$until_iso stop=$reason last_check=${st// /,}" >> "$dir/params.txt"
+  case "$reason" in
+    final) echo "mọi phiên đã có kết luận, đã chờ thêm ${capture_post}s" ;;
+    no_reestab) echo "không xảy ra re-establishment trong ${capture_idle}s sau khi gây sự cố" ;;
+    max) echo "quá ${capture_max}s: phiên chưa có kết luận sẽ là \"Chưa đủ log\"" ;;
+  esac
+  collect_run "$dir" "$since_iso" "$until_iso"
+}
+
+# Chạy lệnh telnet trong container (127.0.0.1:9090 của chính container đó).
+telnet_cmd() { # service, lệnh...
+  local svc=$1; shift
+  dc exec -T "$svc" python3 - "$@" < "$lab_dir/telnet_cmd.py"
+}
+
+# DU đang giữ UE (telnet "ci get_single_rnti" chỉ trả RNTI ở DU có đúng một UE).
+serving_du() {
+  local svc found=()
+  for svc in "${du_services[@]}"; do
+    telnet_cmd "$svc" "ci get_single_rnti" 2>/dev/null | grep -q "single UE RNTI" && found+=("$svc")
+  done
+  [ "${#found[@]}" -eq 1 ] || return 1
+  echo "${found[0]}"
+}
+
+# Chờ UE in dòng bắt đầu re-establishment sau thời điểm cho trước; in RNTI cũ (hex, không 0x).
+wait_ue_reestab_start() { # started, timeout(s)
+  local started=$1 timeout=$2 t=0 line
+  # Không dùng grep -m1: grep thoát sớm làm "docker compose logs" nhận SIGPIPE, pipefail coi là lỗi.
+  while :; do
+    line="$(dc logs --no-color --since "$started" oai-nr-ue 2>/dev/null | grep 'Initiating RRC re-establishment' || true)"
+    [ -n "$line" ] && break
+    ((t += 1)) && ((t <= timeout)) || die "UE chưa bắt đầu re-establishment sau ${timeout}s"
+    sleep 1
+  done
+  sed -E '1!d; s/.*RNTI 0x([0-9a-f]+).*/\1/' <<< "$line"
+}
+
+cmd_rlf() {
+  need_checkout
+  local seconds="${1:-2.0}" dir fade_rc=0 ping_pid trigger_epoch trigger_iso since_iso until_iso du
+  shift || true
+  [ -n "$(ue_ip)" ] || die "UE chưa có IP, chạy $0 status trước"
+  du="$(serving_du)" || die "không xác định được DU đang phục vụ UE"
+  dir="$(new_run_dir rlf-split)"
+  echo "mode=split scenario=fade seconds=$seconds extra_args=$* serving_du=$du" > "$dir/params.txt"
+  start_ping "$dir"
+  sleep 2
+  capture_begin "$dir"
+  say "fade ${seconds}s (thời gian ảo) kênh từ $du"
+  dc exec -T oai-nr-ue python3 - "$seconds" --model "$(du_model "$du")" "$@" < "$lab_dir/fade.py" 2>&1 \
+    | tee "$dir/fade.txt" || fade_rc=$?
+  capture_end "$dir"
   return "$fade_rc"
 }
 
-cmd_logs() { need_checkout; dc logs -f --tail="${1:-50}" oai-gnb oai-nr-ue; }
+# Kịch bản có tên để thử các nhánh của thủ tục (xem tools/reest_oai):
+#   reestab   DU "ci force_reestab": reset RLC SRB1/DRB1, UE tự re-establish (không fade)
+#   fallback  fade 2 s; khi UE bắt đầu re-establishment, CU-CP gửi NGAP UE Context Release Request
+#             ("rrc ctx_rel_req") nên context cũ bị xóa: CU-CP fallback sang RRCSetup
+#   du-lost   fade 2 s; khi UE bắt đầu re-establishment, DU "ci force_ue_release" xóa UE cũ chỉ ở DU
+#   idle      fade 6 s: T311 (3 s mặc định của SIB1) hết trước khi UE tìm lại cell, UE về IDLE
+#   cell-change  UE đi sang vùng phủ của DU kia: kênh từ DU đang phục vụ xuống mức đỗ (65 dB), kênh từ DU kia
+#             lên mức bình thường, giữ nguyên. UE mất sóng rồi re-establish ở cell khác cùng gNB (CU-CP:
+#             "Re-establishment on different DU", rrc_gNB.c:1679). Chạy lại lần nữa để quay về DU cũ.
+# Fade 3 s đã đủ làm T311 hết (run 20261202T134603Z): chọn cell sau fade mất thêm vài giây.
+cmd_scenario() {
+  need_checkout
+  local name=${1:-} dir ping_pid rc=0 old_rnti trigger_epoch trigger_iso since_iso until_iso du other model
+  [ -n "$(ue_ip)" ] || die "UE chưa có IP, chạy $0 status trước"
+  case "$name" in reestab | fallback | du-lost | idle | cell-change) ;;
+    *) die "kịch bản: reestab | fallback | du-lost | idle | cell-change" ;; esac
+  du="$(serving_du)" || die "không xác định được DU đang phục vụ UE"
+  model="$(du_model "$du")"
+  other=oai-du; [ "$du" = oai-du ] && other=oai-du2
+  dir="$(new_run_dir "sc-$name")"
+  echo "mode=split scenario=$name serving_du=$du" > "$dir/params.txt"
+  start_ping "$dir"
+  sleep 2
+  capture_begin "$dir"
+  case "$name" in
+    reestab)
+      say "$du: ci force_reestab"
+      telnet_cmd "$du" "ci force_reestab" | tee "$dir/action.txt" || rc=$?
+      ;;
+    idle)
+      say "fade 6 s (thời gian ảo) kênh từ $du"
+      dc exec -T oai-nr-ue python3 - 6 --model "$model" < "$lab_dir/fade.py" 2>&1 | tee "$dir/fade.txt" || rc=$?
+      ;;
+    cell-change)
+      echo "target_du=$other" >> "$dir/params.txt"
+      say "chuyển vùng phủ: $du (model $model) -> $other (model $(du_model "$other"))"
+      dc exec -T oai-nr-ue python3 - --switch "$model" "$(du_model "$other")" < "$lab_dir/fade.py" 2>&1 \
+        | tee "$dir/fade.txt" || rc=$?
+      ;;
+    fallback | du-lost)
+      say "fade 2 s (thời gian ảo) kênh từ $du, chạy nền"
+      dc exec -T oai-nr-ue python3 - 2 --model "$model" < "$lab_dir/fade.py" > "$dir/fade.txt" 2>&1 &
+      local fade_pid=$!
+      old_rnti="$(wait_ue_reestab_start "$trigger_iso" 30)"
+      echo "old_rnti=$old_rnti" >> "$dir/params.txt"
+      if [ "$name" = fallback ]; then
+        say "CU-CP: rrc ctx_rel_req (UE ID duy nhất)"
+        telnet_cmd oai-cucp "rrc ctx_rel_req" | tee "$dir/action.txt" || rc=$?
+      else
+        # Run 20261202T140419Z: DU bỏ UE Context Modification "only one LCID" (mac_rrc_dl_handler.c:894), CU-CP chờ
+        # Response mãi, UE kẹt ở CONNECTED chỉ có SRB1. Sau kịch bản này phải "down" + "up" lại lab.
+        say "$du: ci force_ue_release $old_rnti"
+        telnet_cmd "$du" "ci force_ue_release $old_rnti" | tee "$dir/action.txt" || rc=$?
+      fi
+      wait "$fade_pid" || rc=$?
+      cat "$dir/fade.txt"
+      ;;
+  esac
+  capture_end "$dir"
+  return "$rc"
+}
+
+cmd_logs() { need_checkout; dc logs -f --tail="${1:-50}" "${ran_services[@]}"; }
 cmd_down() { need_checkout; dc down; }
 cmd_compose() { need_checkout; dc "$@"; }
+cmd_telnet() { need_checkout; telnet_cmd "$@"; }
+
+# Web hiển thị kết quả phân tích (tools/reest_oai/web/server.py). PID và log nằm trong lab/.web/.
+# Mặc định nghe 127.0.0.1 và IP Tailscale của máy (nếu có), không nghe IP public.
+# Đổi địa chỉ: WEB_HOST="127.0.0.1 10.0.0.5" WEB_PORT=9000 ./lab.sh web start (trang không có đăng nhập).
+# Múi giờ hiển thị: REEST_TZ=Asia/Ho_Chi_Minh (tên IANA); không đặt thì theo múi giờ của máy.
+web_py="$lab_dir/../tools/reest_oai/web/server.py"
+web_state="$lab_dir/.web"
+web_pid_file="$web_state/server.pid"
+web_log="$web_state/server.log"
+web_hosts="${WEB_HOST:-127.0.0.1 $(tailscale ip -4 2>/dev/null | head -1 || true)}"
+web_port="${WEB_PORT:-8765}"
+
+web_pid() { # in PID nếu server của lab đang chạy (chỉ nhận đúng tiến trình server.py đã ghi PID)
+  local pid cmd
+  [ -f "$web_pid_file" ] || return 1
+  pid="$(cat "$web_pid_file")"
+  [ -r "/proc/$pid/cmdline" ] || return 1
+  cmd="$(tr '\0' ' ' < "/proc/$pid/cmdline")"
+  [[ $cmd == *reest_oai/web/server.py* ]] || return 1
+  echo "$pid"
+}
+
+web_tz() { # múi giờ hiển thị ghi trong log ở lần khởi động gần nhất
+  awk '/^--- .* start/ {t = ""} /^reest_oai tz: / {sub(/^reest_oai tz: /, ""); t = $0} END {print t}' "$web_log" 2>/dev/null
+}
+
+web_urls() { # các địa chỉ ghi trong log ở lần khởi động gần nhất
+  awk '/^--- .* start/ {n = 0; delete u} /^reest_oai web: http/ {u[++n] = $3} END {for (i = 1; i <= n; i++) printf "%s%s", (i > 1 ? " " : ""), u[i]}' \
+    "$web_log" 2>/dev/null
+}
+
+web_start() {
+  local pid t=0 h host_args=()
+  if pid="$(web_pid)"; then
+    echo "web đang chạy: $(web_urls) (PID $pid)"
+    return 0
+  fi
+  for h in $web_hosts; do host_args+=(--host "$h"); done
+  [ -f "$web_py" ] || die "không thấy $web_py"
+  if ss -ltnH "sport = :$web_port" | grep -q .; then
+    die "cổng $web_port đã có tiến trình khác nghe; đặt WEB_PORT=<cổng khác>"
+  fi
+  mkdir -p "$web_state"
+  printf '\n--- %s start %s port %s\n' "$(date -u +%FT%TZ)" "$web_hosts" "$web_port" >> "$web_log"
+  nohup python3 "$web_py" --runs "$runs_dir" "${host_args[@]}" --port "$web_port" >> "$web_log" 2>&1 < /dev/null &
+  echo $! > "$web_pid_file"
+  h="${host_args[1]}"
+  [ "$h" = 0.0.0.0 ] && h=127.0.0.1
+  until curl -s -o /dev/null "http://$h:$web_port/" 2>/dev/null; do
+    web_pid > /dev/null || { tail -5 "$web_log" >&2; rm -f "$web_pid_file"; die "web không khởi động được (log: $web_log)"; }
+    ((t += 1)) && ((t <= 20)) || die "web chưa trả lời sau 10s (log: $web_log)"
+    sleep 0.5
+  done
+  echo "web chạy: $(web_urls) (PID $(cat "$web_pid_file"), giờ theo $(web_tz), log: $web_log)"
+  [ "$web_hosts" = 127.0.0.1 ] && echo "xem từ máy khác: ssh -L $web_port:127.0.0.1:$web_port <máy lab>"
+  return 0
+}
+
+web_stop() {
+  local pid t=0
+  if ! pid="$(web_pid)"; then
+    rm -f "$web_pid_file"
+    echo "web không chạy"
+    return 0
+  fi
+  kill "$pid"
+  while kill -0 "$pid" 2>/dev/null; do
+    ((t += 1)) && ((t <= 10)) || { kill -9 "$pid"; break; }
+    sleep 0.5
+  done
+  rm -f "$web_pid_file"
+  echo "đã tắt web (PID $pid)"
+}
+
+cmd_web() {
+  local pid
+  case "${1:-status}" in
+    start) web_start ;;
+    stop) web_stop ;;
+    restart) web_stop; web_start ;;
+    status)
+      if pid="$(web_pid)"; then
+        echo "web đang chạy: $(web_urls) (PID $pid, giờ theo $(web_tz), từ $(ps -o lstart= -p "$pid"))"
+      else
+        echo "web không chạy (bật: $0 web start)"
+      fi ;;
+    logs) [ -f "$web_log" ] || die "chưa có log web"; tail -f -n "${2:-50}" "$web_log" ;;
+    *) die "web: start | stop | restart | status | logs [n]" ;;
+  esac
+}
 
 usage() {
   cat <<EOF
@@ -188,8 +496,18 @@ Cách dùng: $0 <lệnh> [tham số]
   up                 chạy Core -> gNB -> UE theo thứ tự OAI, chờ UE có IP
   status             trạng thái container, IP UE, ping 5 gói tới oai-ext-dn
   baseline           lưu log/ping/phiên bản vào lab/runs/<UTC>-baseline/
-  rlf [giây] [...]   một lần fade downlink rồi thu log vào lab/runs/<UTC>-rlf/
+  rlf [giây] [...]   một lần fade downlink rồi thu log vào lab/runs/<UTC>-rlf-split/
                      tham số thêm chuyển cho fade.py, ví dụ: rlf 3 --loss 70
+  scenario <tên>     kịch bản có tên, thu log vào lab/runs/<UTC>-sc-<tên>/:
+                     reestab | fallback | du-lost | idle | cell-change (sang cell của DU kia)
+                     rlf và scenario cắt log từ lúc gây sự cố - CAPTURE_PRE (10 s) tới khi mọi
+                     phiên có kết luận + CAPTURE_POST (5 s); không có re-establishment sau
+                     CAPTURE_IDLE (20 s) hoặc quá CAPTURE_MAX (90 s) thì dừng
+  telnet <svc> <lệnh>  gửi lệnh telnet, ví dụ: telnet oai-du "ci get_single_rnti"
+  web [start|stop|restart|status|logs]
+                     web xem kết quả phân tích các run (mặc định cổng 8765 trên 127.0.0.1
+                     và IP Tailscale; đổi bằng WEB_HOST="ip1 ip2", WEB_PORT; múi giờ
+                     hiển thị: REEST_TZ, mặc định theo máy)
   logs [n]           theo dõi log gNB và UE
   down               gỡ toàn bộ container và network của lab
   compose ...        chạy docker compose với đúng các file của lab
@@ -197,7 +515,7 @@ EOF
 }
 
 case "${1:-}" in
-  setup | pull | up | status | baseline | rlf | logs | down | compose)
+  setup | pull | up | status | baseline | rlf | scenario | telnet | web | logs | down | compose)
     c=$1; shift; "cmd_$c" "$@" ;;
   *) usage; exit 1 ;;
 esac

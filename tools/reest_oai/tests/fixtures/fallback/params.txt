@@ -1,0 +1,2 @@
+mode=split scenario=fallback ping_window=30s started=2026-12-02T14:03:41.369041240Z
+old_rnti=c9ac

@@ -1,0 +1,158 @@
+# Lớp phủ của dự án lên ci-scripts/yaml_files/5g_rfsimulator_e1/docker-compose.yaml của OAI.
+# Một gNB tách thành CU-CP (F1-C, E1, N2), CU-UP (E1, F1-U, N3) và hai DU (F1, Uu qua rfsim):
+#   oai-du  DU 0xe00, nr_cellid 12345678, PCI 0
+#   oai-du2 DU 0xe01, nr_cellid 87654321, PCI 1, cùng tần số; dùng chung CU-CP và CU-UP với oai-du (intra-gNB)
+# Chỉ chạy oai-cucp, oai-cuup, oai-du, oai-du2, oai-nr-ue; cuup2/3, du3, ue2/3 của OAI không được bật.
+# RFsim theo cách của CI OAI (ci-scripts/yaml_files/5g_f1_rfsimulator): UE là server, hai DU là client nối tới UE.
+# Mô hình kênh ở UE theo thứ tự client nối vào (radio/rfsimulator/simulator.cpp:345): model 0 rfsimu_channel_ue0 =
+# đường xuống từ oai-du (lab.sh up bật oai-du trước), model 1 rfsimu_channel_ue1 = từ oai-du2. DU không phục vụ UE
+# được "đỗ" ở ploss 65 dB để UE không thấy cell đó; kịch bản cell-change đổi vai hai model (lab/fade.py --switch).
+# Quota CPU: cucp .20 + cuup .10 + du .60 + du2 .60 + ue .90 cùng core trên cpuset 3 nhân.
+
+x-lab-cpuset: &lab-cpuset "${OAI_LAB_CPUSET:-1-3}"
+
+services:
+  mysql:
+    cpuset: *lab-cpuset
+    cpus: 0.20
+  oai-amf:
+    cpuset: *lab-cpuset
+    cpus: 0.10
+  oai-smf:
+    cpuset: *lab-cpuset
+    cpus: 0.10
+  oai-upf:
+    cpuset: *lab-cpuset
+    cpus: 0.15
+
+  # Compose của OAI cho nhánh E1 không có oai-ext-dn; thêm lại giống 5g_rfsimulator để ping được tới 192.168.72.135.
+  oai-ext-dn:
+    privileged: true
+    container_name: rfsim5g-oai-ext-dn
+    image: oaisoftwarealliance/trf-gen-cn5g:latest
+    init: true
+    entrypoint: /bin/bash -c "iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE; ip route add 12.1.1.0/24 via 192.168.72.134 dev eth0; sleep infinity"
+    depends_on:
+      - oai-upf
+    networks:
+      traffic_net:
+        ipv4_address: 192.168.72.135
+    cpuset: *lab-cpuset
+    cpus: 0.05
+    healthcheck:
+      test: /bin/bash -c "ping -c 2 192.168.72.134"
+      start_period: 10s
+      start_interval: 500ms
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # msgA_PUSCH_TimeDomainOffset_r16 = 0 tắt RA 2 bước (OAI đặt 8). UE OAI abort khi MsgB thất bại lúc RLF
+  # (nr_rar_not_successful: Fallback to 4-Step RA not implemented).
+  # Mức log debug cho các module tham gia reestablishment để thấy xử lý nội bộ từng khối.
+  # line_num,function: mỗi dòng log có "(hàm:dòng)" để đối chiếu với mã nguồn đã ghim.
+  # ASN1_debug (CU-CP, DU): in XER của mọi PDU F1AP nhận được và PDU E1AP/NGAP, để mỗi bản tin
+  # F1/E1 có bằng chứng ở cả phía gửi và phía nhận. Không bật ở CU-UP (nr-cuup không tắt buffer stdout,
+  # XER sẽ lệch thời điểm) và UE (dump MIB mỗi chu kỳ).
+  # gtpu debug ở DU: dòng gửi G-PDU F1-U (bằng chứng phía gửi cho dữ liệu DRB UL tới CU-UP).
+  # Compose thay cả chuỗi USE_ADDITIONAL_OPTIONS nên các dòng đầu chép nguyên cờ của OAI.
+  oai-cucp:
+    cpuset: *lab-cpuset
+    cpus: 0.20
+    cap_add: [SYS_NICE]
+    environment:
+      USE_ADDITIONAL_OPTIONS: >-
+        --log_config.global_log_options level,nocolor,time,line_num,function
+        --gNBs.[0].E1_INTERFACE.[0].ipv4_cucp 192.168.77.2
+        --gNBs.[0].local_s_address 192.168.72.2
+        --log_config.nr_rrc_log_level debug --log_config.rrc_log_level debug
+        --log_config.f1ap_log_level debug --log_config.e1ap_log_level debug
+        --log_config.pdcp_log_level debug --log_config.ngap_log_level debug
+        --log_config.ASN1_debug 1
+        --telnetsrv --telnetsrv.listenaddr 127.0.0.1 --telnetsrv.shrmod rrc
+  oai-cuup:
+    cpuset: *lab-cpuset
+    cpus: 0.10
+    cap_add: [SYS_NICE]
+    environment:
+      USE_ADDITIONAL_OPTIONS: >-
+        --log_config.global_log_options level,nocolor,time,line_num,function
+        --gNBs.[0].E1_INTERFACE.[0].ipv4_cucp 192.168.77.2
+        --gNBs.[0].E1_INTERFACE.[0].ipv4_cuup 192.168.77.3
+        --gNBs.[0].local_s_address 192.168.73.2
+        --gNBs.[0].remote_s_address 127.0.0.1
+        --log_config.e1ap_log_level debug --log_config.pdcp_log_level debug
+        --log_config.sdap_log_level debug --log_config.gtpu_log_level debug
+        --log_config.f1ap_log_level debug
+  # Telnet chỉ nghe loopback, dùng qua lab/telnet_cmd.py để tạo kịch bản: CU-CP module rrc (ctx_rel_req:
+  # NGAP UE Context Release Request), DU module ci (force_reestab, force_ue_release).
+  oai-du:
+    cpuset: *lab-cpuset
+    cpus: 0.60
+    cap_add: [SYS_NICE]
+    environment:
+      USE_ADDITIONAL_OPTIONS: >-
+        --rfsim --log_config.global_log_options level,nocolor,time,line_num,function
+        --rfsimulator.[0].serveraddr 192.168.78.5
+        --MACRLCs.[0].local_n_address 192.168.72.3
+        --MACRLCs.[0].remote_n_address oai-cucp
+        --MACRLCs.[0].local_n_address_f1u 192.168.73.3
+        --gNBs.[0].servingCellConfigCommon.[0].msgA_PUSCH_TimeDomainOffset_r16 0
+        --log_config.f1ap_log_level debug --log_config.rlc_log_level debug
+        --log_config.pdcp_log_level debug --log_config.nr_rrc_log_level debug
+        --log_config.gtpu_log_level debug
+        --log_config.ASN1_debug 1
+        --telnetsrv --telnetsrv.listenaddr 127.0.0.1 --telnetsrv.shrmod ci
+
+  # DU thứ hai của cùng gNB: dịch vụ oai-du2 của OAI ghép với cuup2 (mạng f1u_2_net); ở đây F1-U đi tới CU-UP chung
+  # qua f1u_1_net để UE đổi DU vẫn giữ bearer ở cùng CU-UP. Cờ log giống oai-du.
+  oai-du2:
+    cpuset: *lab-cpuset
+    cpus: 0.60
+    cap_add: [SYS_NICE]
+    depends_on: !override
+      - oai-cucp
+      - oai-cuup
+    networks: !override
+      f1c_net:
+        ipv4_address: 192.168.72.4
+      f1u_1_net:
+        ipv4_address: 192.168.73.4
+      ue_net:
+        ipv4_address: 192.168.78.3
+    environment:
+      USE_ADDITIONAL_OPTIONS: >-
+        --rfsim --log_config.global_log_options level,nocolor,time,line_num,function
+        --rfsimulator.[0].serveraddr 192.168.78.5
+        --gNBs.[0].gNB_DU_ID 0xe01
+        --gNBs.[0].nr_cellid 87654321
+        --gNBs.[0].servingCellConfigCommon.[0].physCellId 1
+        --MACRLCs.[0].local_n_address 192.168.72.4
+        --MACRLCs.[0].remote_n_address oai-cucp
+        --MACRLCs.[0].local_n_address_f1u 192.168.73.4
+        --gNBs.[0].servingCellConfigCommon.[0].msgA_PUSCH_TimeDomainOffset_r16 0
+        --log_config.f1ap_log_level debug --log_config.rlc_log_level debug
+        --log_config.pdcp_log_level debug --log_config.nr_rrc_log_level debug
+        --log_config.gtpu_log_level debug
+        --log_config.ASN1_debug 1
+        --telnetsrv --telnetsrv.listenaddr 127.0.0.1 --telnetsrv.shrmod ci
+
+  oai-nr-ue:
+    cpuset: *lab-cpuset
+    cpus: 0.90
+    cap_add: [SYS_NICE]
+    environment:
+      # Cờ UE của nhánh E1 (-C 3619200000) cộng mô hình kênh và telnet chỉ nghe trên loopback. UE là server rfsim;
+      # hai model của nrue.uicc.conf đổi tên thành rfsimu_channel_ue0/ue1 (đường xuống từ oai-du/oai-du2), model 1
+      # (oai-du2) bắt đầu ở 65 dB: UE bám oai-du khi lên.
+      # nr_rrc debug: thấy RRCReestablishmentRequest/Complete lúc mã hóa.
+      USE_ADDITIONAL_OPTIONS: >-
+        --rfsim --log_config.global_log_options level,nocolor,time,line_num,function
+        -r 106 --numerology 1 -C 3619200000
+        --uicc0.imsi 208990100001100
+        --rfsimulator.[0].serveraddr server
+        --rfsimulator.[0].options chanmod --telnetsrv --telnetsrv.listenaddr 127.0.0.1
+        --channelmod.modellist_rfsimu_1.[0].model_name rfsimu_channel_ue0
+        --channelmod.modellist_rfsimu_1.[1].model_name rfsimu_channel_ue1
+        --channelmod.modellist_rfsimu_1.[1].ploss_dB 65
+        --log_config.nr_rrc_log_level debug

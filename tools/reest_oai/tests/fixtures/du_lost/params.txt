@@ -1,0 +1,2 @@
+mode=split scenario=du-lost ping_window=30s started=2026-12-02T14:04:19.259111034Z
+old_rnti=ba55

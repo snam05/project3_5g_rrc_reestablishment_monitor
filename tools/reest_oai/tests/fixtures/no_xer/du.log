@@ -1,0 +1,650 @@
+rfsim5g-oai-du  | 2026-11-30T10:32:04.965197993Z 878996.825339 [NR_RRC] D Encoded MIB for frame 552 sfn_msb 34, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:05.103253587Z 878996.960195 [NR_RRC] D Encoded MIB for frame 560 sfn_msb 35, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:05.136343070Z 878996.997178 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.136368950Z 878996.997198 [RLC]    D RLC received PDU sn 20 so 0 is_first 1 is_last 1 data_size = 13 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.136371910Z 878996.997202 [RLC]    D Delivering SDU (ue_id 10267 is_srb 1 rb_id 1) size 13
+rfsim5g-oai-du  | 2026-11-30T10:32:05.136374030Z 878996.997226 [F1AP]   D DU Task Received F1AP_UL_RRC_MESSAGE for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:05.136376150Z 878996.997229 [F1AP]   D size 13 UE RNTI 281b in SRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:05.137828875Z 878996.997747 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:05.137847875Z 878996.997763 [RLC]    D MAC PDU created: instance 0 channel_idP 1 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:05.234634396Z 878997.095481 [NR_RRC] D Encoded MIB for frame 568 sfn_msb 35, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:05.371043103Z 878997.231855 [NR_RRC] D Encoded MIB for frame 576 sfn_msb 36, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:05.399373929Z 878997.260175 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.399402009Z 878997.260201 [RLC]    D RLC received PDU sn 5 so 0 is_first 1 is_last 1 data_size = 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.399405729Z 878997.260205 [RLC]    D Delivering SDU (ue_id 10267 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:05.399407809Z 878997.260208 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.400001091Z 878997.260865 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:05.400008091Z 878997.260886 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:05.401551577Z 878997.262435 [RLC]    D UE 10267 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:05.401563777Z 878997.262454 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.404153386Z 878997.264608 [RLC]    D RLC TX: sending sdu sn = 5 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:05.404166906Z 878997.264629 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:05.458236588Z 878997.319044 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.458279708Z 878997.319058 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:05.458282708Z 878997.319064 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:05.506255726Z 878997.366738 [NR_RRC] D Encoded MIB for frame 584 sfn_msb 36, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:05.641900031Z 878997.502628 [NR_RRC] D Encoded MIB for frame 592 sfn_msb 37, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:05.645194523Z 878997.505980 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.645219604Z 878997.506011 [RLC]    D RLC received PDU sn 6 so 0 is_first 1 is_last 1 data_size = 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.645222564Z 878997.506015 [RLC]    D Delivering SDU (ue_id 10267 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:05.645224604Z 878997.506019 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.646149967Z 878997.506403 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:05.646164247Z 878997.506415 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:05.647184491Z 878997.508037 [RLC]    D UE 10267 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:05.647198731Z 878997.508052 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.648159414Z 878997.508453 [RLC]    D RLC TX: sending sdu sn = 6 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:05.648173055Z 878997.508466 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:05.696202833Z 878997.556266 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.696232353Z 878997.556287 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:05.696235193Z 878997.556292 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:05.776876293Z 878997.637655 [NR_RRC] D Encoded MIB for frame 600 sfn_msb 37, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:05.874547977Z 878997.735341 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.874577577Z 878997.735367 [RLC]    D RLC received PDU sn 7 so 0 is_first 1 is_last 0 data_size = 32 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.882580407Z 878997.742668 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.882648207Z 878997.742693 [RLC]    D RLC received PDU sn 7 so 32 is_first 0 is_last 0 data_size = 2 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.890372396Z 878997.751198 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.890392116Z 878997.751223 [RLC]    D RLC received PDU sn 7 so 34 is_first 0 is_last 1 data_size = 54 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.890395036Z 878997.751227 [RLC]    D Delivering SDU (ue_id 10267 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:05.890396996Z 878997.751231 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.890919518Z 878997.751792 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:05.890925758Z 878997.751812 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:05.892775725Z 878997.752867 [RLC]    D UE 10267 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:05.892798645Z 878997.752881 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.892801885Z 878997.753179 [RLC]    D RLC TX: sending sdu sn = 7 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:05.892804085Z 878997.753186 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:05.912389918Z 878997.773218 [NR_RRC] D Encoded MIB for frame 608 sfn_msb 38, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:05.941549706Z 878997.801573 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:05.941606747Z 878997.801593 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:05.941612227Z 878997.801598 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:06.048301984Z 878997.908042 [NR_RRC] D Encoded MIB for frame 616 sfn_msb 38, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:06.152295011Z 878998.012338 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.152326571Z 878998.012360 [RLC]    D RLC received PDU sn 8 so 0 is_first 1 is_last 0 data_size = 1 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.159980599Z 878998.020766 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.160011119Z 878998.020804 [RLC]    D RLC received PDU sn 8 so 1 is_first 0 is_last 0 data_size = 2 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.168437231Z 878998.029237 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.168613991Z 878998.029257 [RLC]    D RLC received PDU sn 8 so 3 is_first 0 is_last 1 data_size = 85 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.168618511Z 878998.029261 [RLC]    D Delivering SDU (ue_id 10267 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:06.168620591Z 878998.029265 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.169033953Z 878998.029909 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:06.169039353Z 878998.029927 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:06.170087157Z 878998.030965 [RLC]    D UE 10267 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:06.170095797Z 878998.030986 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.170455358Z 878998.031329 [RLC]    D RLC TX: sending sdu sn = 8 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:06.170461318Z 878998.031347 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:06.183994329Z 878998.044811 [NR_RRC] D Encoded MIB for frame 624 sfn_msb 39, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:06.211443511Z 878998.072249 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.211473631Z 878998.072272 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:06.211476151Z 878998.072278 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:06.317421145Z 878998.178234 [NR_RRC] D Encoded MIB for frame 632 sfn_msb 39, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:06.381027702Z 878998.240908 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.381082862Z 878998.240929 [RLC]    D RLC received PDU sn 9 so 0 is_first 1 is_last 0 data_size = 3 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.388622490Z 878998.249467 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.388648090Z 878998.249486 [RLC]    D RLC received PDU sn 9 so 3 is_first 0 is_last 0 data_size = 4 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.396592680Z 878998.257401 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.396619160Z 878998.257427 [RLC]    D RLC received PDU sn 9 so 7 is_first 0 is_last 1 data_size = 81 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.396622000Z 878998.257431 [RLC]    D Delivering SDU (ue_id 10267 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:06.396624040Z 878998.257434 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.397050602Z 878998.257930 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:06.397064482Z 878998.257949 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:06.398103405Z 878998.258895 [RLC]    D UE 10267 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:06.398115565Z 878998.259014 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.398518167Z 878998.259394 [RLC]    D RLC TX: sending sdu sn = 9 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:06.398523807Z 878998.259411 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:06.438687516Z 878998.299528 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.438716597Z 878998.299549 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:06.438719797Z 878998.299555 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:06.452541848Z 878998.313380 [NR_MAC] I Frame.Slot 640.0
+rfsim5g-oai-du  | 2026-11-30T10:32:06.452570248Z UE RNTI 281b PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -51 (16 meas)
+rfsim5g-oai-du  | 2026-11-30T10:32:06.452573248Z UE 281b: dlsch_rounds 57/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -125.7, BLER 0.00424 MCS (0) 0 (Qm 2) CCE fail 2
+rfsim5g-oai-du  | 2026-11-30T10:32:06.452575648Z UE 281b: ulsch_rounds 276/0/0/0, ulsch_errors 0, ulsch_DTX 0, BLER 0.00000 MCS (0) 5 (Qm 2 deltaMCS 0) NPRB 5 SNR 26.2 (+3.2) RSSI -42.0 CCE fail 0
+rfsim5g-oai-du  | 2026-11-30T10:32:06.452578128Z UE 281b: LCID 1,2,4, goodput DL    0.01 UL    0.01 Mbps
+rfsim5g-oai-du  | 2026-11-30T10:32:06.452579928Z 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.452581488Z 878998.313403 [NR_RRC] D Encoded MIB for frame 640 sfn_msb 40, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:06.587089509Z 878998.447896 [NR_RRC] D Encoded MIB for frame 648 sfn_msb 40, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:06.616475578Z 878998.477265 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.616505978Z 878998.477286 [RLC]    D RLC received PDU sn 10 so 0 is_first 1 is_last 0 data_size = 66 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.632668598Z 878998.493483 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.632697638Z 878998.493509 [RLC]    D RLC received PDU sn 10 so 66 is_first 0 is_last 0 data_size = 7 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.633238600Z 878998.494107 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.633249321Z 878998.494121 [RLC]    D RLC received PDU sn 10 so 73 is_first 0 is_last 1 data_size = 15 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.633251841Z 878998.494124 [RLC]    D Delivering SDU (ue_id 10267 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:06.633253721Z 878998.494128 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.633912123Z 878998.494662 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:06.633915443Z 878998.494679 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:06.634870167Z 878998.495717 [RLC]    D UE 10267 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:06.634876807Z 878998.495731 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.636312252Z 878998.497183 [RLC]    D RLC TX: sending sdu sn = 10 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:06.636322452Z 878998.497227 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:06.675395717Z 878998.536040 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.675423117Z 878998.536063 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:06.675425677Z 878998.536069 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:06.722750934Z 878998.583555 [NR_RRC] D Encoded MIB for frame 656 sfn_msb 41, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:06.826714601Z 878998.687516 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.826743081Z 878998.687542 [RLC]    D RLC received PDU sn 21 so 0 is_first 1 is_last 0 data_size = 10 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.836141836Z 878998.696903 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.836170836Z 878998.696930 [RLC]    D RLC received PDU sn 21 so 10 is_first 0 is_last 1 data_size = 3 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.836192596Z 878998.696934 [RLC]    D Delivering SDU (ue_id 10267 is_srb 1 rb_id 1) size 13
+rfsim5g-oai-du  | 2026-11-30T10:32:06.836196436Z 878998.697024 [F1AP]   D DU Task Received F1AP_UL_RRC_MESSAGE for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:06.836198796Z 878998.697043 [F1AP]   D size 13 UE RNTI 281b in SRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:06.836608197Z 878998.697496 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:06.836613757Z 878998.697512 [RLC]    D MAC PDU created: instance 0 channel_idP 1 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:06.857538075Z 878998.718374 [NR_RRC] D Encoded MIB for frame 664 sfn_msb 41, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:06.885885901Z 878998.746473 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.885916501Z 878998.746495 [RLC]    D RLC received PDU sn 11 so 0 is_first 1 is_last 0 data_size = 9 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.895518897Z 878998.756334 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.895535897Z 878998.756360 [RLC]    D RLC received PDU sn 11 so 9 is_first 0 is_last 0 data_size = 10 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.903801807Z 878998.764587 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.903832328Z 878998.764620 [RLC]    D RLC received PDU sn 11 so 19 is_first 0 is_last 1 data_size = 69 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.903837048Z 878998.764625 [RLC]    D Delivering SDU (ue_id 10267 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:06.903936568Z 878998.764628 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.903944128Z 878998.764779 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:06.903947928Z 878998.764797 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:06.905658214Z 878998.766495 [RLC]    D UE 10267 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:06.905718975Z 878998.766514 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.905998536Z 878998.766899 [RLC]    D RLC TX: sending sdu sn = 11 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:06.906003536Z 878998.766913 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:06.945668963Z 878998.806490 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:06.945700243Z 878998.806509 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:06.945703083Z 878998.806514 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:06.994029103Z 878998.853903 [NR_RRC] D Encoded MIB for frame 672 sfn_msb 42, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:07.128384563Z 878998.987690 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.128417643Z 878998.987712 [RLC]    D RLC received PDU sn 12 so 0 is_first 1 is_last 1 data_size = 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.128420603Z 878998.987716 [RLC]    D Delivering SDU (ue_id 10267 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:07.128422923Z 878998.987719 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.128425003Z 878998.988221 [RLC]    D UE 10267 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:07.128427003Z 878998.988232 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.128556644Z 878998.988430 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:07.128558884Z 878998.988435 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:07.128560804Z 878998.988437 [RLC]    D RLC TX: sending sdu sn = 12 is_first = 1, is_last = 1 header size = 3 data size = 94
+rfsim5g-oai-du  | 2026-11-30T10:32:07.128562764Z 878998.988438 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:07.131391454Z 878998.992202 [NR_RRC] D Encoded MIB for frame 680 sfn_msb 42, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:07.143509339Z 878999.004136 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.143548700Z 878999.004155 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:07.143552380Z 878999.004160 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:07.267474401Z 878999.128264 [NR_RRC] D Encoded MIB for frame 688 sfn_msb 43, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:07.391189301Z 878999.251355 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.391215181Z 878999.251375 [RLC]    D RLC received PDU sn 13 so 0 is_first 1 is_last 0 data_size = 9 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.400543896Z 878999.260115 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.400569256Z 878999.260135 [RLC]    D RLC received PDU sn 13 so 9 is_first 0 is_last 0 data_size = 10 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.404580031Z 878999.265435 [NR_RRC] D Encoded MIB for frame 696 sfn_msb 43, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:07.407530162Z 878999.268364 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.407550722Z 878999.268386 [RLC]    D RLC received PDU sn 13 so 19 is_first 0 is_last 1 data_size = 69 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.407553682Z 878999.268390 [RLC]    D Delivering SDU (ue_id 10267 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:07.407596282Z 878999.268394 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.407983644Z 878999.268831 [RLC]    D UE 10267 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:07.407990124Z 878999.268844 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.410260772Z 878999.271114 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:07.410276212Z 878999.271134 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:07.410278932Z 878999.271137 [RLC]    D RLC TX: sending sdu sn = 13 is_first = 1, is_last = 1 header size = 3 data size = 94
+rfsim5g-oai-du  | 2026-11-30T10:32:07.410281012Z 878999.271139 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:07.441429848Z 878999.302258 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:07.441455568Z 878999.302278 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:07.441457928Z 878999.302283 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:07.540887578Z 878999.401695 [NR_RRC] D Encoded MIB for frame 704 sfn_msb 44, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:07.621746759Z 878999.482580 [RLC]    D New UE with ID 0
+rfsim5g-oai-du  | 2026-11-30T10:32:07.677129845Z 878999.537927 [NR_RRC] D Encoded MIB for frame 712 sfn_msb 44, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:07.705916913Z 878999.566721 [NR_MAC] W  713. 7 UE 281b: Detected UL Failure on PUSCH after 10 PUSCH DTX, stopping scheduling
+rfsim5g-oai-du  | 2026-11-30T10:32:07.714138183Z 878999.574987 [NR_MAC] W  713.17 UE 281b: Detected UL Failure on PUSCH after 11 PUSCH DTX, stopping scheduling
+rfsim5g-oai-du  | 2026-11-30T10:32:07.812908351Z 878999.673685 [NR_RRC] D Encoded MIB for frame 720 sfn_msb 45, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:07.949304938Z 878999.809990 [NR_RRC] D Encoded MIB for frame 728 sfn_msb 45, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:08.084645602Z 878999.945446 [NR_RRC] D Encoded MIB for frame 736 sfn_msb 46, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:08.189724353Z 879000.050575 [NR_PHY] A [RAPROC] 741.19 Initiating RA procedure with preamble 53, energy 60.0 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 4 freq index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.189808393Z 879000.050689 [NR_MAC] A 741.19 UE RA-RNTI 010f TC-RNTI d79d: initiating RA procedure for RAPID 53 with TA 0 units
+rfsim5g-oai-du  | 2026-11-30T10:32:08.189813193Z 879000.050699 [NR_MAC] I UE d79d: Sync beam index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.193857608Z 879000.054723 [NR_MAC] I UE d79d: Msg3 scheduled at 742.19 (742.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-11-30T10:32:08.193868009Z 879000.054741 [NR_MAC] A UE d79d: 742.10 Generating RA-Msg2 DCI, RA RNTI 0x10f, state 1, preamble_index(RAPID) 53, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-11-30T10:32:08.211692875Z 879000.072556 [NR_MAC] I  74312: RA RNTI d79d Cell ID 12345678 Scheduling retransmission of Msg3 in (743,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.218986982Z 879000.079843 [NR_RRC] D Encoded MIB for frame 744 sfn_msb 46, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:08.222468995Z 879000.083329 [NR_PHY] A [RAPROC] 743.19 Initiating RA procedure with preamble 55, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 4 freq index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.222501235Z 879000.083412 [NR_MAC] A 743.19 UE RA-RNTI 010f TC-RNTI 1624: initiating RA procedure for RAPID 55 with TA 0 units
+rfsim5g-oai-du  | 2026-11-30T10:32:08.222505355Z 879000.083423 [NR_MAC] I UE 1624: Sync beam index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.226345489Z 879000.087195 [NR_MAC] I UE 1624: Msg3 scheduled at 744.19 (744.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-11-30T10:32:08.226361809Z 879000.087211 [NR_MAC] A UE 1624: 744.10 Generating RA-Msg2 DCI, RA RNTI 0x10f, state 1, preamble_index(RAPID) 55, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-11-30T10:32:08.229244700Z 879000.089979 [NR_MAC] I  74412: RA RNTI d79d Cell ID 12345678 Scheduling retransmission of Msg3 in (744,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.244434757Z 879000.105268 [NR_MAC] I  74512: RA RNTI d79d Cell ID 12345678 Scheduling retransmission of Msg3 in (745,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.244452477Z 879000.105294 [NR_MAC] I  74512: RA RNTI 1624 Cell ID 12345678 Scheduling retransmission of Msg3 in (745,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.254580034Z 879000.115358 [NR_MAC] W UE d79d RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.254594555Z 879000.115374 [NR_MAC] I Remove NR rnti 0xd79d
+rfsim5g-oai-du  | 2026-11-30T10:32:08.255385157Z 879000.115994 [NR_PHY] A [RAPROC] 745.19 Initiating RA procedure with preamble 0, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 4 freq index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.255401798Z 879000.116068 [NR_MAC] A 745.19 UE RA-RNTI 010f TC-RNTI 6905: initiating RA procedure for RAPID 0 with TA 0 units
+rfsim5g-oai-du  | 2026-11-30T10:32:08.255404278Z 879000.116072 [NR_MAC] I UE 6905: Sync beam index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.259131811Z 879000.119968 [NR_MAC] I UE 6905: Msg3 scheduled at 746.19 (746.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-11-30T10:32:08.259147851Z 879000.119987 [NR_MAC] A UE 6905: 746.10 Generating RA-Msg2 DCI, RA RNTI 0x10f, state 1, preamble_index(RAPID) 0, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-11-30T10:32:08.263096426Z 879000.123451 [NR_MAC] I  74612: RA RNTI 1624 Cell ID 12345678 Scheduling retransmission of Msg3 in (746,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.282120257Z 879000.140379 [NR_MAC] I  74712: RA RNTI 1624 Cell ID 12345678 Scheduling retransmission of Msg3 in (747,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.282153617Z 879000.140402 [NR_MAC] I  74712: RA RNTI 6905 Cell ID 12345678 Scheduling retransmission of Msg3 in (747,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.290116127Z 879000.149393 [NR_MAC] W UE 1624 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.290154887Z 879000.149411 [NR_MAC] I Remove NR rnti 0x1624
+rfsim5g-oai-du  | 2026-11-30T10:32:08.290158127Z 879000.150171 [NR_PHY] A [RAPROC] 747.19 Initiating RA procedure with preamble 41, energy 60.0 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 4 freq index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.290160687Z 879000.150229 [NR_MAC] A 747.19 UE RA-RNTI 010f TC-RNTI ce71: initiating RA procedure for RAPID 41 with TA 0 units
+rfsim5g-oai-du  | 2026-11-30T10:32:08.290162647Z 879000.150232 [NR_MAC] I UE ce71: Sync beam index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.292607736Z 879000.153432 [NR_MAC] I UE ce71: Msg3 scheduled at 748.19 (748.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-11-30T10:32:08.293110498Z 879000.153588 [NR_MAC] A UE ce71: 748.10 Generating RA-Msg2 DCI, RA RNTI 0x10f, state 1, preamble_index(RAPID) 41, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-11-30T10:32:08.294350462Z 879000.155191 [NR_MAC] I  74812: RA RNTI 6905 Cell ID 12345678 Scheduling retransmission of Msg3 in (748,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.312212529Z 879000.173058 [NR_MAC] I  74912: RA RNTI 6905 Cell ID 12345678 Scheduling retransmission of Msg3 in (749,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.312606290Z 879000.173208 [NR_MAC] I  74912: RA RNTI ce71 Cell ID 12345678 Scheduling retransmission of Msg3 in (749,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.322850809Z 879000.183672 [NR_MAC] W UE 6905 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.322868249Z 879000.183694 [NR_MAC] I Remove NR rnti 0x6905
+rfsim5g-oai-du  | 2026-11-30T10:32:08.325168737Z 879000.184317 [NR_PHY] A [RAPROC] 749.19 Initiating RA procedure with preamble 28, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 4 freq index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.325187377Z 879000.184364 [NR_MAC] A 749.19 UE RA-RNTI 010f TC-RNTI ed93: initiating RA procedure for RAPID 28 with TA 0 units
+rfsim5g-oai-du  | 2026-11-30T10:32:08.325190257Z 879000.184368 [NR_MAC] I UE ed93: Sync beam index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.327396785Z 879000.188234 [NR_MAC] I UE ed93: Msg3 scheduled at 750.19 (750.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-11-30T10:32:08.327412906Z 879000.188246 [NR_MAC] A UE ed93: 750.10 Generating RA-Msg2 DCI, RA RNTI 0x10f, state 1, preamble_index(RAPID) 28, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-11-30T10:32:08.329841875Z 879000.190685 [NR_MAC] I  75012: RA RNTI ce71 Cell ID 12345678 Scheduling retransmission of Msg3 in (750,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.348192143Z 879000.209041 [NR_MAC] I  75112: RA RNTI ce71 Cell ID 12345678 Scheduling retransmission of Msg3 in (751,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.348292063Z 879000.209199 [NR_MAC] I  75112: RA RNTI ed93 Cell ID 12345678 Scheduling retransmission of Msg3 in (751,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.354981168Z 879000.215814 [NR_RRC] D Encoded MIB for frame 752 sfn_msb 47, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:08.359006023Z 879000.219815 [NR_MAC] W UE ce71 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.359033023Z 879000.219842 [NR_MAC] I Remove NR rnti 0xce71
+rfsim5g-oai-du  | 2026-11-30T10:32:08.361600473Z 879000.220884 [NR_PHY] A [RAPROC] 751.19 Initiating RA procedure with preamble 13, energy 60.0 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 0 freq index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.361677953Z 879000.220961 [NR_MAC] A 751.19 UE RA-RNTI 010b TC-RNTI 1fd4: initiating RA procedure for RAPID 13 with TA 0 units
+rfsim5g-oai-du  | 2026-11-30T10:32:08.361682553Z 879000.220966 [NR_MAC] I UE 1fd4: Sync beam index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.363755801Z 879000.224596 [NR_MAC] I UE 1fd4: Msg3 scheduled at 752.19 (752.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-11-30T10:32:08.363775481Z 879000.224619 [NR_MAC] A UE 1fd4: 752.10 Generating RA-Msg2 DCI, RA RNTI 0x10b, state 1, preamble_index(RAPID) 13, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-11-30T10:32:08.365378007Z 879000.226249 [NR_MAC] I  75212: RA RNTI ed93 Cell ID 12345678 Scheduling retransmission of Msg3 in (752,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.381944308Z 879000.242803 [NR_MAC] I  75312: RA RNTI ed93 Cell ID 12345678 Scheduling retransmission of Msg3 in (753,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.381962869Z 879000.242826 [NR_MAC] I  75312: RA RNTI 1fd4 Cell ID 12345678 Scheduling retransmission of Msg3 in (753,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.392092986Z 879000.252945 [NR_MAC] W UE ed93 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.392104186Z 879000.252968 [NR_MAC] I Remove NR rnti 0xed93
+rfsim5g-oai-du  | 2026-11-30T10:32:08.392592108Z 879000.253464 [NR_PHY] A [RAPROC] 753.19 Initiating RA procedure with preamble 35, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 0 freq index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.392623228Z 879000.253533 [NR_MAC] A 753.19 UE RA-RNTI 010b TC-RNTI e0c6: initiating RA procedure for RAPID 35 with TA 0 units
+rfsim5g-oai-du  | 2026-11-30T10:32:08.392627548Z 879000.253546 [NR_MAC] I UE e0c6: Sync beam index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.396521403Z 879000.257391 [NR_MAC] I UE e0c6: Msg3 scheduled at 754.19 (754.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-11-30T10:32:08.396533523Z 879000.257412 [NR_MAC] A UE e0c6: 754.10 Generating RA-Msg2 DCI, RA RNTI 0x10b, state 1, preamble_index(RAPID) 35, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-11-30T10:32:08.398239569Z 879000.259109 [NR_MAC] I  75412: RA RNTI 1fd4 Cell ID 12345678 Scheduling retransmission of Msg3 in (754,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.414749591Z 879000.275609 [NR_MAC] I  75512: RA RNTI 1fd4 Cell ID 12345678 Scheduling retransmission of Msg3 in (755,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.414764671Z 879000.275635 [NR_MAC] I  75512: RA RNTI e0c6 Cell ID 12345678 Scheduling retransmission of Msg3 in (755,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.424890308Z 879000.285739 [NR_MAC] W UE 1fd4 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.424907108Z 879000.285767 [NR_MAC] I Remove NR rnti 0x1fd4
+rfsim5g-oai-du  | 2026-11-30T10:32:08.425467470Z 879000.286335 [NR_PHY] A [RAPROC] 755.19 Initiating RA procedure with preamble 16, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 8 freq index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.425476830Z 879000.286363 [NR_MAC] A 755.19 UE RA-RNTI 0113 TC-RNTI d30d: initiating RA procedure for RAPID 16 with TA 0 units
+rfsim5g-oai-du  | 2026-11-30T10:32:08.425479270Z 879000.286367 [NR_MAC] I UE d30d: Sync beam index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.429591126Z 879000.290173 [NR_MAC] I UE d30d: Msg3 scheduled at 756.19 (756.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-11-30T10:32:08.429618566Z 879000.290190 [NR_MAC] A UE d30d: 756.10 Generating RA-Msg2 DCI, RA RNTI 0x113, state 1, preamble_index(RAPID) 16, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-11-30T10:32:08.431827174Z 879000.292703 [NR_MAC] I  75612: RA RNTI e0c6 Cell ID 12345678 Scheduling retransmission of Msg3 in (756,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.447213791Z 879000.308062 [NR_MAC] I  75712: RA RNTI e0c6 Cell ID 12345678 Scheduling retransmission of Msg3 in (757,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.447227311Z 879000.308086 [NR_MAC] I  75712: RA RNTI d30d Cell ID 12345678 Scheduling retransmission of Msg3 in (757,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.457188429Z 879000.318058 [NR_MAC] W UE e0c6 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.457198149Z 879000.318075 [NR_MAC] I Remove NR rnti 0xe0c6
+rfsim5g-oai-du  | 2026-11-30T10:32:08.458163912Z 879000.318635 [NR_PHY] A [RAPROC] 757.19 Initiating RA procedure with preamble 48, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 4 freq index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.458177312Z 879000.318680 [NR_MAC] A 757.19 UE RA-RNTI 010f TC-RNTI c960: initiating RA procedure for RAPID 48 with TA 0 units
+rfsim5g-oai-du  | 2026-11-30T10:32:08.458179872Z 879000.318684 [NR_MAC] I UE c960: Sync beam index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.461627125Z 879000.322507 [NR_MAC] I UE c960: Msg3 scheduled at 758.19 (758.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-11-30T10:32:08.461638005Z 879000.322524 [NR_MAC] A UE c960: 758.10 Generating RA-Msg2 DCI, RA RNTI 0x10f, state 1, preamble_index(RAPID) 48, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-11-30T10:32:08.463102811Z 879000.323977 [NR_MAC] I  75812: RA RNTI d30d Cell ID 12345678 Scheduling retransmission of Msg3 in (758,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.479764793Z 879000.340476 [NR_MAC] I  75912: RA RNTI d30d Cell ID 12345678 Scheduling retransmission of Msg3 in (759,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.479814993Z 879000.340522 [NR_MAC] I  75912: RA RNTI c960 Cell ID 12345678 Scheduling retransmission of Msg3 in (759,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.485846015Z 879000.346685 [NR_RRC] D Encoded MIB for frame 760 sfn_msb 47, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:08.489591829Z 879000.350461 [NR_MAC] W UE d30d RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.489604109Z 879000.350479 [NR_MAC] I Remove NR rnti 0xd30d
+rfsim5g-oai-du  | 2026-11-30T10:32:08.490128231Z 879000.350984 [NR_PHY] A [RAPROC] 759.19 Initiating RA procedure with preamble 19, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 0 freq index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.490159551Z 879000.351068 [NR_MAC] A 759.19 UE RA-RNTI 010b TC-RNTI a2d4: initiating RA procedure for RAPID 19 with TA 0 units
+rfsim5g-oai-du  | 2026-11-30T10:32:08.490163391Z 879000.351081 [NR_MAC] I UE a2d4: Sync beam index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.494044846Z 879000.354927 [NR_MAC] I UE a2d4: Msg3 scheduled at 760.19 (760.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-11-30T10:32:08.494055966Z 879000.354944 [NR_MAC] A UE a2d4: 760.10 Generating RA-Msg2 DCI, RA RNTI 0x10b, state 1, preamble_index(RAPID) 19, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-11-30T10:32:08.495578811Z 879000.356450 [NR_MAC] I  76012: RA RNTI c960 Cell ID 12345678 Scheduling retransmission of Msg3 in (760,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.613945092Z 879000.474380 [NR_MAC] I  76112: RA RNTI c960 Cell ID 12345678 Scheduling retransmission of Msg3 in (761,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.613992132Z 879000.474409 [NR_MAC] I  76112: RA RNTI a2d4 Cell ID 12345678 Scheduling retransmission of Msg3 in (761,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.628765307Z 879000.489566 [NR_MAC] W UE c960 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.628792907Z 879000.489585 [NR_MAC] I Remove NR rnti 0xc960
+rfsim5g-oai-du  | 2026-11-30T10:32:08.639394347Z 879000.500229 [NR_MAC] I  76212: RA RNTI a2d4 Cell ID 12345678 Scheduling retransmission of Msg3 in (762,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.665480804Z 879000.526331 [NR_MAC] I  76312: RA RNTI a2d4 Cell ID 12345678 Scheduling retransmission of Msg3 in (763,18)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.680366939Z 879000.541211 [NR_MAC] W UE a2d4 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.680381259Z 879000.541236 [NR_MAC] I Remove NR rnti 0xa2d4
+rfsim5g-oai-du  | 2026-11-30T10:32:08.775831174Z 879000.636612 [NR_MAC] I Frame.Slot 768.0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.775860574Z UE RNTI 281b PCI 0 CellID 12345678 CU-UE-ID 1 out-of-sync PH 48 dB PCMAX 20 dBm, average RSRP -56 (10 meas)
+rfsim5g-oai-du  | 2026-11-30T10:32:08.775863214Z UE 281b: dlsch_rounds 65/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -125.7, BLER 0.00278 MCS (0) 0 (Qm 2) CCE fail 2
+rfsim5g-oai-du  | 2026-11-30T10:32:08.775865375Z UE 281b: ulsch_rounds 304/3/2/2, ulsch_errors 2, ulsch_DTX 11, BLER 0.00000 MCS (0) 8 (Qm 2 deltaMCS 0) NPRB 5 SNR 45.9 (+22.9) RSSI -42.0 CCE fail 0
+rfsim5g-oai-du  | 2026-11-30T10:32:08.775898375Z UE 281b: LCID 1,2,4, goodput DL    0.00 UL    0.01 Mbps
+rfsim5g-oai-du  | 2026-11-30T10:32:08.775902175Z 
+rfsim5g-oai-du  | 2026-11-30T10:32:08.775904055Z 879000.636641 [NR_RRC] D Encoded MIB for frame 768 sfn_msb 48, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:08.980476376Z 879000.841280 [NR_RRC] D Encoded MIB for frame 776 sfn_msb 48, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:09.227025734Z 879001.087488 [NR_RRC] D Encoded MIB for frame 784 sfn_msb 49, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:09.432659339Z 879001.293450 [NR_RRC] D Encoded MIB for frame 792 sfn_msb 49, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:09.637495581Z 879001.498304 [NR_RRC] D Encoded MIB for frame 800 sfn_msb 50, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:09.841317660Z 879001.702119 [NR_RRC] D Encoded MIB for frame 808 sfn_msb 50, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:10.046616504Z 879001.907238 [NR_RRC] D Encoded MIB for frame 816 sfn_msb 51, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:10.247713372Z 879002.108507 [NR_RRC] D Encoded MIB for frame 824 sfn_msb 51, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:10.450342366Z 879002.311142 [NR_RRC] D Encoded MIB for frame 832 sfn_msb 52, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:10.654225045Z 879002.514364 [NR_RRC] D Encoded MIB for frame 840 sfn_msb 52, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:10.859103768Z 879002.717611 [NR_RRC] D Encoded MIB for frame 848 sfn_msb 53, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:11.061542761Z 879002.922048 [NR_RRC] D Encoded MIB for frame 856 sfn_msb 53, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:11.265178119Z 879003.126012 [NR_RRC] D Encoded MIB for frame 864 sfn_msb 54, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:11.467895113Z 879003.328433 [NR_RRC] D Encoded MIB for frame 872 sfn_msb 54, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:11.672266514Z 879003.533069 [NR_RRC] D Encoded MIB for frame 880 sfn_msb 55, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:11.884320623Z 879003.745037 [NR_RRC] D Encoded MIB for frame 888 sfn_msb 55, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:12.097733138Z 879003.958560 [NR_MAC] I Frame.Slot 896.0
+rfsim5g-oai-du  | 2026-11-30T10:32:12.097759218Z UE RNTI 281b PCI 0 CellID 12345678 CU-UE-ID 1 out-of-sync PH 48 dB PCMAX 20 dBm
+rfsim5g-oai-du  | 2026-11-30T10:32:12.097762218Z UE 281b: dlsch_rounds 65/0/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 20.0+0.0) RSSI -125.7, BLER 0.00278 MCS (0) 0 (Qm 2) CCE fail 2
+rfsim5g-oai-du  | 2026-11-30T10:32:12.097764578Z UE 281b: ulsch_rounds 304/3/2/2, ulsch_errors 2, ulsch_DTX 11, BLER 0.00000 MCS (0) 8 (Qm 2 deltaMCS 0) NPRB 5 SNR 45.9 (+22.9) RSSI -42.0 CCE fail 0
+rfsim5g-oai-du  | 2026-11-30T10:32:12.097766778Z UE 281b: LCID 1,2,4, goodput DL    0.00 UL    0.00 Mbps
+rfsim5g-oai-du  | 2026-11-30T10:32:12.097768618Z 
+rfsim5g-oai-du  | 2026-11-30T10:32:12.097770258Z 879003.958585 [NR_RRC] D Encoded MIB for frame 896 sfn_msb 56, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:12.301092574Z 879004.161898 [NR_RRC] D Encoded MIB for frame 904 sfn_msb 56, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:12.508092185Z 879004.368895 [NR_RRC] D Encoded MIB for frame 912 sfn_msb 57, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:12.710934700Z 879004.571745 [NR_RRC] D Encoded MIB for frame 920 sfn_msb 57, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:12.912811571Z 879004.773623 [NR_RRC] D Encoded MIB for frame 928 sfn_msb 58, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:13.110407227Z 879004.971196 [NR_RRC] D Encoded MIB for frame 936 sfn_msb 58, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:13.316614674Z 879005.176232 [NR_RRC] D Encoded MIB for frame 944 sfn_msb 59, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:13.516920499Z 879005.377718 [NR_RRC] D Encoded MIB for frame 952 sfn_msb 59, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:13.719445053Z 879005.580259 [NR_RRC] D Encoded MIB for frame 960 sfn_msb 60, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:13.925258779Z 879005.783079 [NR_RRC] D Encoded MIB for frame 968 sfn_msb 60, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:14.124802922Z 879005.985615 [NR_RRC] D Encoded MIB for frame 976 sfn_msb 61, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:14.314720669Z 879006.175502 [NR_RRC] D Encoded MIB for frame 984 sfn_msb 61, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:14.321683615Z 879006.182525 [NR_PHY] A [RAPROC] 983.19 Initiating RA procedure with preamble 27, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 8 freq index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:14.321705575Z 879006.182557 [NR_MAC] A 983.19 UE RA-RNTI 0113 TC-RNTI a8f9: initiating RA procedure for RAPID 27 with TA 0 units
+rfsim5g-oai-du  | 2026-11-30T10:32:14.321708415Z 879006.182561 [NR_MAC] I UE a8f9: Sync beam index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:14.323601102Z 879006.184459 [NR_MAC] I UE a8f9: Msg3 scheduled at 984.19 (984.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-11-30T10:32:14.323613942Z 879006.184476 [NR_MAC] A UE a8f9: 984.10 Generating RA-Msg2 DCI, RA RNTI 0x113, state 1, preamble_index(RAPID) 27, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-11-30T10:32:14.336733151Z 879006.197547 [NR_MAC] I  984.19 PUSCH with TC_RNTI 0xa8f9 received correctly
+rfsim5g-oai-du  | 2026-11-30T10:32:14.336752911Z 879006.197567 [MAC]    I [RAPROC] Received SDU for CCCH length 6 for UE a8f9
+rfsim5g-oai-du  | 2026-11-30T10:32:14.336772711Z 879006.197573 [RLC]    D New UE with ID 43257
+rfsim5g-oai-du  | 2026-11-30T10:32:14.336775031Z 879006.197578 [RLC]    I Activated srb0 for UE 43257
+rfsim5g-oai-du  | 2026-11-30T10:32:14.336776871Z 879006.197593 [NR_RRC] I SRS configured with 1 ports
+rfsim5g-oai-du  | 2026-11-30T10:32:14.336813431Z 879006.197608 [RLC]    D Trying to add SRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:14.336817111Z 879006.197676 [RLC]    I Added srb 1 to UE 43257
+rfsim5g-oai-du  | 2026-11-30T10:32:14.336818991Z 879006.197717 [NR_MAC] I Activating scheduling Msg4 for TC_RNTI 0xa8f9 (state WAIT_Msg3)
+rfsim5g-oai-du  | 2026-11-30T10:32:14.336886831Z 879006.197753 [RLC]    D RB found! (instance 0 channel ID 0) 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.337126112Z 879006.197998 [F1AP]   D DU Task Received F1AP_INITIAL_UL_RRC_MESSAGE for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:14.339836082Z 879006.200707 [F1AP]   D DU Task Received SCTP_DATA_IND for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:14.339889682Z 879006.200778 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-du  | 2026-11-30T10:32:14.339971243Z 879006.200857 [NR_MAC] I Remove NR rnti 0x281b
+rfsim5g-oai-du  | 2026-11-30T10:32:14.340112963Z 879006.200990 [RLC]    W Remove UE 43257
+rfsim5g-oai-du  | 2026-11-30T10:32:14.340131043Z 879006.201031 [RLC]    I Update old UE ID 10267 context to ID 43257
+rfsim5g-oai-du  | 2026-11-30T10:32:14.340133683Z 879006.201049 [RLC]    I Re-establish RLC for SRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:14.340135523Z 879006.201059 [GTPU]   I [82] Updated tunnels from UEid 281b to UEid a8f9
+rfsim5g-oai-du  | 2026-11-30T10:32:14.340248644Z 879006.201126 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.340637005Z 879006.201441 [RLC]    D MAC PDU to get created for channel_idP:1 instance 0
+rfsim5g-oai-du  | 2026-11-30T10:32:14.340648125Z 879006.201459 [RLC]    D RLC TX: sending sdu sn = 0 is_first = 1, is_last = 1 header size = 2 data size = 1022
+rfsim5g-oai-du  | 2026-11-30T10:32:14.340650725Z 879006.201466 [NR_MAC] I UE a8f9 Generate Msg4: feedback at  985.17, payload 28 bytes, next state nrRA_WAIT_Msg4_MsgB_ACK
+rfsim5g-oai-du  | 2026-11-30T10:32:14.355003179Z 879006.215401 [NR_MAC] A  985.17 UE a8f9: Received Ack of Msg4. CBRA procedure succeeded (UE Connected)
+rfsim5g-oai-du  | 2026-11-30T10:32:14.355027659Z 879006.215424 [NR_MAC] I Adding new UE context with RNTI 0xa8f9
+rfsim5g-oai-du  | 2026-11-30T10:32:14.357017746Z 879006.217834 [NR_PHY] A [RAPROC] 985.19 Initiating RA procedure with preamble 43, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 0 freq index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:14.357110267Z 879006.217920 [NR_MAC] A 985.19 UE RA-RNTI 010b TC-RNTI 3255: initiating RA procedure for RAPID 43 with TA 0 units
+rfsim5g-oai-du  | 2026-11-30T10:32:14.357118507Z 879006.217929 [NR_MAC] I UE 3255: Sync beam index 0
+rfsim5g-oai-du  | 2026-11-30T10:32:14.358195471Z 879006.219070 [NR_MAC] I UE 3255: Msg3 scheduled at 986.19 (986.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-11-30T10:32:14.358204471Z 879006.219086 [NR_MAC] A UE 3255: 986.10 Generating RA-Msg2 DCI, RA RNTI 0x10b, state 1, preamble_index(RAPID) 43, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-11-30T10:32:14.373871209Z 879006.234371 [NR_MAC] I  986.19 PUSCH with TC_RNTI 0x3255 received correctly
+rfsim5g-oai-du  | 2026-11-30T10:32:14.373908169Z 879006.234388 [NR_MAC] A Received a MAC CE for C-RNTI with a8f9
+rfsim5g-oai-du  | 2026-11-30T10:32:14.373911449Z 879006.234392 [NR_MAC] I Remove NR rnti 0x3255
+rfsim5g-oai-du  | 2026-11-30T10:32:14.373913409Z 879006.234400 [NR_MAC] A  986.19 RA with C-RNTI a8f9 complete
+rfsim5g-oai-du  | 2026-11-30T10:32:14.424974359Z 879006.282922 [RLC]    D /oai-ran/openair2/LAYER2/nr_rlc/nr_rlc_entity_am.c:1885:check_t_poll_retransmit: warning: t_poll_retransmit expired
+rfsim5g-oai-du  | 2026-11-30T10:32:14.425010719Z 879006.282941 [RLC]    D put sn 0 so 0 size 8 in retx list (retx_count 0)
+rfsim5g-oai-du  | 2026-11-30T10:32:14.425014199Z 879006.282961 [RLC]    D RLC TX: sending sdu sn = 0 is_first = 1, is_last = 1 size = 21
+rfsim5g-oai-du  | 2026-11-30T10:32:14.425016319Z 879006.282964 [RLC]    D RLC retransmit PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:14.425018159Z 879006.282966 [RLC]    D MAC PDU created: instance 0 channel_idP 1 len 10
+rfsim5g-oai-du  | 2026-11-30T10:32:14.454471469Z 879006.314232 [NR_RRC] D Encoded MIB for frame 992 sfn_msb 62, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:14.497158468Z 879006.357940 [RLC]    D /oai-ran/openair2/LAYER2/nr_rlc/nr_rlc_entity_am.c:1885:check_t_poll_retransmit: warning: t_poll_retransmit expired
+rfsim5g-oai-du  | 2026-11-30T10:32:14.497188388Z 879006.357973 [RLC]    D put sn 0 so 0 size 8 in retx list (retx_count 1)
+rfsim5g-oai-du  | 2026-11-30T10:32:14.497243428Z 879006.358020 [RLC]    D RLC TX: sending sdu sn = 0 is_first = 1, is_last = 1 size = 21
+rfsim5g-oai-du  | 2026-11-30T10:32:14.497248868Z 879006.358025 [RLC]    D RLC retransmit PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:14.497251228Z 879006.358026 [RLC]    D MAC PDU created: instance 0 channel_idP 1 len 10
+rfsim5g-oai-du  | 2026-11-30T10:32:14.533038161Z 879006.393247 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.533092642Z 879006.393274 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:14.533122322Z 879006.393279 [RLC]    D sdu -1 was successfully delivered on SRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:14.533140562Z 879006.393281 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.533198242Z 879006.393284 [RLC]    D RLC received PDU sn 0 so 0 is_first 1 is_last 0 data_size = 3 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.547944857Z 879006.408778 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.547971457Z 879006.408809 [RLC]    D RLC received PDU sn 0 so 3 is_first 0 is_last 1 data_size = 5 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.547974257Z 879006.408813 [RLC]    D Delivering SDU (ue_id 43257 is_srb 1 rb_id 1) size 8
+rfsim5g-oai-du  | 2026-11-30T10:32:14.547977017Z 879006.408828 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.547978857Z 879006.408830 [RLC]    D RLC received PDU sn 1 so 0 is_first 1 is_last 1 data_size = 13 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.547980897Z 879006.408831 [RLC]    D Delivering SDU (ue_id 43257 is_srb 1 rb_id 1) size 13
+rfsim5g-oai-du  | 2026-11-30T10:32:14.548040257Z 879006.408850 [F1AP]   D DU Task Received F1AP_UL_RRC_MESSAGE for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:14.548045377Z 879006.408858 [F1AP]   D size 8 UE RNTI a8f9 in SRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:14.548047417Z 879006.408891 [F1AP]   D DU Task Received F1AP_UL_RRC_MESSAGE for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:14.548099337Z 879006.408893 [F1AP]   D size 13 UE RNTI a8f9 in SRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:14.548568979Z 879006.409462 [F1AP]   D DU Task Received SCTP_DATA_IND for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:14.548575979Z 879006.409484 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-du  | 2026-11-30T10:32:14.548807220Z 879006.409672 [NR_MAC] I UE a8f9: include CellGroupConfig in DU to CU transfer IE (query 1)
+rfsim5g-oai-du  | 2026-11-30T10:32:14.548813180Z 879006.409701 [NR_MAC] I UE a8f9: Re-establishment detected, setting reestablishRLC flags
+rfsim5g-oai-du  | 2026-11-30T10:32:14.548815380Z 879006.409703 [NR_MAC] I UE a8f9: CellGroupConfig has 3 bearers:
+rfsim5g-oai-du  | 2026-11-30T10:32:14.548919220Z 879006.409766 [F1AP]   D DU Task Received F1AP_UE_CONTEXT_MODIFICATION_RESP for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:14.551166189Z 879006.411753 [F1AP]   D DU Task Received SCTP_DATA_IND for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:14.551187469Z 879006.411777 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-du  | 2026-11-30T10:32:14.551189869Z 879006.411783 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.557029291Z 879006.415270 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:14.557682373Z 879006.415287 [RLC]    D MAC PDU created: instance 0 channel_idP 1 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:14.557697733Z 879006.415289 [RLC]    D Segmentation (header 2 + data 77) / (210)
+rfsim5g-oai-du  | 2026-11-30T10:32:14.557700453Z 879006.415292 [RLC]    D RLC TX: sending sdu sn = 1 is_first = 1, is_last = 0 header size = 2 data size = 77
+rfsim5g-oai-du  | 2026-11-30T10:32:14.557755933Z 879006.415293 [RLC]    D MAC PDU created: instance 0 channel_idP 1 len 79
+rfsim5g-oai-du  | 2026-11-30T10:32:14.557759013Z 879006.416112 [RLC]    D RLC TX: sending sdu sn = 1 is_first = 0, is_last = 1 header size = 4 data size = 142
+rfsim5g-oai-du  | 2026-11-30T10:32:14.557761133Z 879006.416118 [RLC]    D MAC PDU created: instance 0 channel_idP 1 len 137
+rfsim5g-oai-du  | 2026-11-30T10:32:14.564714519Z 879006.425574 [NR_MAC] W Received ACK for RRCReconfiguration, but nothing to apply!
+rfsim5g-oai-du  | 2026-11-30T10:32:14.587361884Z 879006.448189 [NR_RRC] D Encoded MIB for frame 1000 sfn_msb 62, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:14.630162723Z 879006.490964 [RLC]    D /oai-ran/openair2/LAYER2/nr_rlc/nr_rlc_entity_am.c:1885:check_t_poll_retransmit: warning: t_poll_retransmit expired
+rfsim5g-oai-du  | 2026-11-30T10:32:14.630191923Z 879006.490989 [RLC]    D put sn 1 so 0 size 77 in retx list (retx_count 0)
+rfsim5g-oai-du  | 2026-11-30T10:32:14.630194723Z 879006.490992 [RLC]    D put sn 1 so 77 size 133 in retx list (retx_count 0)
+rfsim5g-oai-du  | 2026-11-30T10:32:14.630197403Z 879006.491025 [RLC]    D RLC TX: sending sdu sn = 1 is_first = 1, is_last = 0 size = 166
+rfsim5g-oai-du  | 2026-11-30T10:32:14.630199403Z 879006.491029 [RLC]    D RLC retransmit PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:14.630201123Z 879006.491030 [RLC]    D MAC PDU created: instance 0 channel_idP 1 len 79
+rfsim5g-oai-du  | 2026-11-30T10:32:14.630203043Z 879006.491032 [RLC]    D RLC TX: sending sdu sn = 1 is_first = 0, is_last = 0 size = 84
+rfsim5g-oai-du  | 2026-11-30T10:32:14.630204883Z 879006.491034 [RLC]    D RLC retransmit PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:14.630222963Z 879006.491035 [RLC]    D MAC PDU created: instance 0 channel_idP 1 len 84
+rfsim5g-oai-du  | 2026-11-30T10:32:14.635601983Z 879006.496450 [RLC]    D RLC TX: sending sdu sn = 1 is_first = 0, is_last = 1 size = 69
+rfsim5g-oai-du  | 2026-11-30T10:32:14.635616263Z 879006.496470 [RLC]    D RLC retransmit PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:14.635618423Z 879006.496473 [RLC]    D MAC PDU created: instance 0 channel_idP 1 len 57
+rfsim5g-oai-du  | 2026-11-30T10:32:14.680669111Z 879006.541457 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.680697031Z 879006.541476 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:14.680699551Z 879006.541481 [RLC]    D sdu -1 was successfully delivered on SRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:14.680701551Z 879006.541483 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.680703471Z 879006.541485 [RLC]    D RLC received PDU sn 2 so 0 is_first 1 is_last 1 data_size = 8 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.680705391Z 879006.541488 [RLC]    D Delivering SDU (ue_id 43257 is_srb 1 rb_id 1) size 8
+rfsim5g-oai-du  | 2026-11-30T10:32:14.680707231Z 879006.541505 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.680709231Z 879006.541508 [RLC]    D RLC received PDU sn 3 so 0 is_first 1 is_last 0 data_size = 12 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.680739871Z 879006.541519 [F1AP]   D DU Task Received F1AP_UL_RRC_MESSAGE for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:14.680742351Z 879006.541527 [F1AP]   D size 8 UE RNTI a8f9 in SRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:14.682958239Z 879006.542118 [F1AP]   D DU Task Received SCTP_DATA_IND for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:14.684457685Z 879006.542136 [F1AP]   D Calling handler with instance 0
+rfsim5g-oai-du  | 2026-11-30T10:32:14.684461365Z 879006.542275 [NR_MAC] I DU received confirmation of successful RRC Reconfiguration
+rfsim5g-oai-du  | 2026-11-30T10:32:14.684463445Z 879006.542283 [NR_MAC] I UE a8f9: Re-establishing RLC for LCID 2
+rfsim5g-oai-du  | 2026-11-30T10:32:14.684465565Z 879006.542287 [RLC]    D RB found! (channel ID 2), re-establish RLC
+rfsim5g-oai-du  | 2026-11-30T10:32:14.684468045Z 879006.542292 [NR_MAC] I UE a8f9: Re-establishing RLC for LCID 4
+rfsim5g-oai-du  | 2026-11-30T10:32:14.684469925Z 879006.542293 [RLC]    D RB found! (channel ID 4), re-establish RLC
+rfsim5g-oai-du  | 2026-11-30T10:32:14.684475685Z 879006.543931 [F1AP]   D DU Task Received F1AP_UE_CONTEXT_MODIFICATION_RESP for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:14.689407583Z 879006.549768 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.689414783Z 879006.549785 [RLC]    D RLC received PDU sn 3 so 12 is_first 0 is_last 1 data_size = 1 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.689417023Z 879006.549789 [RLC]    D Delivering SDU (ue_id 43257 is_srb 1 rb_id 1) size 13
+rfsim5g-oai-du  | 2026-11-30T10:32:14.689418903Z 879006.549842 [F1AP]   D DU Task Received F1AP_UL_RRC_MESSAGE for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:14.689420943Z 879006.549849 [F1AP]   D size 13 UE RNTI a8f9 in SRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:14.689830465Z 879006.550518 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:14.689835785Z 879006.550524 [RLC]    D MAC PDU created: instance 0 channel_idP 1 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:14.719806656Z 879006.580643 [NR_RRC] D Encoded MIB for frame 1008 sfn_msb 63, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:14.824677687Z 879006.685493 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.824704887Z 879006.685521 [RLC]    D RLC received PDU sn 0 so 0 is_first 1 is_last 0 data_size = 86 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.825194009Z 879006.686073 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.825204809Z 879006.686085 [RLC]    D RLC received PDU sn 0 so 86 is_first 0 is_last 1 data_size = 2 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.825207249Z 879006.686089 [RLC]    D Delivering SDU (ue_id 43257 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:14.825209369Z 879006.686092 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.825702811Z 879006.686575 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:14.825708131Z 879006.686592 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:14.855653522Z 879006.716493 [NR_RRC] D Encoded MIB for frame 1016 sfn_msb 63, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:14.925193821Z 879006.786063 [RLC]    D UE 43257 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:14.925207461Z 879006.786077 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.925560102Z 879006.786443 [RLC]    D RLC TX: sending sdu sn = 0 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:14.925565582Z 879006.786462 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:14.978675020Z 879006.839510 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.978702140Z 879006.839530 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:14.978704740Z 879006.839535 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:14.993712756Z 879006.854533 [NR_MAC] I Frame.Slot 0.0
+rfsim5g-oai-du  | 2026-11-30T10:32:14.993741356Z UE RNTI a8f9 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 53 dB PCMAX 20 dBm, average RSRP -51 (2 meas)
+rfsim5g-oai-du  | 2026-11-30T10:32:14.993744156Z UE a8f9: dlsch_rounds 75/1/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 19.6-0.4) RSSI -125.7, BLER 0.10100 MCS (0) 0 (Qm 2) CCE fail 0
+rfsim5g-oai-du  | 2026-11-30T10:32:14.993746436Z UE a8f9: ulsch_rounds 323/3/2/2, ulsch_errors 2, ulsch_DTX 12, BLER 0.07370 MCS (0) 0 (Qm 2 deltaMCS 0) NPRB 17 SNR 32.6 (+9.6) RSSI -42.0 CCE fail 0
+rfsim5g-oai-du  | 2026-11-30T10:32:14.993748676Z UE a8f9: LCID 1,2,4, goodput DL    0.01 UL    0.00 Mbps
+rfsim5g-oai-du  | 2026-11-30T10:32:14.993750476Z 
+rfsim5g-oai-du  | 2026-11-30T10:32:14.993752156Z 879006.854557 [NR_RRC] D Encoded MIB for frame 0 sfn_msb 0, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:15.091834481Z 879006.952084 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.091864081Z 879006.952116 [RLC]    D RLC received PDU sn 1 so 0 is_first 1 is_last 0 data_size = 86 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.091866921Z 879006.952698 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.091868881Z 879006.952707 [RLC]    D RLC received PDU sn 1 so 86 is_first 0 is_last 1 data_size = 2 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.091888001Z 879006.952710 [RLC]    D Delivering SDU (ue_id 43257 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:15.091890361Z 879006.952714 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.091960442Z 879006.952840 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:15.091965762Z 879006.952859 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:15.093585208Z 879006.954444 [RLC]    D UE 43257 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:15.093593168Z 879006.954459 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.096603059Z 879006.957460 [RLC]    D RLC TX: sending sdu sn = 1 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:15.096616699Z 879006.957478 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:15.129577462Z 879006.990377 [NR_RRC] D Encoded MIB for frame 8 sfn_msb 0, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:15.149194855Z 879007.009987 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.149223815Z 879007.010016 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:15.149226495Z 879007.010022 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:15.264261523Z 879007.125094 [NR_RRC] D Encoded MIB for frame 16 sfn_msb 1, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:15.327283317Z 879007.188088 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.327313758Z 879007.188112 [RLC]    D RLC received PDU sn 2 so 0 is_first 1 is_last 0 data_size = 86 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.327713319Z 879007.188576 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.327720159Z 879007.188601 [RLC]    D RLC received PDU sn 2 so 86 is_first 0 is_last 1 data_size = 2 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.327722399Z 879007.188605 [RLC]    D Delivering SDU (ue_id 43257 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:15.327724439Z 879007.188609 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.328744723Z 879007.189209 [RLC]    D UE 43257 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:15.328762803Z 879007.189225 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.329843647Z 879007.189663 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:15.329897807Z 879007.189677 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:15.329902207Z 879007.189680 [RLC]    D RLC TX: sending sdu sn = 2 is_first = 1, is_last = 1 header size = 3 data size = 94
+rfsim5g-oai-du  | 2026-11-30T10:32:15.329904647Z 879007.189681 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:15.377612745Z 879007.238409 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.377642665Z 879007.238428 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:15.377645225Z 879007.238434 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:15.400155869Z 879007.260930 [NR_RRC] D Encoded MIB for frame 24 sfn_msb 1, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:15.534617169Z 879007.395435 [NR_RRC] D Encoded MIB for frame 32 sfn_msb 2, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:15.546995495Z 879007.407782 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.547025295Z 879007.407803 [RLC]    D RLC received PDU sn 3 so 0 is_first 1 is_last 0 data_size = 10 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.564171319Z 879007.424964 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.564199959Z 879007.424986 [RLC]    D RLC received PDU sn 3 so 10 is_first 0 is_last 1 data_size = 78 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.564202799Z 879007.424989 [RLC]    D Delivering SDU (ue_id 43257 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:15.564204919Z 879007.424992 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.564937322Z 879007.425745 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:15.564948242Z 879007.425760 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:15.565763325Z 879007.426668 [RLC]    D UE 43257 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:15.565774805Z 879007.426682 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.566295247Z 879007.427143 [RLC]    D RLC TX: sending sdu sn = 3 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:15.566300847Z 879007.427157 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:15.623667381Z 879007.484483 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.623696861Z 879007.484507 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:15.623700021Z 879007.484513 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:15.671870920Z 879007.532652 [NR_RRC] D Encoded MIB for frame 40 sfn_msb 2, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:15.804313653Z 879007.665113 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.804344053Z 879007.665135 [RLC]    D RLC received PDU sn 4 so 0 is_first 1 is_last 0 data_size = 16 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.809099431Z 879007.669956 [NR_RRC] D Encoded MIB for frame 48 sfn_msb 3, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:15.821546477Z 879007.682319 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.821578717Z 879007.682347 [RLC]    D RLC received PDU sn 4 so 16 is_first 0 is_last 1 data_size = 72 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.821728238Z 879007.682351 [RLC]    D Delivering SDU (ue_id 43257 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:15.821734158Z 879007.682354 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.822023959Z 879007.682830 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:15.822032999Z 879007.682844 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:15.823130643Z 879007.683933 [RLC]    D UE 43257 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:15.823141963Z 879007.683949 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.823630565Z 879007.684424 [RLC]    D RLC TX: sending sdu sn = 4 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:15.823638685Z 879007.684444 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:15.880330456Z 879007.741135 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:15.880360896Z 879007.741156 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:15.880363616Z 879007.741162 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:15.944616215Z 879007.805427 [NR_RRC] D Encoded MIB for frame 56 sfn_msb 3, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:16.057899917Z 879007.918723 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.057929397Z 879007.918753 [RLC]    D RLC received PDU sn 5 so 0 is_first 1 is_last 0 data_size = 22 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.073830616Z 879007.934476 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.073857216Z 879007.934498 [RLC]    D RLC received PDU sn 5 so 22 is_first 0 is_last 1 data_size = 66 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.073859976Z 879007.934502 [RLC]    D Delivering SDU (ue_id 43257 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:16.073865536Z 879007.934505 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.074010017Z 879007.934876 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:16.074015137Z 879007.934894 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:16.075312942Z 879007.935982 [RLC]    D UE 43257 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:16.075324502Z 879007.935997 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.077051388Z 879007.937751 [RLC]    D RLC TX: sending sdu sn = 5 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:16.077083588Z 879007.937766 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:16.078968755Z 879007.939635 [NR_RRC] D Encoded MIB for frame 64 sfn_msb 4, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:16.124810166Z 879007.985617 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.124838806Z 879007.985638 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:16.124841606Z 879007.985643 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:16.215089542Z 879008.075875 [NR_RRC] D Encoded MIB for frame 72 sfn_msb 4, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:16.297504489Z 879008.156936 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.297533569Z 879008.156958 [RLC]    D RLC received PDU sn 6 so 0 is_first 1 is_last 0 data_size = 32 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.312277824Z 879008.173074 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.312305944Z 879008.173097 [RLC]    D RLC received PDU sn 6 so 32 is_first 0 is_last 1 data_size = 56 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.312308864Z 879008.173101 [RLC]    D Delivering SDU (ue_id 43257 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:16.312326264Z 879008.173104 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.312738785Z 879008.173579 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:16.312744825Z 879008.173589 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:16.314032230Z 879008.174886 [RLC]    D UE 43257 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:16.314041550Z 879008.174899 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.314370831Z 879008.175238 [RLC]    D RLC TX: sending sdu sn = 6 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:16.314379951Z 879008.175255 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:16.352939695Z 879008.212909 [NR_RRC] D Encoded MIB for frame 80 sfn_msb 5, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:16.363727095Z 879008.224538 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.363757255Z 879008.224558 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:16.363759855Z 879008.224563 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:16.448533371Z 879008.309236 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.448565411Z 879008.309257 [RLC]    D RLC received PDU sn 4 so 0 is_first 1 is_last 0 data_size = 3 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.456896402Z 879008.317659 [RLC]    D RB found! (instance 0 channel ID 1) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.456927642Z 879008.317682 [RLC]    D RLC received PDU sn 4 so 3 is_first 0 is_last 1 data_size = 10 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.456932962Z 879008.317686 [RLC]    D Delivering SDU (ue_id 43257 is_srb 1 rb_id 1) size 13
+rfsim5g-oai-du  | 2026-11-30T10:32:16.456960322Z 879008.317727 [F1AP]   D DU Task Received F1AP_UL_RRC_MESSAGE for instance 0: sending SCTP messages via assoc_id 23
+rfsim5g-oai-du  | 2026-11-30T10:32:16.456964602Z 879008.317736 [F1AP]   D size 13 UE RNTI a8f9 in SRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:16.458329167Z 879008.318442 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:16.458343047Z 879008.318455 [RLC]    D MAC PDU created: instance 0 channel_idP 1 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:16.487963357Z 879008.348746 [NR_RRC] D Encoded MIB for frame 88 sfn_msb 5, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:16.577189809Z 879008.437766 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.577227130Z 879008.437826 [RLC]    D RLC received PDU sn 7 so 0 is_first 1 is_last 0 data_size = 1 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.586732805Z 879008.447514 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.586762765Z 879008.447552 [RLC]    D RLC received PDU sn 7 so 1 is_first 0 is_last 0 data_size = 2 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.593752871Z 879008.454392 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.593765471Z 879008.454414 [RLC]    D RLC received PDU sn 7 so 3 is_first 0 is_last 1 data_size = 85 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.593768311Z 879008.454419 [RLC]    D Delivering SDU (ue_id 43257 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:16.593770631Z 879008.454422 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.594200553Z 879008.455072 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:16.594210073Z 879008.455087 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:16.595479478Z 879008.455868 [RLC]    D UE 43257 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:16.595495678Z 879008.455906 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.595498998Z 879008.456062 [RLC]    D RLC TX: sending sdu sn = 7 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:16.595501158Z 879008.456066 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:16.625095548Z 879008.485841 [NR_RRC] D Encoded MIB for frame 96 sfn_msb 6, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:16.627982999Z 879008.488843 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.628006879Z 879008.488859 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:16.628009599Z 879008.488864 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:16.767593838Z 879008.628216 [NR_RRC] D Encoded MIB for frame 104 sfn_msb 6, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:16.819527391Z 879008.680323 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.819601872Z 879008.680349 [RLC]    D RLC received PDU sn 8 so 0 is_first 1 is_last 0 data_size = 41 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.827088860Z 879008.687934 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.827111060Z 879008.687958 [RLC]    D RLC received PDU sn 8 so 41 is_first 0 is_last 0 data_size = 4 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.835839732Z 879008.696683 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.835853292Z 879008.696712 [RLC]    D RLC received PDU sn 8 so 45 is_first 0 is_last 0 data_size = 2 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.836597455Z 879008.697476 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.836608375Z 879008.697493 [RLC]    D RLC received PDU sn 8 so 47 is_first 0 is_last 1 data_size = 41 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.836610935Z 879008.697497 [RLC]    D Delivering SDU (ue_id 43257 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:16.836613015Z 879008.697500 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.837149177Z 879008.698045 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:16.837158257Z 879008.698057 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:16.838234541Z 879008.699068 [RLC]    D UE 43257 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:16.838243421Z 879008.699084 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.838792943Z 879008.699472 [RLC]    D RLC TX: sending sdu sn = 8 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:16.838805903Z 879008.699490 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:16.879539175Z 879008.739615 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:16.879602295Z 879008.739633 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:16.879606015Z 879008.739639 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:16.909523726Z 879008.770326 [NR_RRC] D Encoded MIB for frame 112 sfn_msb 7, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:17.043919667Z 879008.904730 [NR_RRC] D Encoded MIB for frame 120 sfn_msb 7, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:17.056300993Z 879008.917137 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:17.056318313Z 879008.917159 [RLC]    D RLC received PDU sn 9 so 0 is_first 1 is_last 0 data_size = 53 
+rfsim5g-oai-du  | 2026-11-30T10:32:17.072089451Z 879008.932915 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:17.072110492Z 879008.932942 [RLC]    D RLC received PDU sn 9 so 53 is_first 0 is_last 1 data_size = 35 
+rfsim5g-oai-du  | 2026-11-30T10:32:17.072113052Z 879008.932946 [RLC]    D Delivering SDU (ue_id 43257 is_srb 0 rb_id 1) size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:17.072115092Z 879008.932949 [RLC]    D Received uplink user-plane traffic at RLC-DU to be sent to the CU, size 88 
+rfsim5g-oai-du  | 2026-11-30T10:32:17.072603013Z 879008.933448 [RLC]    D RLC transmit status pdu PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:17.072608813Z 879008.933459 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 3
+rfsim5g-oai-du  | 2026-11-30T10:32:17.073716858Z 879008.934581 [RLC]    D UE 43257 srb_flag 0 rb_id 1 mui 0 sdu_size 88
+rfsim5g-oai-du  | 2026-11-30T10:32:17.073725818Z 879008.934614 [RLC]    D Created new RLC SDU and append it to the RLC list 
+rfsim5g-oai-du  | 2026-11-30T10:32:17.074210019Z 879008.935075 [RLC]    D RLC TX: sending sdu sn = 9 is_first = 1, is_last = 1 header size = 3 data size = 100
+rfsim5g-oai-du  | 2026-11-30T10:32:17.074235379Z 879008.935086 [RLC]    D MAC PDU created: instance 0 channel_idP 4 len 91
+rfsim5g-oai-du  | 2026-11-30T10:32:17.113811207Z 879008.974615 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:17.113840207Z 879008.974634 [RLC]    D RLC received control PDU
+rfsim5g-oai-du  | 2026-11-30T10:32:17.113842887Z 879008.974639 [RLC]    D sdu 0 was successfully delivered on DRB 1
+rfsim5g-oai-du  | 2026-11-30T10:32:17.179138930Z 879009.039957 [NR_MAC] I Frame.Slot 128.0
+rfsim5g-oai-du  | 2026-11-30T10:32:17.179169930Z UE RNTI a8f9 PCI 0 CellID 12345678 CU-UE-ID 1 in-sync PH 48 dB PCMAX 20 dBm, average RSRP -51 (16 meas)
+rfsim5g-oai-du  | 2026-11-30T10:32:17.179172970Z UE a8f9: dlsch_rounds 94/1/0/0, dlsch_errors 0, pucch0_DTX 0 (SNR 19.6-0.4) RSSI -125.7, BLER 0.03913 MCS (0) 0 (Qm 2) CCE fail 0
+rfsim5g-oai-du  | 2026-11-30T10:32:17.179175530Z UE a8f9: ulsch_rounds 392/3/2/2, ulsch_errors 2, ulsch_DTX 12, BLER 0.02570 MCS (0) 5 (Qm 2 deltaMCS 0) NPRB 5 SNR 25.7 (+2.7) RSSI -42.0 CCE fail 0
+rfsim5g-oai-du  | 2026-11-30T10:32:17.179177730Z UE a8f9: LCID 1,2,4, goodput DL    0.01 UL    0.01 Mbps
+rfsim5g-oai-du  | 2026-11-30T10:32:17.179179650Z 
+rfsim5g-oai-du  | 2026-11-30T10:32:17.179181490Z 879009.039992 [NR_RRC] D Encoded MIB for frame 128 sfn_msb 8, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:17.312518426Z 879009.173332 [NR_RRC] D Encoded MIB for frame 136 sfn_msb 8, bits 24
+rfsim5g-oai-du  | 2026-11-30T10:32:17.332157659Z 879009.192958 [RLC]    D RB found! (instance 0 channel ID 4) 
+rfsim5g-oai-du  | 2026-11-30T10:32:17.332203500Z 879009.192995 [RLC]    D RLC received PDU sn 10 so 0 is_first 1 is_last 0 data_size = 6 

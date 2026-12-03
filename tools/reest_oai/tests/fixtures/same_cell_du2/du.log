@@ -1,0 +1,227 @@
+rfsim5g-oai-du  | 2026-12-02T16:16:53.816933814Z 10267.226952 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 688 sfn_msb 43, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:54.048981142Z 10267.460702 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 696 sfn_msb 43, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:54.284403443Z 10267.695583 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 704 sfn_msb 44, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:54.520055225Z 10267.932050 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 712 sfn_msb 44, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:54.755853328Z 10268.167839 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 720 sfn_msb 45, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:54.988624899Z 10268.400599 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 728 sfn_msb 45, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:55.228023576Z 10268.639480 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 736 sfn_msb 46, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:55.463895599Z 10268.875895 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 744 sfn_msb 46, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:55.697515973Z 10269.109412 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 752 sfn_msb 47, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:55.934612440Z 10269.344956 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 760 sfn_msb 47, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:56.168778417Z 10269.580732 [NR_MAC] I (gNB_dlsch_ulsch_schedul:164)   Frame.Slot 768.0
+rfsim5g-oai-du  | 2026-12-02T16:16:56.168804937Z 
+rfsim5g-oai-du  | 2026-12-02T16:16:56.168807617Z 10269.580763 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 768 sfn_msb 48, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:56.404357318Z 10269.816349 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 776 sfn_msb 48, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:56.640040900Z 10270.051739 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 784 sfn_msb 49, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:56.874586798Z 10270.286592 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 792 sfn_msb 49, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:57.106631206Z 10270.518608 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 800 sfn_msb 50, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:57.341138624Z 10270.753137 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 808 sfn_msb 50, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:57.574294676Z 10270.986331 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 816 sfn_msb 51, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:57.807938250Z 10271.219933 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 824 sfn_msb 51, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:58.044030634Z 10271.456021 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 832 sfn_msb 52, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:58.282381026Z 10271.693580 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 840 sfn_msb 52, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:58.517601886Z 10271.929149 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 848 sfn_msb 53, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:58.749439173Z 10272.160710 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 856 sfn_msb 53, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:58.981616421Z 10272.393619 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 864 sfn_msb 54, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:59.215960318Z 10272.627975 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 872 sfn_msb 54, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:59.454224789Z 10272.862420 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 880 sfn_msb 55, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:59.685003032Z 10273.096803 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 888 sfn_msb 55, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:16:59.922622502Z 10273.334034 [NR_MAC] I (gNB_dlsch_ulsch_schedul:164)   Frame.Slot 896.0
+rfsim5g-oai-du  | 2026-12-02T16:16:59.922648422Z 
+rfsim5g-oai-du  | 2026-12-02T16:16:59.922651662Z 10273.334057 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 896 sfn_msb 56, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:00.160537612Z 10273.571846 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 904 sfn_msb 56, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:00.397654599Z 10273.807305 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 912 sfn_msb 57, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:00.641627252Z 10274.044433 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 920 sfn_msb 57, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:00.722969643Z [TELNETSRV] Telnet client connected....
+rfsim5g-oai-du  | 2026-12-02T16:17:00.722997163Z [TELNETSRV] Command received: readc 19 filled 19 "ci get_single_rnti"
+rfsim5g-oai-du  | 2026-12-02T16:17:00.723001284Z [TELNETSRV] Telnet Client disconnected.
+rfsim5g-oai-du  | 2026-12-02T16:17:00.724911211Z [TELNETSRV] Telnet server waiting for connection...
+rfsim5g-oai-du  | 2026-12-02T16:17:00.868768081Z 10274.279671 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 928 sfn_msb 58, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:01.107853236Z 10274.519305 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 936 sfn_msb 58, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:01.346534869Z 10274.757639 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 944 sfn_msb 59, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:01.582753852Z 10274.994026 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 952 sfn_msb 59, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:01.819954040Z 10275.231069 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 960 sfn_msb 60, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:02.058902194Z 10275.469340 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 968 sfn_msb 60, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:02.295060937Z 10275.703647 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 976 sfn_msb 61, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:02.528974951Z 10275.940080 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 984 sfn_msb 61, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:02.770890957Z 10276.177855 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 992 sfn_msb 62, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:03.005985576Z 10276.417088 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 1000 sfn_msb 62, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:03.245063370Z 10276.654990 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 1008 sfn_msb 63, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:03.481385994Z 10276.891198 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 1016 sfn_msb 63, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:03.714994887Z 10277.125263 [NR_MAC] I (gNB_dlsch_ulsch_schedul:164)   Frame.Slot 0.0
+rfsim5g-oai-du  | 2026-12-02T16:17:03.715036327Z 
+rfsim5g-oai-du  | 2026-12-02T16:17:03.715040008Z 10277.125286 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 0 sfn_msb 0, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:03.950271467Z 10277.361664 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 8 sfn_msb 0, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:04.190141184Z 10277.598795 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 16 sfn_msb 1, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:04.436090925Z 10277.840999 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 24 sfn_msb 1, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:04.670982823Z 10278.081623 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 32 sfn_msb 2, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:04.906607484Z 10278.318617 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 40 sfn_msb 2, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:05.141566222Z 10278.552353 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 48 sfn_msb 3, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:05.380861417Z 10278.791961 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 56 sfn_msb 3, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:05.565828924Z 10278.976304 [NR_PHY] A (L1_nr_prach_procedures:74)     [RAPROC] 61.19 Initiating RA procedure with preamble 10, energy 60.3 dB (I0 0.0 dB, thres 20.0 dB), delay 1 start symbol 4 freq index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.565848485Z 10278.976351 [NR_MAC] A (nr_initiate_ra_proc:867)       61.19 UE RA-RNTI 010f TC-RNTI cc6a: initiating RA procedure for RAPID 10 with TA 1 units
+rfsim5g-oai-du  | 2026-12-02T16:17:05.565851485Z 10278.976355 [NR_MAC] I (nr_initiate_ra_proc:879)       UE cc6a: Sync beam index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.570849584Z 10278.982873 [NR_MAC] I (nr_get_Msg3alloc:1337)         UE cc6a: Msg3 scheduled at 62.19 (62.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-12-02T16:17:05.570863184Z 10278.982904 [NR_MAC] A (nr_generate_Msg2:1790)         UE cc6a: 62.10 Generating RA-Msg2 DCI, RA RNTI 0x10f, state 1, preamble_index(RAPID) 10, timing_offset = 1 (estimated distance 39.1 [m])
+rfsim5g-oai-du  | 2026-12-02T16:17:05.603194627Z 10279.015212 [NR_MAC] I (nr_generate_Msg3_retran:992)     6312: RA RNTI cc6a Cell ID 12345678 Scheduling retransmission of Msg3 in (63,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.615534314Z 10279.027546 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 64 sfn_msb 4, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:05.623666946Z 10279.035253 [NR_PHY] A (L1_nr_prach_procedures:74)     [RAPROC] 63.19 Initiating RA procedure with preamble 29, energy 60.0 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 4 freq index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.623821066Z 10279.035298 [NR_MAC] A (nr_initiate_ra_proc:867)       63.19 UE RA-RNTI 010f TC-RNTI 5260: initiating RA procedure for RAPID 29 with TA 0 units
+rfsim5g-oai-du  | 2026-12-02T16:17:05.623838706Z 10279.035301 [NR_MAC] I (nr_initiate_ra_proc:879)       UE 5260: Sync beam index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.629609728Z 10279.041629 [NR_MAC] I (nr_get_Msg3alloc:1337)         UE 5260: Msg3 scheduled at 64.19 (64.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-12-02T16:17:05.629626608Z 10279.041648 [NR_MAC] A (nr_generate_Msg2:1790)         UE 5260: 64.10 Generating RA-Msg2 DCI, RA RNTI 0x10f, state 1, preamble_index(RAPID) 29, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-12-02T16:17:05.634269626Z 10279.046316 [NR_MAC] I (nr_generate_Msg3_retran:992)     6412: RA RNTI cc6a Cell ID 12345678 Scheduling retransmission of Msg3 in (64,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.661833411Z 10279.073868 [NR_MAC] I (nr_generate_Msg3_retran:992)     6512: RA RNTI cc6a Cell ID 12345678 Scheduling retransmission of Msg3 in (65,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.661846332Z 10279.073885 [NR_MAC] I (nr_generate_Msg3_retran:992)     6512: RA RNTI 5260 Cell ID 12345678 Scheduling retransmission of Msg3 in (65,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.680997085Z 10279.092879 [NR_MAC] W (handle_msg3_failed_rx:752)     UE cc6a RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.681008605Z 10279.092892 [NR_MAC] I (release_nr_ue_inst:3158)       Remove NR rnti 0xcc6a
+rfsim5g-oai-du  | 2026-12-02T16:17:05.681918608Z 10279.093605 [NR_PHY] A (L1_nr_prach_procedures:74)     [RAPROC] 65.19 Initiating RA procedure with preamble 1, energy 60.0 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 8 freq index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.681932368Z 10279.093632 [NR_MAC] A (nr_initiate_ra_proc:867)       65.19 UE RA-RNTI 0113 TC-RNTI e7cf: initiating RA procedure for RAPID 1 with TA 0 units
+rfsim5g-oai-du  | 2026-12-02T16:17:05.681935328Z 10279.093635 [NR_MAC] I (nr_initiate_ra_proc:879)       UE e7cf: Sync beam index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.688993995Z 10279.101014 [NR_MAC] I (nr_get_Msg3alloc:1337)         UE e7cf: Msg3 scheduled at 66.19 (66.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-12-02T16:17:05.689005835Z 10279.101030 [NR_MAC] A (nr_generate_Msg2:1790)         UE e7cf: 66.10 Generating RA-Msg2 DCI, RA RNTI 0x113, state 1, preamble_index(RAPID) 1, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-12-02T16:17:05.692090207Z 10279.104111 [NR_MAC] I (nr_generate_Msg3_retran:992)     6612: RA RNTI 5260 Cell ID 12345678 Scheduling retransmission of Msg3 in (66,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.720170315Z 10279.132173 [NR_MAC] I (nr_generate_Msg3_retran:992)     6712: RA RNTI 5260 Cell ID 12345678 Scheduling retransmission of Msg3 in (67,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.720189595Z 10279.132195 [NR_MAC] I (nr_generate_Msg3_retran:992)     6712: RA RNTI e7cf Cell ID 12345678 Scheduling retransmission of Msg3 in (67,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.739306628Z 10279.151326 [NR_MAC] W (handle_msg3_failed_rx:752)     UE 5260 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.739319708Z 10279.151347 [NR_MAC] I (release_nr_ue_inst:3158)       Remove NR rnti 0x5260
+rfsim5g-oai-du  | 2026-12-02T16:17:05.740328792Z 10279.152388 [NR_PHY] A (L1_nr_prach_procedures:74)     [RAPROC] 67.19 Initiating RA procedure with preamble 8, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 8 freq index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.740354672Z 10279.152415 [NR_MAC] A (nr_initiate_ra_proc:867)       67.19 UE RA-RNTI 0113 TC-RNTI a409: initiating RA procedure for RAPID 8 with TA 0 units
+rfsim5g-oai-du  | 2026-12-02T16:17:05.740357712Z 10279.152418 [NR_MAC] I (nr_initiate_ra_proc:879)       UE a409: Sync beam index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.747533419Z 10279.159568 [NR_MAC] I (nr_get_Msg3alloc:1337)         UE a409: Msg3 scheduled at 68.19 (68.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-12-02T16:17:05.747544419Z 10279.159584 [NR_MAC] A (nr_generate_Msg2:1790)         UE a409: 68.10 Generating RA-Msg2 DCI, RA RNTI 0x113, state 1, preamble_index(RAPID) 8, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-12-02T16:17:05.750755111Z 10279.162801 [NR_MAC] I (nr_generate_Msg3_retran:992)     6812: RA RNTI e7cf Cell ID 12345678 Scheduling retransmission of Msg3 in (68,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.778506058Z 10279.190456 [NR_MAC] I (nr_generate_Msg3_retran:992)     6912: RA RNTI e7cf Cell ID 12345678 Scheduling retransmission of Msg3 in (69,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.778564098Z 10279.190481 [NR_MAC] I (nr_generate_Msg3_retran:992)     6912: RA RNTI a409 Cell ID 12345678 Scheduling retransmission of Msg3 in (69,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.798527654Z 10279.209664 [NR_MAC] W (handle_msg3_failed_rx:752)     UE e7cf RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.798554974Z 10279.209682 [NR_MAC] I (release_nr_ue_inst:3158)       Remove NR rnti 0xe7cf
+rfsim5g-oai-du  | 2026-12-02T16:17:05.798661815Z 10279.210577 [NR_PHY] A (L1_nr_prach_procedures:74)     [RAPROC] 69.19 Initiating RA procedure with preamble 40, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 0 freq index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.798668135Z 10279.210644 [NR_MAC] A (nr_initiate_ra_proc:867)       69.19 UE RA-RNTI 010b TC-RNTI 7ef5: initiating RA procedure for RAPID 40 with TA 0 units
+rfsim5g-oai-du  | 2026-12-02T16:17:05.798670575Z 10279.210647 [NR_MAC] I (nr_initiate_ra_proc:879)       UE 7ef5: Sync beam index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.807043727Z 10279.217499 [NR_MAC] I (nr_get_Msg3alloc:1337)         UE 7ef5: Msg3 scheduled at 70.19 (70.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-12-02T16:17:05.807070647Z 10279.217518 [NR_MAC] A (nr_generate_Msg2:1790)         UE 7ef5: 70.10 Generating RA-Msg2 DCI, RA RNTI 0x10b, state 1, preamble_index(RAPID) 40, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-12-02T16:17:05.808519012Z 10279.220557 [NR_MAC] I (nr_generate_Msg3_retran:992)     7012: RA RNTI a409 Cell ID 12345678 Scheduling retransmission of Msg3 in (70,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.838647448Z 10279.250670 [NR_MAC] I (nr_generate_Msg3_retran:992)     7112: RA RNTI a409 Cell ID 12345678 Scheduling retransmission of Msg3 in (71,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.838668248Z 10279.250696 [NR_MAC] I (nr_generate_Msg3_retran:992)     7112: RA RNTI 7ef5 Cell ID 12345678 Scheduling retransmission of Msg3 in (71,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.850586213Z 10279.262582 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 72 sfn_msb 4, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:05.857128878Z 10279.269144 [NR_MAC] W (handle_msg3_failed_rx:752)     UE a409 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.857147798Z 10279.269162 [NR_MAC] I (release_nr_ue_inst:3158)       Remove NR rnti 0xa409
+rfsim5g-oai-du  | 2026-12-02T16:17:05.857907881Z 10279.269931 [NR_PHY] A (L1_nr_prach_procedures:74)     [RAPROC] 71.19 Initiating RA procedure with preamble 18, energy 60.3 dB (I0 0.0 dB, thres 20.0 dB), delay 1 start symbol 4 freq index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.857918281Z 10279.269984 [NR_MAC] A (nr_initiate_ra_proc:867)       71.19 UE RA-RNTI 010f TC-RNTI 953f: initiating RA procedure for RAPID 18 with TA 1 units
+rfsim5g-oai-du  | 2026-12-02T16:17:05.857922961Z 10279.269988 [NR_MAC] I (nr_initiate_ra_proc:879)       UE 953f: Sync beam index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.864733747Z 10279.276693 [NR_MAC] I (nr_get_Msg3alloc:1337)         UE 953f: Msg3 scheduled at 72.19 (72.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-12-02T16:17:05.864778827Z 10279.276719 [NR_MAC] A (nr_generate_Msg2:1790)         UE 953f: 72.10 Generating RA-Msg2 DCI, RA RNTI 0x10f, state 1, preamble_index(RAPID) 18, timing_offset = 1 (estimated distance 39.1 [m])
+rfsim5g-oai-du  | 2026-12-02T16:17:05.868202161Z 10279.280238 [NR_MAC] I (nr_generate_Msg3_retran:992)     7212: RA RNTI 7ef5 Cell ID 12345678 Scheduling retransmission of Msg3 in (72,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.900915166Z 10279.308894 [NR_MAC] I (nr_generate_Msg3_retran:992)     7312: RA RNTI 7ef5 Cell ID 12345678 Scheduling retransmission of Msg3 in (73,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.900929566Z 10279.308913 [NR_MAC] I (nr_generate_Msg3_retran:992)     7312: RA RNTI 953f Cell ID 12345678 Scheduling retransmission of Msg3 in (73,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.914867739Z 10279.326668 [NR_MAC] W (handle_msg3_failed_rx:752)     UE 7ef5 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.915307341Z 10279.326684 [NR_MAC] I (release_nr_ue_inst:3158)       Remove NR rnti 0x7ef5
+rfsim5g-oai-du  | 2026-12-02T16:17:05.915320181Z 10279.327121 [NR_PHY] A (L1_nr_prach_procedures:74)     [RAPROC] 73.19 Initiating RA procedure with preamble 26, energy 60.3 dB (I0 0.0 dB, thres 20.0 dB), delay 1 start symbol 8 freq index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.915322941Z 10279.327137 [NR_MAC] A (nr_initiate_ra_proc:867)       73.19 UE RA-RNTI 0113 TC-RNTI df46: initiating RA procedure for RAPID 26 with TA 1 units
+rfsim5g-oai-du  | 2026-12-02T16:17:05.915325021Z 10279.327139 [NR_MAC] I (nr_initiate_ra_proc:879)       UE df46: Sync beam index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.921447364Z 10279.333473 [NR_MAC] I (nr_get_Msg3alloc:1337)         UE df46: Msg3 scheduled at 74.19 (74.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-12-02T16:17:05.921460564Z 10279.333487 [NR_MAC] A (nr_generate_Msg2:1790)         UE df46: 74.10 Generating RA-Msg2 DCI, RA RNTI 0x113, state 1, preamble_index(RAPID) 26, timing_offset = 1 (estimated distance 39.1 [m])
+rfsim5g-oai-du  | 2026-12-02T16:17:05.925190738Z 10279.337240 [NR_MAC] I (nr_generate_Msg3_retran:992)     7412: RA RNTI 953f Cell ID 12345678 Scheduling retransmission of Msg3 in (74,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.953111445Z 10279.365150 [NR_MAC] I (nr_generate_Msg3_retran:992)     7512: RA RNTI 953f Cell ID 12345678 Scheduling retransmission of Msg3 in (75,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.953130525Z 10279.365173 [NR_MAC] I (nr_generate_Msg3_retran:992)     7512: RA RNTI df46 Cell ID 12345678 Scheduling retransmission of Msg3 in (75,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.971072034Z 10279.383102 [NR_MAC] W (handle_msg3_failed_rx:752)     UE 953f RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-12-02T16:17:05.971084434Z 10279.383121 [NR_MAC] I (release_nr_ue_inst:3158)       Remove NR rnti 0x953f
+rfsim5g-oai-du  | 2026-12-02T16:17:05.972213398Z 10279.384261 [NR_PHY] A (L1_nr_prach_procedures:74)     [RAPROC] 75.19 Initiating RA procedure with preamble 53, energy 60.0 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 4 freq index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.972224638Z 10279.384306 [NR_MAC] A (nr_initiate_ra_proc:867)       75.19 UE RA-RNTI 010f TC-RNTI 48d1: initiating RA procedure for RAPID 53 with TA 0 units
+rfsim5g-oai-du  | 2026-12-02T16:17:05.972227118Z 10279.384310 [NR_MAC] I (nr_initiate_ra_proc:879)       UE 48d1: Sync beam index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:05.978487222Z 10279.390529 [NR_MAC] I (nr_get_Msg3alloc:1337)         UE 48d1: Msg3 scheduled at 76.19 (76.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-12-02T16:17:05.978500862Z 10279.390551 [NR_MAC] A (nr_generate_Msg2:1790)         UE 48d1: 76.10 Generating RA-Msg2 DCI, RA RNTI 0x10f, state 1, preamble_index(RAPID) 53, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-12-02T16:17:05.982158236Z 10279.394036 [NR_MAC] I (nr_generate_Msg3_retran:992)     7612: RA RNTI df46 Cell ID 12345678 Scheduling retransmission of Msg3 in (76,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.010422584Z 10279.422279 [NR_MAC] I (nr_generate_Msg3_retran:992)     7712: RA RNTI df46 Cell ID 12345678 Scheduling retransmission of Msg3 in (77,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.010432664Z 10279.422306 [NR_MAC] I (nr_generate_Msg3_retran:992)     7712: RA RNTI 48d1 Cell ID 12345678 Scheduling retransmission of Msg3 in (77,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.028643414Z 10279.440677 [NR_MAC] W (handle_msg3_failed_rx:752)     UE df46 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.028662814Z 10279.440694 [NR_MAC] I (release_nr_ue_inst:3158)       Remove NR rnti 0xdf46
+rfsim5g-oai-du  | 2026-12-02T16:17:06.030484621Z 10279.441711 [NR_PHY] A (L1_nr_prach_procedures:74)     [RAPROC] 77.19 Initiating RA procedure with preamble 1, energy 60.0 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 8 freq index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:06.030505581Z 10279.441735 [NR_MAC] A (nr_initiate_ra_proc:867)       77.19 UE RA-RNTI 0113 TC-RNTI b7f3: initiating RA procedure for RAPID 1 with TA 0 units
+rfsim5g-oai-du  | 2026-12-02T16:17:06.030508741Z 10279.441739 [NR_MAC] I (nr_initiate_ra_proc:879)       UE b7f3: Sync beam index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:06.037158646Z 10279.449201 [NR_MAC] I (nr_get_Msg3alloc:1337)         UE b7f3: Msg3 scheduled at 78.19 (78.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-12-02T16:17:06.037170727Z 10279.449214 [NR_MAC] A (nr_generate_Msg2:1790)         UE b7f3: 78.10 Generating RA-Msg2 DCI, RA RNTI 0x113, state 1, preamble_index(RAPID) 1, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-12-02T16:17:06.039640296Z 10279.451704 [NR_MAC] I (nr_generate_Msg3_retran:992)     7812: RA RNTI 48d1 Cell ID 12345678 Scheduling retransmission of Msg3 in (78,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.069292969Z 10279.481249 [NR_MAC] I (nr_generate_Msg3_retran:992)     7912: RA RNTI 48d1 Cell ID 12345678 Scheduling retransmission of Msg3 in (79,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.069317369Z 10279.481272 [NR_MAC] I (nr_generate_Msg3_retran:992)     7912: RA RNTI b7f3 Cell ID 12345678 Scheduling retransmission of Msg3 in (79,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.080521292Z 10279.492390 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 80 sfn_msb 5, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:06.087180078Z 10279.499211 [NR_MAC] W (handle_msg3_failed_rx:752)     UE 48d1 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.087208518Z 10279.499228 [NR_MAC] I (release_nr_ue_inst:3158)       Remove NR rnti 0x48d1
+rfsim5g-oai-du  | 2026-12-02T16:17:06.087712920Z 10279.499775 [NR_PHY] A (L1_nr_prach_procedures:74)     [RAPROC] 79.19 Initiating RA procedure with preamble 19, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 0 freq index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:06.087762280Z 10279.499845 [NR_MAC] A (nr_initiate_ra_proc:867)       79.19 UE RA-RNTI 010b TC-RNTI 04ef: initiating RA procedure for RAPID 19 with TA 0 units
+rfsim5g-oai-du  | 2026-12-02T16:17:06.087766960Z 10279.499856 [NR_MAC] I (nr_initiate_ra_proc:879)       UE 04ef: Sync beam index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:06.094392185Z 10279.506407 [NR_MAC] I (nr_get_Msg3alloc:1337)         UE 04ef: Msg3 scheduled at 80.19 (80.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-12-02T16:17:06.094409145Z 10279.506425 [NR_MAC] A (nr_generate_Msg2:1790)         UE 04ef: 80.10 Generating RA-Msg2 DCI, RA RNTI 0x10b, state 1, preamble_index(RAPID) 19, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-12-02T16:17:06.097948639Z 10279.510009 [NR_MAC] I (nr_generate_Msg3_retran:992)     8012: RA RNTI b7f3 Cell ID 12345678 Scheduling retransmission of Msg3 in (80,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.228781459Z 10279.640748 [NR_MAC] I (nr_generate_Msg3_retran:992)     8112: RA RNTI b7f3 Cell ID 12345678 Scheduling retransmission of Msg3 in (81,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.228810499Z 10279.640773 [NR_MAC] I (nr_generate_Msg3_retran:992)     8112: RA RNTI 04ef Cell ID 12345678 Scheduling retransmission of Msg3 in (81,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.251927028Z 10279.663899 [NR_MAC] W (handle_msg3_failed_rx:752)     UE b7f3 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.251958028Z 10279.663915 [NR_MAC] I (release_nr_ue_inst:3158)       Remove NR rnti 0xb7f3
+rfsim5g-oai-du  | 2026-12-02T16:17:06.267991889Z 10279.679981 [NR_MAC] I (nr_generate_Msg3_retran:992)     8212: RA RNTI 04ef Cell ID 12345678 Scheduling retransmission of Msg3 in (82,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.308520444Z 10279.720440 [NR_MAC] I (nr_generate_Msg3_retran:992)     8312: RA RNTI 04ef Cell ID 12345678 Scheduling retransmission of Msg3 in (83,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.334189742Z 10279.746060 [NR_MAC] W (handle_msg3_failed_rx:752)     UE 04ef RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-12-02T16:17:06.334200102Z 10279.746078 [NR_MAC] I (release_nr_ue_inst:3158)       Remove NR rnti 0x04ef
+rfsim5g-oai-du  | 2026-12-02T16:17:06.483148791Z 10279.895143 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 88 sfn_msb 5, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:06.803815137Z 10280.215789 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 96 sfn_msb 6, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:07.113616282Z 10280.525582 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 104 sfn_msb 6, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:07.436354155Z 10280.848204 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 112 sfn_msb 7, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:07.754785132Z 10281.166618 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 120 sfn_msb 7, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:08.072810508Z 10281.484803 [NR_MAC] I (gNB_dlsch_ulsch_schedul:164)   Frame.Slot 128.0
+rfsim5g-oai-du  | 2026-12-02T16:17:08.072835388Z 
+rfsim5g-oai-du  | 2026-12-02T16:17:08.072837628Z 10281.484858 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 128 sfn_msb 8, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:08.390688163Z 10281.802693 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 136 sfn_msb 8, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:08.706146769Z 10282.118122 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 144 sfn_msb 9, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:09.026121952Z 10282.438064 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 152 sfn_msb 9, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:09.341426157Z 10282.752730 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 160 sfn_msb 10, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:09.668876528Z 10283.080592 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 168 sfn_msb 10, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:09.980030557Z 10283.392057 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 176 sfn_msb 11, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:10.298554254Z 10283.710419 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 184 sfn_msb 11, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:10.612943136Z 10284.024929 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 192 sfn_msb 12, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:10.938666660Z 10284.350588 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 200 sfn_msb 12, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:11.269462604Z 10284.681345 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 208 sfn_msb 13, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:11.599282464Z 10285.011138 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 216 sfn_msb 13, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:11.931999055Z 10285.344055 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 224 sfn_msb 14, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:12.261971076Z 10285.673825 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 232 sfn_msb 14, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:12.590091289Z 10286.002093 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 240 sfn_msb 15, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:12.927794420Z 10286.339467 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 248 sfn_msb 15, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:13.258468803Z 10286.670420 [NR_MAC] I (gNB_dlsch_ulsch_schedul:164)   Frame.Slot 256.0
+rfsim5g-oai-du  | 2026-12-02T16:17:13.258496523Z 
+rfsim5g-oai-du  | 2026-12-02T16:17:13.258499243Z 10286.670447 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 256 sfn_msb 16, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:13.516778269Z 10286.925212 [NR_PHY] A (L1_nr_prach_procedures:74)     [RAPROC] 261.19 Initiating RA procedure with preamble 8, energy 60.5 dB (I0 0.0 dB, thres 20.0 dB), delay 0 start symbol 0 freq index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:13.516788789Z 10286.925272 [NR_MAC] A (nr_initiate_ra_proc:867)       261.19 UE RA-RNTI 010b TC-RNTI e1e3: initiating RA procedure for RAPID 8 with TA 0 units
+rfsim5g-oai-du  | 2026-12-02T16:17:13.516791069Z 10286.925275 [NR_MAC] I (nr_initiate_ra_proc:879)       UE e1e3: Sync beam index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:13.521208206Z 10286.931697 [NR_MAC] I (nr_get_Msg3alloc:1337)         UE e1e3: Msg3 scheduled at 262.19 (262.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-12-02T16:17:13.521247647Z 10286.931712 [NR_MAC] A (nr_generate_Msg2:1790)         UE e1e3: 262.10 Generating RA-Msg2 DCI, RA RNTI 0x10b, state 1, preamble_index(RAPID) 8, timing_offset = 0 (estimated distance 0.0 [m])
+rfsim5g-oai-du  | 2026-12-02T16:17:13.555270056Z 10286.964365 [NR_MAC] I (nr_generate_Msg3_retran:992)    26312: RA RNTI e1e3 Cell ID 12345678 Scheduling retransmission of Msg3 in (263,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:13.565375095Z 10286.976590 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 264 sfn_msb 16, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:13.572208201Z 10286.983596 [NR_PHY] A (L1_nr_prach_procedures:74)     [RAPROC] 263.19 Initiating RA procedure with preamble 30, energy 60.3 dB (I0 0.0 dB, thres 20.0 dB), delay 1 start symbol 0 freq index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:13.572222601Z 10286.983664 [NR_MAC] A (nr_initiate_ra_proc:867)       263.19 UE RA-RNTI 010b TC-RNTI 985e: initiating RA procedure for RAPID 30 with TA 1 units
+rfsim5g-oai-du  | 2026-12-02T16:17:13.572225121Z 10286.983668 [NR_MAC] I (nr_initiate_ra_proc:879)       UE 985e: Sync beam index 0
+rfsim5g-oai-du  | 2026-12-02T16:17:13.579716590Z 10286.990787 [NR_MAC] I (nr_get_Msg3alloc:1337)         UE 985e: Msg3 scheduled at 264.19 (264.10 TDA 0) start 0 RBs 8
+rfsim5g-oai-du  | 2026-12-02T16:17:13.579738190Z 10286.990803 [NR_MAC] A (nr_generate_Msg2:1790)         UE 985e: 264.10 Generating RA-Msg2 DCI, RA RNTI 0x10b, state 1, preamble_index(RAPID) 30, timing_offset = 1 (estimated distance 39.1 [m])
+rfsim5g-oai-du  | 2026-12-02T16:17:13.582349440Z 10286.993899 [NR_MAC] I (nr_generate_Msg3_retran:992)    26412: RA RNTI e1e3 Cell ID 12345678 Scheduling retransmission of Msg3 in (264,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:13.612287074Z 10287.021997 [NR_MAC] I (nr_generate_Msg3_retran:992)    26512: RA RNTI e1e3 Cell ID 12345678 Scheduling retransmission of Msg3 in (265,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:13.612312554Z 10287.022025 [NR_MAC] I (nr_generate_Msg3_retran:992)    26512: RA RNTI 985e Cell ID 12345678 Scheduling retransmission of Msg3 in (265,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:13.630519984Z 10287.041090 [NR_MAC] W (handle_msg3_failed_rx:752)     UE e1e3 RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-12-02T16:17:13.630549944Z 10287.041104 [NR_MAC] I (release_nr_ue_inst:3158)       Remove NR rnti 0xe1e3
+rfsim5g-oai-du  | 2026-12-02T16:17:13.641012424Z 10287.052301 [NR_MAC] I (nr_generate_Msg3_retran:992)    26612: RA RNTI 985e Cell ID 12345678 Scheduling retransmission of Msg3 in (266,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:13.670271616Z 10287.082271 [NR_MAC] I (nr_generate_Msg3_retran:992)    26712: RA RNTI 985e Cell ID 12345678 Scheduling retransmission of Msg3 in (267,18)
+rfsim5g-oai-du  | 2026-12-02T16:17:13.689799890Z 10287.100322 [NR_MAC] W (handle_msg3_failed_rx:752)     UE 985e RA failed at state WAIT_Msg3 (Reached msg3 max harq rounds)
+rfsim5g-oai-du  | 2026-12-02T16:17:13.689825810Z 10287.100346 [NR_MAC] I (release_nr_ue_inst:3158)       Remove NR rnti 0x985e
+rfsim5g-oai-du  | 2026-12-02T16:17:13.802045399Z 10287.211824 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 272 sfn_msb 17, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:14.033359443Z 10287.445084 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 280 sfn_msb 17, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:14.269070343Z 10287.680551 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 288 sfn_msb 18, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:14.502527835Z 10287.914520 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 296 sfn_msb 18, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:14.740967945Z 10288.151935 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 304 sfn_msb 19, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:14.973261392Z 10288.385234 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 312 sfn_msb 19, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:15.206906725Z 10288.618866 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 320 sfn_msb 20, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:15.442600785Z 10288.854596 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 328 sfn_msb 20, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:15.682392541Z 10289.093558 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 336 sfn_msb 21, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:15.917644359Z 10289.329620 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 344 sfn_msb 21, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:16.150913570Z 10289.562899 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 352 sfn_msb 22, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:16.389392440Z 10289.801388 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 360 sfn_msb 22, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:16.627945551Z 10290.039347 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 368 sfn_msb 23, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:16.868730511Z 10290.280709 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 376 sfn_msb 23, bits 24
+rfsim5g-oai-du  | 2026-12-02T16:17:17.106363258Z 10290.517792 [NR_MAC] I (gNB_dlsch_ulsch_schedul:164)   Frame.Slot 384.0
+rfsim5g-oai-du  | 2026-12-02T16:17:17.106394858Z 
+rfsim5g-oai-du  | 2026-12-02T16:17:17.106397218Z 10290.517818 [NR_RRC] D (encode_MIB_NR:2405)            Encoded MIB for frame 384 sfn_msb 24, bits 24

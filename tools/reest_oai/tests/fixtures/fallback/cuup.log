@@ -1,0 +1,556 @@
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925937735Z 2275.334796 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925960695Z 2275.334825 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925963295Z 2275.334828 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925965255Z 2275.334830 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925967215Z 2275.334831 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925969135Z 2275.334832 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925971015Z 2275.334833 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925972895Z 2275.334835 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925989135Z 2275.334837 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x1, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925991575Z 2275.334916 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x1)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925993655Z 2275.334944 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925995535Z 2275.335067 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 248, rcvd_sn = 247 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925997575Z 2275.335228 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x850278b3
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.925999455Z 2275.335241 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.926001375Z 2275.335245 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.926003295Z 2275.335247 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.926005175Z 2275.335249 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.926007735Z 2275.335250 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.926009495Z 2275.335251 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.926011295Z 2275.335252 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.926014215Z 2275.335256 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.926016295Z 2275.335258 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x84d19d96, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.926018255Z 2275.335261 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 213
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.926020175Z 2275.335263 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x84d19d96
+rfsim5g-oai-cuup  | 2026-12-02T14:03:41.926022135Z 2275.335287 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0x729a1a5d
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.181895826Z 2275.592535 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.181923786Z 2275.592555 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.181926506Z 2275.592558 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.181928506Z 2275.592560 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.181933946Z 2275.592561 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.181935866Z 2275.592562 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.181937746Z 2275.592563 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182660229Z 2275.592564 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182669549Z 2275.592567 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x1, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182672309Z 2275.592594 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x1)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182674589Z 2275.592745 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182676589Z 2275.593603 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182678549Z 2275.593659 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182680469Z 2275.593662 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182682389Z 2275.593664 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182684189Z 2275.593665 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182685989Z 2275.593666 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182687709Z 2275.593668 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182689709Z 2275.593645 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 249, rcvd_sn = 248 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182691669Z 2275.593674 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x850278b3
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182695909Z 2275.593728 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182697989Z 2275.593733 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x84d19d96, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182700029Z 2275.593735 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 214
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182701829Z 2275.593737 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x84d19d96
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.182703709Z 2275.593763 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0x729a1a5d
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438495399Z 2275.848959 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438756441Z 2275.848983 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438759601Z 2275.848986 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438761881Z 2275.848987 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438808521Z 2275.848989 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438826481Z 2275.848990 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438828841Z 2275.848991 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438830721Z 2275.848992 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438832961Z 2275.848994 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x1, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438835001Z 2275.849091 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x1)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438837081Z 2275.849096 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438838921Z 2275.849248 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 250, rcvd_sn = 249 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438840961Z 2275.849252 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x850278b3
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438842801Z 2275.849847 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438844681Z 2275.849866 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.438909121Z 2275.849868 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.439328083Z 2275.849871 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.439335523Z 2275.849887 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.439337523Z 2275.849892 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.439339323Z 2275.849894 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.439343523Z 2275.849899 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.439345643Z 2275.849903 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x84d19d96, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.439347723Z 2275.849905 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 215
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.439349603Z 2275.849908 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x84d19d96
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.439351483Z 2275.849947 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0x729a1a5d
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.674969727Z 2276.086684 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.674997567Z 2276.086701 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675000407Z 2276.086704 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675002407Z 2276.086706 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675017767Z 2276.086707 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675020127Z 2276.086708 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675021927Z 2276.086709 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675023727Z 2276.086710 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675025807Z 2276.086713 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x1, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675027807Z 2276.086716 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x1)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675060127Z 2276.086719 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675064327Z 2276.086764 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 251, rcvd_sn = 250 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675066407Z 2276.086767 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x850278b3
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675073087Z 2276.086937 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675088408Z 2276.086944 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675091808Z 2276.086946 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675093728Z 2276.086948 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675095528Z 2276.086949 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675097328Z 2276.086950 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675099048Z 2276.086952 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675100888Z 2276.086956 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675102768Z 2276.086959 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x84d19d96, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675104768Z 2276.086961 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 216
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675106608Z 2276.086964 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x84d19d96
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.675108488Z 2276.086989 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0x729a1a5d
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.951943867Z 2276.361287 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.951965667Z 2276.361306 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.951968387Z 2276.361703 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.951987147Z 2276.361708 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.951989627Z 2276.361710 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.951991547Z 2276.361711 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.951993507Z 2276.361712 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.951995307Z 2276.361713 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.951997787Z 2276.361716 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x1, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952000028Z 2276.361718 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x1)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952002028Z 2276.361721 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952004068Z 2276.362522 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 252, rcvd_sn = 251 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952041588Z 2276.362528 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x850278b3
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952049468Z 2276.362557 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952051468Z 2276.362562 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952053428Z 2276.362563 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952055228Z 2276.362565 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952057068Z 2276.362566 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952058788Z 2276.362567 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952060628Z 2276.362569 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952063228Z 2276.362572 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952065348Z 2276.362575 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x84d19d96, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952067308Z 2276.362577 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 217
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952069188Z 2276.362579 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x84d19d96
+rfsim5g-oai-cuup  | 2026-12-02T14:03:42.952071068Z 2276.362609 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0x729a1a5d
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.201407290Z 2276.611668 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.201423890Z 2276.611688 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.201436690Z 2276.611691 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.201439370Z 2276.611693 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.201441210Z 2276.611694 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.201443090Z 2276.611695 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.201444850Z 2276.611696 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.201446730Z 2276.611808 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.201448850Z 2276.611959 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x1, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.201992852Z 2276.611963 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x1)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202007892Z 2276.611966 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202010372Z 2276.612576 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 253, rcvd_sn = 252 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202012292Z 2276.612583 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x850278b3
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202014252Z 2276.612702 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202016052Z 2276.612729 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202018052Z 2276.613155 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202019892Z 2276.613170 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202021732Z 2276.613173 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202023612Z 2276.613174 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202025332Z 2276.613176 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202028772Z 2276.613179 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202030932Z 2276.613182 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x84d19d96, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202032892Z 2276.613185 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 218
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202034732Z 2276.613188 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x84d19d96
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.202036572Z 2276.613224 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0x729a1a5d
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.433980840Z 2276.845042 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434003360Z 2276.845067 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434006360Z 2276.845070 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434044840Z 2276.845155 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434049440Z 2276.845158 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434051560Z 2276.845159 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434053560Z 2276.845160 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434055440Z 2276.845161 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434057920Z 2276.845192 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x1, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434060040Z 2276.845198 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x1)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434062160Z 2276.845201 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434064080Z 2276.845317 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 254, rcvd_sn = 253 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434066160Z 2276.845321 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x850278b3
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434068040Z 2276.845471 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434070000Z 2276.845477 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434071920Z 2276.845479 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434073880Z 2276.845481 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434075760Z 2276.845482 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434077600Z 2276.845483 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434079480Z 2276.845485 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434681963Z 2276.845488 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434693683Z 2276.845491 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x84d19d96, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434695963Z 2276.845493 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 219
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434698683Z 2276.845496 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x84d19d96
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.434712243Z 2276.845520 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0x729a1a5d
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669524683Z 2277.081174 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669535563Z 2277.081191 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669538163Z 2277.081195 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669540043Z 2277.081197 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669541923Z 2277.081198 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669543683Z 2277.081199 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669545483Z 2277.081200 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669547283Z 2277.081201 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669549523Z 2277.081204 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x1, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669551603Z 2277.081206 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x1)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669553723Z 2277.081209 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669555643Z 2277.081274 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 255, rcvd_sn = 254 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669557683Z 2277.081281 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x850278b3
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669559883Z 2277.081403 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669561803Z 2277.081408 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669563763Z 2277.081410 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669565643Z 2277.081412 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669567443Z 2277.081413 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669569323Z 2277.081414 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669571083Z 2277.081416 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669573323Z 2277.081471 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669575323Z 2277.081476 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x84d19d96, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669577323Z 2277.081478 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 220
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669582523Z 2277.081480 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x84d19d96
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.669584643Z 2277.081504 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0x729a1a5d
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.946332301Z 2277.356797 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.946978984Z 2277.356820 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.946994024Z 2277.356836 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.946996584Z 2277.356840 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.946998544Z 2277.356841 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947000344Z 2277.356842 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947002264Z 2277.356843 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947004184Z 2277.356844 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947006464Z 2277.356848 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x1, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947008624Z 2277.356850 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x1)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947010944Z 2277.356853 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947012944Z 2277.357615 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 256, rcvd_sn = 255 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947015064Z 2277.357624 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x850278b3
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947017064Z 2277.357642 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947034984Z 2277.357648 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947039024Z 2277.357650 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947041064Z 2277.357652 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947043064Z 2277.357653 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947044904Z 2277.357654 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947046824Z 2277.357655 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947050704Z 2277.357659 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947052904Z 2277.357662 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x84d19d96, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947066784Z 2277.357664 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 221
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947069104Z 2277.357666 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x84d19d96
+rfsim5g-oai-cuup  | 2026-12-02T14:03:43.947071104Z 2277.357720 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0x729a1a5d
+rfsim5g-oai-cuup  | 2026-12-02T14:03:45.944056956Z 2279.355663 [E1AP]   D (E1AP_CUUP_task:767)            CUUP received SCTP_DATA_IND for instance 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:45.944076556Z 2279.355707 [E1AP]   D (e1ap_handle_message:106)       Calling handler with instance 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:45.944078956Z 2279.355711 [E1AP]   I (e1_bearer_release_cmd:565)     releasing UE 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:45.944080996Z 2279.355713 [GTPU]   D (newGtpuDeleteAllTunnels:957)   [81] Start delete tunnels for ue id 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:45.944082876Z 2279.355756 [GTPU]   I (newGtpuDeleteAllTunnels:971)   [81] UE ID 1: Delete all tunnels (1 tunnels)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:45.944084877Z 2279.355758 [GTPU]   D (newGtpuDeleteAllTunnels:957)   [80] Start delete tunnels for ue id 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:45.944086797Z 2279.355759 [GTPU]   I (newGtpuDeleteAllTunnels:971)   [80] UE ID 1: Delete all tunnels (1 tunnels)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:45.944088837Z 2279.355763 [SDAP]   I (nr_sdap_delete_ue_entit:799)   Successfully deleted SDAP entity for UE 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:45.944090837Z 2279.355767 [E1AP]   D (E1AP_CUUP_task:767)            CUUP received E1AP_BEARER_CONTEXT_RELEASE_CPLT for instance 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:45.944092917Z 2279.355778 [E1AP]   D (e1ap_encode_send:161)          e1apCUUP_send_BEARER_CONTEXT_RELEASE_COMPLETE: Sending ITTI message to SCTP Task
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845017618Z 2284.255494 [E1AP]   D (E1AP_CUUP_task:767)            CUUP received SCTP_DATA_IND for instance 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845039218Z 2284.255547 [E1AP]   D (e1ap_handle_message:106)       Calling handler with instance 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845041738Z 2284.256098 [E1AP]   I (e1_bearer_context_setup:232)   adding UE with CU-CP UE ID 1 and CU-UP UE ID 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845043778Z 2284.256108 [E1AP]   I (e1_bearer_context_setup:249)   UE 1: set up PDU session ID 1 (1 bearers)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845045618Z 2284.256110 [E1AP]   D (fill_e1_qos_flows_setup:204)   Setup DRB 1 with QFI 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845047458Z 2284.256114 [GTPU]   I (f1_drb_gtpu_create:121)        Incoming DRB 1 / PDU Session 1 - UL TEID 65535
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845049298Z 2284.256116 [GTPU]   D (gtpv1u_create_ngu_tunne:861)   [80] Create tunnel for UE ID 1, outgoing TEID 0xffff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845051298Z 2284.256155 [GTPU]   I (newGtpuCreateTunnel:756)       [80] UE ID 1: Create tunnel TEID incoming 0x840a8528 outgoing 0xffff to remote IPv4 0.0.0.0, IPv6 ::, port 2153
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845053418Z 2284.256164 [E1AP]   D (e1_bearer_context_setup:282)   Created F1-U tunnel for DRB 1 (TEID 2215281960 tlAddress 249a8c0)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845055418Z 2284.256167 [SDAP]   D (get_sdap_role:72)              PDU session 1 gNB: sdap-HeaderUL present, sdap-HeaderDL present (role 0x6)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845057338Z 2284.256169 [SDAP]   D (nr_sdap_get_config:819)        DRB 1: mapped QFIs = 1  
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845069658Z 2284.256171 [SDAP]   D (nr_sdap_get_config:823)        Captured mappedQoS_FlowsToAdd[0] from RRC: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845072058Z 2284.256172 [SDAP]   D (nr_sdap_get_entity:685)        Could not find SDAP entity: entity list empty (ue_id=1 pdu_session_id=1)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845074098Z 2284.256174 [SDAP]   I (nr_sdap_add_entity:609)        Creating SDAP entity ue_id=1 pdu_session_id=1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845075938Z 2284.256176 [SDAP]   I (nr_sdap_add_entity:640)        Default DRB for the created SDAP entity: DRB 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845077858Z 2284.256177 [SDAP]   D (nr_sdap_add_qos_flows_t:545)   Adding QFI to DRB mapping rules: 1 mapped QFIs for DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845079778Z 2284.256178 [SDAP]   D (nr_sdap_qfi2drb_map_add:426)   Add mapping: QFI 1 -> DRB 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845081818Z 2284.256181 [PDCP]   D (nr_pdcp_manager_get_ue:78)     /oai-ran/openair2/LAYER2/nr_pdcp/nr_pdcp_ue_manager.c:78:nr_pdcp_manager_get_ue: new UE ID/RNTI 0x1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845083858Z 2284.256184 [PDCP]   I (nr_pdcp_add_drb:624)           Added DRB 1 to UE ID 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845086258Z 2284.256191 [E1AP]   D (e1_bearer_context_setup:300)   In e1_bearer_context_setup: GTP tunnel for N3/to core for PDU Session 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845088258Z 2284.256193 [GTPU]   I (n3_gtpu_create:149)            N3 GTP-U tunnel: PDUSession=1/UL TEID=0x00000002
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845090218Z 2284.256194 [GTPU]   D (gtpv1u_create_ngu_tunne:861)   [81] Create tunnel for UE ID 1, outgoing TEID 0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845092058Z 2284.256197 [GTPU]   I (newGtpuCreateTunnel:756)       [81] UE ID 1: Create tunnel TEID incoming 0xa948560e outgoing 0x2 to remote IPv4 192.168.71.134, IPv6 ::, port 2152
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845094218Z 2284.256224 [E1AP]   D (E1AP_CUUP_task:767)            CUUP received E1AP_BEARER_CONTEXT_SETUP_RESP for instance 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.845096138Z 2284.256248 [E1AP]   D (e1ap_encode_send:161)          e1apCUUP_send_BEARER_CONTEXT_SETUP_RESPONSE: Sending ITTI message to SCTP Task
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.850086359Z 2284.259678 [E1AP]   D (E1AP_CUUP_task:767)            CUUP received SCTP_DATA_IND for instance 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.850109399Z 2284.259804 [E1AP]   D (e1ap_handle_message:106)       Calling handler with instance 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.850637122Z 2284.260181 [E1AP]   I (e1_bearer_context_modif:393)   UE 1: updating PDU session ID 1 (0 setup, 1 modify bearers)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.850661242Z 2284.260187 [PDCP]   D (nr_pdcp_reestablishment:959)   UE 0001 re-establishment of DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.850663842Z 2284.260190 [PDCP]   I (nr_pdcp_reestablishment:961)   DRB 1 re-established
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.850665842Z 2284.260193 [GTPU]   I (GtpuUpdateTunnelOutgoin:676)   [80] UE ID 1: Update tunnel TEID incoming 0x840a8528 outgoing 0x88451c7c to remote IPv4 192.168.73.3, IPv6 ::, port 2153
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.850668082Z 2284.260312 [E1AP]   D (E1AP_CUUP_task:767)            CUUP received E1AP_BEARER_CONTEXT_MODIFICATION_RESP for instance 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.850670042Z 2284.260332 [E1AP]   D (e1ap_encode_send:161)          e1apCUUP_send_BEARER_CONTEXT_MODIFICATION_RESPONSE: Sending ITTI message to SCTP Task
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922559266Z 2284.334223 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922570786Z 2284.334241 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922573226Z 2284.334318 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922575386Z 2284.334324 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922577386Z 2284.334515 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922579426Z 2284.334525 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922581346Z 2284.334526 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922583426Z 2284.334527 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922585786Z 2284.334530 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x2, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922588026Z 2284.334533 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x2)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922590266Z 2284.334536 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922592426Z 2284.334620 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 1, rcvd_sn = 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:50.922594586Z 2284.334630 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x840a8528
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025539942Z 2284.437541 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025554462Z 2284.437581 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025556822Z 2284.437608 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025558822Z 2284.437611 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025560662Z 2284.437612 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025562542Z 2284.437613 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025564382Z 2284.437614 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025566262Z 2284.437616 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025568382Z 2284.437619 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x2, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025570502Z 2284.437622 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x2)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025589822Z 2284.437625 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025952264Z 2284.437736 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 2, rcvd_sn = 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.025962224Z 2284.437748 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x840a8528
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.026272585Z 2284.438319 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.026277545Z 2284.438331 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.026279785Z 2284.438347 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.026281785Z 2284.438355 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.026283585Z 2284.438356 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.026285425Z 2284.438357 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.026287505Z 2284.438359 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.026289825Z 2284.438362 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.026291865Z 2284.438366 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x88451c7c, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.026293905Z 2284.438369 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.026295745Z 2284.438372 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x88451c7c
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.026436746Z 2284.438472 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0xa948560e
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.287925172Z 2284.699956 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.287938772Z 2284.699981 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.287941492Z 2284.699985 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.287943692Z 2284.699988 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.287945532Z 2284.699989 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.287947492Z 2284.699990 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.287949332Z 2284.699991 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.287951292Z 2284.699993 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.287953332Z 2284.699995 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x2, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.287955452Z 2284.699997 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x2)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.287970332Z 2284.700008 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288016572Z 2284.700094 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 3, rcvd_sn = 2 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288021092Z 2284.700103 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x840a8528
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288133493Z 2284.700217 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288194493Z 2284.700238 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288198933Z 2284.700243 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288201053Z 2284.700245 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288202933Z 2284.700247 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288204693Z 2284.700248 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288206613Z 2284.700250 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288208573Z 2284.700253 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288210573Z 2284.700256 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x88451c7c, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288212573Z 2284.700258 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288265093Z 2284.700260 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x88451c7c
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.288267293Z 2284.700288 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0xa948560e
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.527797146Z 2284.939841 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.527879547Z 2284.939949 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.527983627Z 2284.940061 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.527988307Z 2284.940068 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.527990467Z 2284.940070 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.527992347Z 2284.940072 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.527994507Z 2284.940073 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.527996347Z 2284.940074 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.527998547Z 2284.940077 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x2, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528066747Z 2284.940079 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x2)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528071267Z 2284.940082 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528074627Z 2284.940140 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 4, rcvd_sn = 3 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528076787Z 2284.940149 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x840a8528
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528640990Z 2284.940696 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528650070Z 2284.940712 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528652310Z 2284.940715 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528654230Z 2284.940717 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528655990Z 2284.940718 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528657790Z 2284.940719 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528702070Z 2284.940720 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528706430Z 2284.940725 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528708510Z 2284.940728 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x88451c7c, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528710590Z 2284.940730 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528712430Z 2284.940733 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x88451c7c
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.528726510Z 2284.940773 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0xa948560e
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.778703567Z 2285.190690 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.778719168Z 2285.190743 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.778721728Z 2285.190750 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.778723808Z 2285.190752 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.778725688Z 2285.190754 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.778727608Z 2285.190754 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.778729488Z 2285.190755 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.778731408Z 2285.190757 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.778779648Z 2285.190759 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x2, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.778785408Z 2285.190762 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x2)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.778787688Z 2285.190764 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779288570Z 2285.190899 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 5, rcvd_sn = 4 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779300210Z 2285.190925 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x840a8528
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779302610Z 2285.191010 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779304530Z 2285.191016 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779306370Z 2285.191017 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779308290Z 2285.191019 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779310010Z 2285.191020 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779311850Z 2285.191021 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779313570Z 2285.191023 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779315490Z 2285.191027 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779317410Z 2285.191030 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x88451c7c, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779319410Z 2285.191032 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 3
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779321250Z 2285.191034 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x88451c7c
+rfsim5g-oai-cuup  | 2026-12-02T14:03:51.779323210Z 2285.191060 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0xa948560e
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036018056Z 2285.447120 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036055496Z 2285.447167 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036060336Z 2285.447173 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036062376Z 2285.447175 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036064256Z 2285.447176 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036066096Z 2285.447177 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036083616Z 2285.447178 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036085936Z 2285.447179 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036088176Z 2285.447182 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x2, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036090176Z 2285.447185 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x2)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036092176Z 2285.447187 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036094056Z 2285.447236 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 6, rcvd_sn = 5 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036095976Z 2285.447239 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x840a8528
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036097856Z 2285.447935 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036099656Z 2285.447945 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036101536Z 2285.447947 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036103336Z 2285.447949 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036108536Z 2285.447950 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036110296Z 2285.447951 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036112136Z 2285.447953 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036114536Z 2285.447957 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036116656Z 2285.447960 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x88451c7c, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036118616Z 2285.447962 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 4
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036120576Z 2285.447964 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x88451c7c
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.036132016Z 2285.448011 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0xa948560e
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.292692700Z 2285.704658 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.292703900Z 2285.704696 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.292706380Z 2285.704742 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.292708700Z 2285.704745 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.292710700Z 2285.704746 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.292725940Z 2285.704747 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.292728340Z 2285.704748 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.292730180Z 2285.704749 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.292732220Z 2285.704752 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x2, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.292734261Z 2285.704755 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x2)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.292736261Z 2285.704757 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.294809429Z 2285.704866 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 7, rcvd_sn = 6 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.294832629Z 2285.704875 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x840a8528
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.294835669Z 2285.704959 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.294837789Z 2285.704967 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.294839829Z 2285.704969 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.294841669Z 2285.704971 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.294843589Z 2285.704972 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.294845349Z 2285.704973 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.294847229Z 2285.704974 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.294849309Z 2285.704978 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.294851349Z 2285.704981 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x88451c7c, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.295447952Z 2285.704983 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 5
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.295462432Z 2285.704985 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x88451c7c
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.295464912Z 2285.705019 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0xa948560e
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534616043Z 2285.945786 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534630483Z 2285.945809 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534633883Z 2285.945811 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534636043Z 2285.945813 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534655803Z 2285.945814 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534658123Z 2285.945815 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534659923Z 2285.945816 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534661803Z 2285.945817 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534663923Z 2285.945821 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x2, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534666043Z 2285.945823 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x2)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534668003Z 2285.945826 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534669923Z 2285.945867 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 8, rcvd_sn = 7 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534671843Z 2285.945870 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x840a8528
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534673803Z 2285.945997 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534675603Z 2285.946014 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534677603Z 2285.946016 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534679403Z 2285.946018 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534681283Z 2285.946019 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534683043Z 2285.946020 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534684843Z 2285.946021 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534687043Z 2285.946025 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534689123Z 2285.946028 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x88451c7c, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534691123Z 2285.946030 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 6
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534693043Z 2285.946032 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x88451c7c
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.534694923Z 2285.946106 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0xa948560e
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773638493Z 2286.185675 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773651773Z 2286.185698 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773654253Z 2286.185702 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773672493Z 2286.185704 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773674893Z 2286.185705 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773676693Z 2286.185706 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773678573Z 2286.185708 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773680373Z 2286.185709 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773682533Z 2286.185712 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x2, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773684533Z 2286.185714 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x2)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773686613Z 2286.185717 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773790013Z 2286.185842 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 9, rcvd_sn = 8 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773817254Z 2286.185904 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x840a8528
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.773997254Z 2286.186059 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.774006094Z 2286.186073 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.774126775Z 2286.186076 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.774131335Z 2286.186078 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.774133375Z 2286.186079 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.774135135Z 2286.186081 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.774137375Z 2286.186082 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.774139415Z 2286.186086 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.774141535Z 2286.186089 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x88451c7c, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.774143495Z 2286.186091 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 7
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.774145375Z 2286.186094 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x88451c7c
+rfsim5g-oai-cuup  | 2026-12-02T14:03:52.774148975Z 2286.186121 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0xa948560e
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.041947427Z 2286.453984 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.041959427Z 2286.454012 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.041976867Z 2286.454016 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.041979467Z 2286.454018 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.041981307Z 2286.454019 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.041983267Z 2286.454020 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.041985027Z 2286.454021 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.041986867Z 2286.454022 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.041988867Z 2286.454025 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x2, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.041990907Z 2286.454027 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x2)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.041992947Z 2286.454030 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043032191Z 2286.455061 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043042231Z 2286.455077 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043044711Z 2286.455079 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043046591Z 2286.455081 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043048431Z 2286.455082 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043050871Z 2286.455106 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043052751Z 2286.455116 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043054591Z 2286.455125 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 10, rcvd_sn = 9 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043056631Z 2286.455130 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x840a8528
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043113631Z 2286.455140 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043140232Z 2286.455150 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x88451c7c, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043144912Z 2286.455153 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 8
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043147032Z 2286.455155 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x88451c7c
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.043148952Z 2286.455202 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0xa948560e
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.284754172Z 2286.696798 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.284767532Z 2286.696822 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.284769932Z 2286.696826 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.284840092Z 2286.696913 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285020933Z 2286.697094 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285085693Z 2286.697152 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285091173Z 2286.697165 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285093213Z 2286.697167 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285095453Z 2286.697170 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x2, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285097573Z 2286.697173 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x2)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285099653Z 2286.697176 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285217374Z 2286.697279 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 11, rcvd_sn = 10 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285222014Z 2286.697305 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x840a8528
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285310974Z 2286.697375 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285315334Z 2286.697383 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285317534Z 2286.697385 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285319374Z 2286.697387 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285321214Z 2286.697388 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285323054Z 2286.697389 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285324814Z 2286.697390 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285326654Z 2286.697394 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285328694Z 2286.697396 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x88451c7c, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285330734Z 2286.697399 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 9
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285332694Z 2286.697401 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x88451c7c
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.285454535Z 2286.697436 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0xa948560e
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523480100Z 2286.935521 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [80] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523491660Z 2286.935546 [PDCP]   D (deliver_sdu_drb:428)           deliver_sdu_drb() (drb 1) sending message to SDAP size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523563020Z 2286.935631 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523671581Z 2286.935760 [SDAP]   D (nr_sdap_rx_entity:293)         RX Entity Received QFI:    1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523676261Z 2286.935766 [SDAP]   D (nr_sdap_rx_entity:294)         RX Entity Received R bit:  0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523678381Z 2286.935768 [SDAP]   D (nr_sdap_rx_entity:295)         RX Entity Received DC bit: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523680261Z 2286.935770 [SDAP]   D (nr_sdap_rx_entity:299)         RX Entity Received SDAP Data PDU
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523682141Z 2286.935772 [SDAP]   D (nr_sdap_rx_entity:309)         UL SDAP->GTP: ue=1 pdu_session=1 qfi=1 payload_len=84
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523723421Z 2286.935775 [GTPU]   D (_gtpv1uSendDirect:339)         [81] sending a packet to UE:RAB:TEID 1/1/0x2, len 84, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523729181Z 2286.935777 [GTPU]   D (_gtpv1uSendDirect:378)         UL TX: Adding PDU Session Container with QFI=1 (ue=1 bearer_id=1 outgoing_teid=0x2)
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523731461Z 2286.935780 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.71.134 port:2152 outgoing TEID:0x2
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523805501Z 2286.935869 [PDCP]   D (nr_pdcp_entity_recv_pdu:186)   nr_pdcp_entity_recv_pdu: entity (DRB) 1 - rx_deliv = 12, rcvd_sn = 11 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.523810181Z 2286.935881 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [80] Received a 88 bytes packet for: TEID:0x840a8528
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.524167103Z 2286.936055 [GTPU]   D (gtpv1uReceiveHandleMess:1597)  [81] Received GTP data, msg type: ff
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.524179983Z 2286.936071 [SDAP]   D (nr_sdap_qfi2drb:456)           Existing QoS flow to DRB mapping rule: QFI 1 to DRB 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.524182423Z 2286.936073 [SDAP]   D (nr_sdap_tx_entity:148)         TX - QFI: 1 is mapped to DRB ID: 1
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.524184303Z 2286.936075 [SDAP]   D (nr_sdap_tx_entity:204)         TX Entity QFI: 1 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.524186183Z 2286.936076 [SDAP]   D (nr_sdap_tx_entity:205)         TX Entity RQI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.524187903Z 2286.936077 [SDAP]   D (nr_sdap_tx_entity:206)         TX Entity RDI: 0 
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.524189703Z 2286.936079 [PDCP]   D (nr_pdcp_data_req_drb:982)      nr_pdcp_data_req_drb() called, size 85
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.524191543Z 2286.936082 [PDCP]   D (deliver_pdu_drb_gnb:454)       deliver_pdu_drb_gnb() (drb 1) sending message to gtp size 88
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.524193543Z 2286.936085 [GTPU]   D (_gtpv1uSendDirect:339)         [80] sending a packet to UE:RAB:TEID 1/1/0x88451c7c, len 88, oldseq 0, oldnum 0
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.524195583Z 2286.936088 [GTPU]   D (_gtpv1uSendDirect:393)         DL USER DATA TX: ue 1 bearer 1 nru_sn 10
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.524751025Z 2286.936091 [GTPU]   D (gtpv1uCreateAndSendMsg:289)    Peer IP:192.168.73.3 port:2153 outgoing TEID:0x88451c7c
+rfsim5g-oai-cuup  | 2026-12-02T14:03:53.524770985Z 2286.936116 [GTPU]   D (Gtpv1uHandleGpdu:1560)         [81] Received a 84 bytes packet for: TEID:0xa948560e
