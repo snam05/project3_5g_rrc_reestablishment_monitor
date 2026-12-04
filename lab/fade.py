@@ -4,8 +4,13 @@ Script chạy bên trong container oai-nr-ue (lab.sh đẩy nó qua stdin vào p
 với telnet server của nr-uesoftmodem ở 127.0.0.1:9090. UE là server rfsim: model N (rfsimu_channel_ueN)
 là kênh AWGN UE áp lên đường xuống từ DU nối vào thứ N (0 = oai-du, 1 = oai-du2; xem compose.split.yaml).
 
-Hai cách dùng:
+Ba cách dùng:
   fade.py 2.0 --model 0          suy hao model 0 trong 2 s ảo rồi trả về mức bình thường (RLF, cùng cell)
+  fade.py 2.0 --model 0 --wait   như trên, nhưng chờ một dòng trên stdin mới bắt đầu (lab.sh gửi dòng đó khi thấy
+                                 một dòng log của gNB, để fade đúng lúc một bản tin; chạy bằng python3 -c vì stdin
+                                 dùng để báo). Telnet server của UE chỉ phục vụ một kết nối mỗi lúc nên chỉ nối sau
+                                 khi nhận tín hiệu, và đặt suy hao ngay, không kiểm mức trước (mỗi lệnh telnet mất
+                                 hàng chục ms, dài hơn khoảng Msg3 -> Msg4)
   fade.py --switch 0 1           model 0 -> mức đỗ, model 1 -> mức bình thường, giữ nguyên (UE sang vùng
                                  phủ của DU kia: re-establishment ở cell khác)
 
@@ -15,6 +20,7 @@ Thời gian giữ suy hao tính theo đồng hồ mẫu của RFsimulator (lện
 
 import re
 import socket
+import sys
 import time
 from argparse import ArgumentParser
 
@@ -92,6 +98,8 @@ def main():
                         help="chuyển vùng phủ từ model FROM sang model TO, giữ nguyên")
     parser.add_argument("--loss", type=float, default=65.0, help="path loss khi fade và mức đỗ DU không phục vụ (dB)")
     parser.add_argument("--nominal", type=float, default=10.0, help="path loss bình thường (dB), như nrue.uicc.yaml")
+    parser.add_argument("--wait", action="store_true", help="chờ một dòng trên stdin rồi mới fade")
+    parser.add_argument("--delay", type=float, default=0.0, help="với --wait: chờ thêm (giây, đồng hồ máy) sau tín hiệu")
     args = parser.parse_args()
     if args.switch:
         with socket.create_connection(TELNET, timeout=5) as conn:
@@ -100,9 +108,15 @@ def main():
     if not 0 < args.seconds < 600:
         parser.error("seconds phải nằm trong (0, 600)")
 
+    if args.wait:
+        print("chờ tín hiệu", flush=True)
+        if not sys.stdin.readline():
+            raise SystemExit("stdin đóng, không fade")
+        if args.delay > 0:
+            time.sleep(args.delay)
     with socket.create_connection(TELNET, timeout=5) as conn:
         m = args.model
-        before = path_loss(conn, m)
+        before = args.nominal if args.wait else path_loss(conn, m)
         if abs(before - args.nominal) > 1e-6:
             raise SystemExit(f"path loss đang là {before} dB, không phải {args.nominal} dB; dừng để không chồng hai lần fade")
         wall_start = time.monotonic()

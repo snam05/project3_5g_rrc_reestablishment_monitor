@@ -393,6 +393,127 @@ cmd_scenario() {
   return "$rc"
 }
 
+# ---- Kịch bản gây lỗi: nhánh "nhóm 1" của tools/reest_oai/tests/branches.py gây được trên lab ----------------
+# Chỉ dùng thứ OAI 2026.w47 có sẵn (telnet ci/rrc, kênh rfsim của UE) và docker; không sửa mã OAI.
+#   rel-old-du   như cell-change, rồi DU cũ "ci force_ue_release <RNTI cũ>": DU cũ tự xóa UE, không báo CU-CP
+#                (gNB_scheduler_primitives.c:4278); lệnh release DU cũ của CU-CP (#21) gặp RNTI lạ
+#                (mac_rrc_dl_handler.c:1109, W)
+#   msg4         DU "ci force_reestab"; fade 2 s ngay khi DU nhận Msg3 (CCCH): hết lần phát lại Msg4 (#30)
+#   msg4-fb      như scenario fallback; fade thêm 2 s ngay khi DU gửi Msg2: Msg4 RRCSetup hỏng (#17). Fallback gửi
+#                RRCSetup nhanh (Msg3 -> Msg4 ~5 ms), ngắn hơn độ trễ nối telnet UE, nên báo từ Msg2; fade chỉ làm
+#                suy hao đường xuống nên Msg3 (đường lên) vẫn tới DU. Trễ thêm FAULT_DELAY giây (mặc định 0.01) để UE
+#                kịp nhận RAR. Trên lab chưa trúng lần nào: báo từ Msg3 thì muộn (UE nhận Msg4, không gửi
+#                RRCSetupComplete: #18), từ Msg2 kể cả trễ 0.02 s thì sớm (mất RAR, Msg3 hỏng: #4)
+#   no-complete  DU "ci force_reestab"; fade 2 s ngay khi DU nhận ACK Msg4: UE không gửi
+#                RRCReestablishmentComplete (#32)
+#   no-reconf    DU "ci force_reestab"; fade 2 s ngay khi CU-CP sinh RRCReconfiguration sau re-establishment: không
+#                có RRCReconfigurationComplete (#50); UE re-establish lần nữa khi DU còn giữ cấu hình chưa áp (#26)
+#   e1-pause     docker pause CU-UP, DU "ci force_reestab", 20 s sau unpause: CU-UP không nhận E1 (#45/#46)
+# Không gây được bằng cách này: fallback khi CU-CP còn context cũ (#9–#17) cần UE không còn DRB, nhưng OAI release
+# kết nối RRC ngay khi DRB cuối bị xóa (rrc_gNB_NGAP.c:1888, lab 20261203T175240Z, "ci pdu_session_release 1" của CU-CP).
+# msg4-fb để UE về IDLE: chạy xong phải "down" + "up" lại lab (có lúc phải hai lần mới ping qua).
+# Fade "đúng lúc": fade.py --wait chờ tín hiệu qua FIFO; fire_when gửi tín hiệu ngay khi docker logs của container in
+# dòng khớp (đo trên lab: tín hiệu đi sau dòng log 5–30 ms, cộng một lệnh telnet tới UE).
+
+fade_armed() { # dir, model, giây [trễ]: fade.py chờ tín hiệu trên FIFO (fd 7), chạy nền; đặt fade_pid
+  local fifo="$1/.fire"
+  mkfifo "$fifo"
+  exec 7<> "$fifo"
+  dc exec -T oai-nr-ue python3 -u -c "$(cat "$lab_dir/fade.py")" "$3" --model "$2" --wait --delay "${4:-0}" < "$fifo" \
+    > "$1/fade.txt" 2>&1 &
+  fade_pid=$!
+}
+
+fire_when() { # dir, service, regex: dòng log đầu tiên khớp (từ mốc gây sự cố) -> tín hiệu cho fade_armed
+  local dir=$1 svc=$2 rx=$3 cid
+  cid="$(docker inspect -f '{{.Id}}' "rfsim5g-$svc")"
+  # docker logs thẳng vào container (không qua compose logs): trễ cỡ 1 ms
+  { timeout "$capture_max" docker logs -f --timestamps --since "$trigger_iso" "$cid" 2>&1 \
+      | { grep -m1 -E "$rx" > "$dir/fire.txt" && echo go >&7 && date -u +"signal %FT%T.%NZ" >> "$dir/fire.txt"; } \
+      || true; } &
+  fire_pid=$!
+  echo "fire_when: $svc /$rx/" >> "$dir/params.txt"
+}
+
+fire_done() { # dir: đóng FIFO, chờ fade.py, ghi dòng log đã kích hoạt
+  local rc=0
+  kill "$fire_pid" 2> /dev/null || true
+  exec 7>&-
+  wait "$fade_pid" || rc=$?
+  rm -f "$1/.fire"
+  echo "fire: $(cut -c1-200 "$1/fire.txt" 2> /dev/null)" >> "$1/params.txt"
+  cat "$1/fade.txt"
+  return "$rc"
+}
+
+# Dừng giữa chừng (die, Ctrl-C): bỏ tiến trình nền của kịch bản, trả CU-UP về chạy.
+fault_cleanup() {
+  [ -n "${fire_pid:-}" ] && kill "$fire_pid" 2> /dev/null
+  [ -n "${fade_pid:-}" ] && kill "$fade_pid" 2> /dev/null
+  [ -n "${ping_pid:-}" ] && kill -0 "$ping_pid" 2> /dev/null && stop_ping
+  [ "${name:-}" = e1-pause ] && dc unpause oai-cuup > /dev/null 2>&1
+  true
+}
+
+cmd_fault() {
+  need_checkout
+  local name=${1:-} dir rc=0 du model other old_rnti fade_pid="" fire_pid="" ping_pid trigger_epoch trigger_iso \
+    since_iso until_iso
+  case "$name" in rel-old-du | msg4 | msg4-fb | no-complete | no-reconf | e1-pause) ;;
+    *) die "fault: rel-old-du | msg4 | msg4-fb | no-complete | no-reconf | e1-pause" ;; esac
+  [ -n "$(ue_ip)" ] || die "UE chưa có IP, chạy $0 status trước"
+  du="$(serving_du)" || die "không xác định được DU đang phục vụ UE"
+  model="$(du_model "$du")"
+  other=oai-du; [ "$du" = oai-du ] && other=oai-du2
+  old_rnti="$(telnet_cmd "$du" "ci get_single_rnti" | sed -nE 's/.*single UE RNTI ([0-9a-f]+).*/\1/p')"
+  [ -n "$old_rnti" ] || die "không đọc được RNTI của UE ở $du"
+  dir="$(new_run_dir "ft-$name")"
+  trap fault_cleanup EXIT
+  echo "mode=split fault=$name serving_du=$du old_rnti=$old_rnti" > "$dir/params.txt"
+  start_ping "$dir"
+  sleep 2
+  capture_begin "$dir"
+  case "$name" in
+    rel-old-du)
+      echo "target_du=$other" >> "$dir/params.txt"
+      say "chuyển vùng phủ: $du -> $other, rồi $du: ci force_ue_release $old_rnti"
+      dc exec -T oai-nr-ue python3 - --switch "$model" "$(du_model "$other")" < "$lab_dir/fade.py" 2>&1 \
+        | tee "$dir/fade.txt" || rc=$?
+      telnet_cmd "$du" "ci force_ue_release $old_rnti" | tee -a "$dir/action.txt" || rc=$?
+      ;;
+    msg4 | no-complete | no-reconf)
+      fade_armed "$dir" "$model" 2
+      case "$name" in
+        msg4) fire_when "$dir" "$du" 'Received SDU for CCCH' ;;
+        no-complete) fire_when "$dir" "$du" 'Received Ack of Msg4' ;;
+        no-reconf) fire_when "$dir" oai-cucp 'Generate RRCReconfiguration after re-establishment' ;;
+      esac
+      say "$du: ci force_reestab"
+      telnet_cmd "$du" "ci force_reestab" | tee -a "$dir/action.txt" || rc=$?
+      fire_done "$dir" || rc=$?
+      ;;
+    msg4-fb)
+      fade_armed "$dir" "$model" 2 "${FAULT_DELAY:-0.01}"
+      fire_when "$dir" "$du" 'Generating RA-Msg2 DCI'
+      say "fade 2 s kênh từ $du, chạy nền; CU-CP rrc ctx_rel_req khi UE bắt đầu re-establish"
+      dc exec -T oai-nr-ue python3 - 2 --model "$model" < "$lab_dir/fade.py" > "$dir/fade-cause.txt" 2>&1 &
+      local cause_pid=$!
+      wait_ue_reestab_start "$trigger_iso" 30 > /dev/null
+      telnet_cmd oai-cucp "rrc ctx_rel_req" | tee -a "$dir/action.txt" || rc=$?
+      wait "$cause_pid" || rc=$?
+      fire_done "$dir" || rc=$?
+      ;;
+    e1-pause)
+      say "pause oai-cuup, $du: ci force_reestab, unpause sau 20 s"
+      dc pause oai-cuup
+      telnet_cmd "$du" "ci force_reestab" | tee -a "$dir/action.txt" || rc=$?
+      { sleep 20; dc unpause oai-cuup; echo "unpause oai-cuup $(date -u +%FT%T.%NZ)" >> "$dir/params.txt"; } &
+      ;;
+  esac
+  capture_end "$dir"
+  return "$rc"
+}
+
 cmd_logs() { need_checkout; dc logs -f --tail="${1:-50}" "${ran_services[@]}"; }
 cmd_down() { need_checkout; dc down; }
 cmd_compose() { need_checkout; dc "$@"; }
@@ -503,6 +624,8 @@ Cách dùng: $0 <lệnh> [tham số]
                      rlf và scenario cắt log từ lúc gây sự cố - CAPTURE_PRE (10 s) tới khi mọi
                      phiên có kết luận + CAPTURE_POST (5 s); không có re-establishment sau
                      CAPTURE_IDLE (20 s) hoặc quá CAPTURE_MAX (90 s) thì dừng
+  fault <tên>        gây một nhánh lỗi gNB, thu log vào lab/runs/<UTC>-ft-<tên>/ (xem chú thích cmd_fault):
+                     rel-old-du | msg4 | msg4-fb | no-complete | no-reconf | e1-pause
   telnet <svc> <lệnh>  gửi lệnh telnet, ví dụ: telnet oai-du "ci get_single_rnti"
   web [start|stop|restart|status|logs]
                      web xem kết quả phân tích các run (mặc định cổng 8765 trên 127.0.0.1
@@ -515,7 +638,7 @@ EOF
 }
 
 case "${1:-}" in
-  setup | pull | up | status | baseline | rlf | scenario | telnet | web | logs | down | compose)
+  setup | pull | up | status | baseline | rlf | scenario | fault | telnet | web | logs | down | compose)
     c=$1; shift; "cmd_$c" "$@" ;;
   *) usage; exit 1 ;;
 esac
