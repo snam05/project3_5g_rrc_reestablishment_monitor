@@ -20,8 +20,8 @@ const STEP = {
   PASS: ["đạt", "ok"], WARN: ["cảnh báo", "warn"], FALLBACK: ["fallback", "fb"], FAIL: ["dừng", "fail"],
   SKIPPED: ["bỏ qua", "skip"], INCOMPLETE: ["chưa xét", "inc"], PROCESSING: ["đang xử lý", "proc"],
 };
-const HEX = { ok: "#1d7f62", warn: "#b26f12", fail: "#c2352a", fb: "#6a4cb8", skip: "#a3adb5", na: "#a3adb5",
-  inc: "#a3adb5", proc: "#2b67c9" };
+const HEX = { ok: "#3d7a4a", warn: "#a8690f", fail: "#b3362b", fb: "#7356a8", skip: "#aaa497", na: "#aaa497",
+  inc: "#aaa497", proc: "#3d6a9c" };   // trùng các biến màu trạng thái trong style.css
 
 // 21 bước: [nhãn trên sơ đồ tuyến ("|" xuống dòng), tên đầy đủ]. Tên bản tin giữ như tool và tài liệu PDF.
 const STEPS = {
@@ -73,7 +73,7 @@ const ROUTES = {
   other: [1, 2, 3, 4, 5, 8, 9, 10, 12, 13, 14, 16, 17, 18, 19, 20, 21],
 };
 // Vẽ theo bề rộng thật của khung (1 đơn vị SVG = 1 px): cỡ chữ cố định, khoảng cách giữa các cột giãn theo màn hình.
-const ROUTE_X0 = 104, ROUTE_R = 36, ROUTE_COLS = 17;
+const ROUTE_X0 = 96, ROUTE_R = 36, ROUTE_COLS = 17;
 let colW = 62;
 
 // ---------------------------------------------------------------- tiện ích
@@ -414,6 +414,14 @@ function renderDetail(S) {
 // ---------------------------------------------------------------- sơ đồ bản tin
 const X = { UE: 112, MAC: 222, RLC: 292, F1_DU: 364, F1_CU: 476, RRC: 546, PDCP_C: 616, NGAP: 690, E1_UP: 796, PDCP_U: 866 };
 const GROUPS = [["UE", 84, 140], ["DU", 186, 408], ["CU-CP", 440, 728], ["CU-UP", 760, 900]];
+// Bề rộng thật của nhãn bản tin (đậm 13px, font --ui) để nhãn không tràn mép phải sơ đồ.
+const textW = (() => {
+  const c = document.createElement("canvas").getContext("2d");
+  return (t) => {
+    c.font = `600 13px ${getComputedStyle(document.documentElement).getPropertyValue("--ui")}`;
+    return c.measureText(t).width + 2;
+  };
+})();
 const BASE_W = 912, HEAD_H = 62;
 // Bề rộng vẽ (px) và hệ số giãn lifeline so với BASE_W; đặt lại mỗi lần vẽ theo khung.
 let W = BASE_W, kx = 1;
@@ -480,7 +488,7 @@ function messageRow(m, y, h, tRef, withDesc) {
   const ya = y + 24;
   const x1 = lx(m.from), x2 = lx(m.to);
   const name = esc(m.name);
-  const tw = m.name.length * 7.6;          // bề rộng ước lượng của nhãn đậm 13px
+  const tw = textW(m.name);
   const GUT = 96;
   let shape, label;
   if (x1 === x2) {
@@ -630,8 +638,8 @@ async function showLog(btn) {
 function watch() {
   const w = $("watch"), t = $("watch-text");
   const es = new EventSource("/api/events");
-  es.onopen = () => { w.className = "watch on"; t.textContent = "Tự cập nhật khi có lượt mới"; };
-  es.onerror = () => { w.className = "watch off"; t.textContent = "Mất kết nối server, đang thử lại"; };
+  es.onopen = () => { w.className = "watch on"; t.textContent = "Cập nhật thời gian thực"; };
+  es.onerror = () => { w.className = "watch off"; t.textContent = "Mất kết nối máy chủ, đang kết nối lại"; };
   es.addEventListener("runs", async () => {
     await loadRuns();
     if (state.runName) openRun(state.runName, state.sid, state.step, state.sel, true);
