@@ -1,5 +1,0 @@
-mode=split scenario=cell-change serving_du=oai-du
-trigger=2026-12-02T16:08:12.774272044Z since=2026-12-02T16:08:02.774272044Z
-capture_pre=10 capture_post=5 capture_max=90 capture_idle=20 capture_wait=15
-target_du=oai-du2
-until=2026-12-02T16:08:45.093738719Z stop=final last_check=sessions=1,final=1,outcomes=FAILED

@@ -177,6 +177,10 @@ RE_UTC = re.compile(r'^(?P<utc>\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d+Z)\s?(?P<rest>
 RE_OAI = re.compile(
     r'^\s*(?P<mono>\d+\.\d{6}) \[(?P<mod>[A-Z0-9_]+)\]\s+(?P<lvl>[A-Z])\s+'
     r'(?:\((?P<func>[^():\s]+):(?P<cl>\d+)\)\s+)?(?P<msg>.*)$')
+# Dòng log OAI dính sau một mảnh XER do thread khác in dở (xer_fprint không in nguyên dòng), ví dụ ở CU-CP lab
+# 20261203T171911Z: "</ab100411.016827 [E1AP]   D (E1AP_CUCP_task:676)  CUCP received ...". Chỉ nhận khi có đủ
+# "(hàm:dòng)" để không nhầm với số trong nội dung XER.
+RE_OAI_EMBED = re.compile(r'\d+\.\d{6} \[[A-Z0-9_]+\]\s+[A-Z]\s+\([^():\s]+:\d+\)\s')
 RE_XER_ROOT = re.compile(r'^<([A-Za-z0-9-]+)>$')
 
 
@@ -373,6 +377,26 @@ def parse_log_file(path: str, source: Source) -> Tuple[List[LogRecord], List[str
     bare_owner: Optional[LogRecord] = None
     bare_root: Optional[str] = None
     last: Optional[LogRecord] = None
+
+    def add_text(text: str, idx: int):
+        """Dòng không có tiền tố OAI: thuộc khối XER đang mở, hoặc mở/tiếp khối XER in thẳng."""
+        nonlocal bare_owner, bare_root
+        if open_blk is not None:
+            open_blk.xer_lines.append(text)
+            return
+        if bare_root is not None and bare_owner is not None:
+            bare_owner.xer_lines.append(text)
+            bare_owner.line_end = idx
+            if text == f"</{bare_root}>":
+                bare_root = None
+            return
+        rm = RE_XER_ROOT.match(text)
+        if rm and last is not None:
+            bare_owner, bare_root = last, rm.group(1)
+            last.xer_kind = last.xer_kind or "BARE"
+            last.xer_lines.append(text)
+            last.line_end = idx
+
     for idx, raw in enumerate(raw_lines, 1):
         rest = raw
         container = None
@@ -384,6 +408,14 @@ def parse_log_file(path: str, source: Source) -> Tuple[List[LogRecord], List[str
         if m:
             utc, rest = m.group('utc'), m.group('rest')
         m = RE_OAI.match(rest)
+        if m is None:
+            e = RE_OAI_EMBED.search(rest)
+            if e is not None:
+                frag = rest[:e.start()].strip()
+                if frag:
+                    add_text(frag, idx)
+                rest = rest[e.start():]
+                m = RE_OAI.match(rest)
         if m:
             msg = m.group('msg')
             rec = LogRecord(source, path, idx, utc, float(m.group('mono')), m.group('mod'), m.group('lvl'),
@@ -400,23 +432,8 @@ def parse_log_file(path: str, source: Source) -> Tuple[List[LogRecord], List[str
             last = rec
             continue
         text = rest.strip()
-        if not text:
-            continue
-        if open_blk is not None:
-            open_blk.xer_lines.append(text)
-            continue
-        if bare_root is not None and bare_owner is not None:
-            bare_owner.xer_lines.append(text)
-            bare_owner.line_end = idx
-            if text == f"</{bare_root}>":
-                bare_root = None
-            continue
-        rm = RE_XER_ROOT.match(text)
-        if rm and last is not None:
-            bare_owner, bare_root = last, rm.group(1)
-            last.xer_kind = last.xer_kind or "BARE"
-            last.xer_lines.append(text)
-            last.line_end = idx
+        if text:
+            add_text(text, idx)
     return records, raw_lines
 
 
@@ -861,10 +878,13 @@ class PacketParserFramework:
         r.need("PROC", "DU MAC: Detected UL Failure on PUSCH (ngừng lập lịch UE cũ)", DO, hit)
         c.mark("t_ul_fail", hit.t)
         r.details.update(rnti=hx(c.old_rnti), dtx=int(hit.g(2)), du=LOG_FILES[hit.rec.source])
-        rel = S.find(DO, rf'UE {hx(c.old_rnti)}: request release after UL failure timer expiry', hit.t,
-                     S.t_ref + TOL if S.anchor else S.t_end)
-        if rel is not None:
+        t_end = S.t_ref + TOL if S.anchor else S.t_end
+        rel = S.find(DO, rf'UE {hx(c.old_rnti)}: request release after UL failure timer expiry', hit.t, t_end)
+        if r.opt("PROC", "DU MAC: hết timer UL failure, xin CU-CP release UE cũ", rel):
             S.context_notes.append(("DU hết timer UL failure, xin CU-CP release UE cũ (F1 UEContextReleaseRequest)", rel))
+        drop = S.find(DO, rf'UE {hx(c.old_rnti)}: no answer for release request, dropping UE', hit.t, t_end)
+        if r.opt("PROC", "DU MAC: CU-CP không trả lời, DU tự xóa UE cũ", drop):
+            S.context_notes.append(("CU-CP không trả lời yêu cầu release, DU tự xóa UE cũ", drop))
 
     # ---------------------------------------------------------------- Step 2: RA Msg1, Msg2
     @staticmethod
@@ -945,6 +965,9 @@ class PacketParserFramework:
             c.du_ue_id = cu.xer.ie_int(41)
             r.details.update(du_ue_id=c.du_ue_id, c_rnti=cu.xer.ie_int(95),
                              du2cu_container=cu.xer.has("DUtoCURRCContainer"))
+            r.opt("RECV", "CU-CP: F1AP chuyển InitialULRRCMessageTransfer lên RRC",
+                  S.find(C, r'RRC GNB Task Received F1AP_INITIAL_UL_RRC_MESSAGE .*from task TASK_CU_F1',
+                         cu.t - TOL, cu.t + 1.0))
         else:
             itti = S.find(C, r'RRC GNB Task Received F1AP_INITIAL_UL_RRC_MESSAGE .*from task TASK_CU_F1',
                           ts - TOL, ts + 1.0)
@@ -993,6 +1016,8 @@ class PacketParserFramework:
                        t0 - TOL, t0 + 0.5)
         if r.opt("PROC", "CU-CP RRC: request tới cell có PCI khác cell cũ", other):
             c.pci_new = int(other.g(1))
+        r.opt("PROC", "CU-CP RRC: khác DU, release DU cũ ngay",
+              S.find(C, r'Re-establishment on different DU - releasing old DU immediately', t0 - TOL, t0 + 0.5))
         r.opt("PROC", "CU-CP RRC: Removing SCells from DU", S.find(C, r'Removing SCells from DU', t0 - TOL, t0 + 0.5))
         r.opt("PROC", "CU-CP RRC: Adding new PCell", S.find(C, r'Adding new PCell', t0 - TOL, t0 + 0.5))
         if nxt is None:
@@ -1027,6 +1052,8 @@ class PacketParserFramework:
                         pred=lambda x: du_ue_id is None or x.ie_int(41) in (None, du_ue_id))
         if cu is not None:
             r.need("RECV", "CU-CP F1AP: XER proc 6 UEContextReleaseComplete", C, cu)
+            r.opt("RECV", "CU-CP: F1AP_UE_CONTEXT_RELEASE_COMPLETE tới RRC",
+                  S.find(C, r'RRC GNB Task Received F1AP_UE_CONTEXT_RELEASE_COMPLETE', cu.t - TOL, cu.t + 1.0))
         else:
             r.need("RECV", "CU-CP: F1AP_UE_CONTEXT_RELEASE_COMPLETE tới RRC (không có XER)", C,
                    S.find(C, r'RRC GNB Task Received F1AP_UE_CONTEXT_RELEASE_COMPLETE', ts - TOL, ts + 1.0))
@@ -1284,7 +1311,7 @@ class PacketParserFramework:
             return
         pend = S.find(D, r'reestablishment while other reestablishment still pending', t0 - TOL, t0 + 0.5)
         if pend is not None:
-            r.warn("re-establishment chồng lên lần trước còn treo", pend, ref=f"{MAC_DL}:1212")
+            r.warn("re-establishment chồng lên lần trước còn treo", pend, ref=f"{MAC_DL}:1211")
         rm = S.find(D, rf'Remove NR rnti 0x{hx(c.old_rnti)}', t0 - TOL, t0 + 0.5)
         r.need("RECV", "DU MAC: Remove NR rnti <cũ> (process_reestablishment)", D, rm)
 
@@ -1324,6 +1351,12 @@ class PacketParserFramework:
             return r.skip("UE cũ không còn ở DU, không có tunnel F1-U cũ để chuyển")
         t0 = S.rt(27) or S.rt(25, "RECV")
         upd = S.find(D, rf'Updated tunnels from UEid {rx_hex(c.old_rnti)} to UEid {rx_hex(c.new_rnti)}\b', t0 - TOL, t0 + 0.5)
+        if upd is None:
+            none = S.find(D, rf'Update GTP tunnels for UEid: {rx_hex(c.old_rnti)}, but no tunnel exits', t0 - TOL, t0 + 0.5)
+            if none is not None:
+                r.need("PROC", "DU GTP-U: UE cũ không có tunnel F1-U để chuyển", D, none)
+                return r.warn("DU không có tunnel F1-U của UE cũ (UE cũ chưa có DRB?): không có gì để chuyển",
+                              ref=f"{GTP}:898")
         r.need("PROC", "DU GTP-U: Updated tunnels from UEid <cũ> to <mới>", D, upd)
 
     # ---------------------------------------------------------------- Step 10: Msg4
@@ -1336,10 +1369,6 @@ class PacketParserFramework:
         r.need("SEND", "DU MAC: Generate Msg4 (contention resolution + RRCReestablishment)", D, du)
         ts = du.t if du else t0
         ack = S.find(D, rf'UE {hx(c.new_rnti)}: Received Ack of Msg4\. CBRA procedure succeeded', ts - TOL, ts + 2.0)
-        if ack is None:
-            fail = S.find(D, rf'UE {hx(c.new_rnti)}.*RA (?:procedure )?failed', ts - TOL, ts + 2.0)
-            if fail is not None:
-                return r.block("DU: RA hỏng sau Msg4 (UE không ACK Msg4)", hit=fail, ref=f"{RA_C}:2219")
         r.need("PROC", "DU MAC: Received Ack of Msg4 (HARQ ACK của UE)", D, ack)
         if du is not None:
             r.details["payload_bytes"] = int(du.g(2))
@@ -1372,14 +1401,6 @@ class PacketParserFramework:
         ts = du.t if du else t0
         size = S.find(D, rf'size (\d+) UE RNTI {hx(c.new_rnti)} in SRB (\d+)', ts - TOL, ts + 0.5)
         r.opt("SEND", "DU F1AP: size/RNTI/SRB", size)
-        for pattern, text, ref in ((r'unknown CU UE ID (\d+)', "CU-CP không biết CU UE ID",
-                                    "openair2/F1AP/f1ap_cu_rrc_message_transfer.c:88"),
-                                   (r'unexpected DU UE ID (\d+) received, expected it to be (\d+)',
-                                    "DU UE ID không khớp (DU chưa cập nhật ID?)",
-                                    "openair2/F1AP/f1ap_cu_rrc_message_transfer.c:98")):
-            bad = S.find(C, pattern, ts - TOL, ts + 1.0)
-            if bad is not None:
-                return r.block(f"CU-CP F1AP: {text}", hit=bad, ref=ref)
         t1 = S.until_next(D, r'DU Task Received F1AP_UL_RRC_MESSAGE', ts, 1.0)
         cu_t1 = t1
         if size is not None:
@@ -1548,14 +1569,14 @@ class PacketParserFramework:
         return max((x[key] for x in S.ctx.e1x if x.get(key) is not None), default=-1.0)
 
     @staticmethod
-    def _e1_request(S: ProcedureSession, r: MessageResult, t0: float):
+    def _e1_request(S: ProcedureSession, r: MessageResult, t0: float, t1: Optional[float] = None):
         c = S.ctx
         prev = PacketParserFramework._e1_prev
         lo = lambda key, t: max(t, prev(S, key) + 1e-6)
         x: Dict[str, Optional[float]] = {}
         c.e1x.append(x)
         r.details["exchange"] = len(c.e1x)
-        task = S.find(C, r'CUCP received E1AP_BEARER_CONTEXT_MODIFICATION_REQ', lo("task", t0 - TOL), t0 + 0.5)
+        task = S.find(C, r'CUCP received E1AP_BEARER_CONTEXT_MODIFICATION_REQ', lo("task", t0 - TOL), t1 or t0 + 0.5)
         r.need("SEND", "CU-CP E1AP: CUCP received E1AP_BEARER_CONTEXT_MODIFICATION_REQ", C, task)
         ts = task.t if task else t0
         x["task"] = task.t if task else None
@@ -1594,7 +1615,9 @@ class PacketParserFramework:
         if bad is not None:
             return r.block("CU-UP không có DRB để re-establish", hit=bad,
                            ref="openair2/LAYER2/nr_pdcp/nr_pdcp_oai_api.c:963")
-        drbs = S.find_all(P, r'DRB (\d+) re-established', lo("drb", t0 - TOL), t0 + 0.5)
+        t_rcv = x.get("rcv") or t0
+        t_lim = S.until_next(P, r'updating PDU session ID', t_rcv, 0.5)
+        drbs = S.find_all(P, r'DRB (\d+) re-established', lo("drb", t0 - TOL), t_lim)
         r.need("SEND", "CU-UP PDCP: DRB n re-established", P, drbs[0] if drbs else None)
         x["drb"] = drbs[0].t if drbs else None
         # các DRB khác của cùng lần trao đổi: trước lần 'updating PDU session' kế tiếp (lần E1 sau)
@@ -1604,7 +1627,7 @@ class PacketParserFramework:
             r.opt("SEND", "CU-UP PDCP: DRB re-established", extra)
         c.drbs_reest = [int(h.g(1)) for h in same]
         tun = S.find(P, r'UE ID (\d+): Update tunnel TEID incoming (0x[0-9a-f]+) outgoing (0x[0-9a-f]+) to remote IPv4 '
-                        r'([\d.]+)', lo("tun", t0 - TOL), t0 + 0.5)
+                        r'([\d.]+)', lo("tun", t0 - TOL), t_lim)
         x["tun"] = tun.t if tun else None
         r.need("RECV", "CU-UP GTP-U: Update tunnel F1-U tới DU", P, tun)
         if tun is not None:
@@ -1645,7 +1668,8 @@ class PacketParserFramework:
 
     @staticmethod
     def e1_mod_request_after_setup(S: ProcedureSession, r: MessageResult):
-        PacketParserFramework._e1_request(S, r, S.rt(40, "RECV") or S.rt(40))
+        t0 = S.rt(40, "RECV") or S.rt(40)
+        PacketParserFramework._e1_request(S, r, t0, S.until_next(C, r'Generate RRCReconfiguration', t0, 0.5))
 
     @staticmethod
     def cuup_drb_after_setup(S: ProcedureSession, r: MessageResult):
@@ -1712,7 +1736,8 @@ class PacketParserFramework:
     def uu_rrc_reconfiguration(S: ProcedureSession, r: MessageResult):
         t0 = S.rt(48, "RECV")
         tx = S.find(D, r'RLC TX: sending sdu sn = (\d+) is_first = 1', t0 - TOL, t0 + 0.5)
-        r.need("SEND", "DU RLC: RLC TX sending sdu (SRB1, RRCReconfiguration)", D, tx)
+        r.need("SEND", "DU RLC: RLC TX sending sdu (SRB1, RRCReconfiguration)" if tx is None or tx.rec.func != "generate_retx_pdu"
+               else "DU RLC: RLC TX phát lại sdu (hết t-PollRetransmit)", D, tx)
         nothing = S.find(D, r'Received ACK for RRCReconfiguration, but nothing to apply', t0 - TOL, t0 + 2.0)
         if nothing is not None:
             r.warn("DU nhận ACK RRCReconfiguration nhưng không có gì để áp", nothing,
@@ -1863,6 +1888,173 @@ F1_DU_RRC = "openair2/F1AP/f1ap_du_rrc_message_transfer.c"
 # hồi), ngap_out / ngap_in (NGAP: chỉ phía CU-CP), intra, self.  iface: giao diện + lớp thủ tục theo ASN.1
 # (C1 = class 1 có Response/Complete, C2 = class 2 không có), dùng cho kiểm tra cặp đi -> về (REPLIES).
 M = MessageDefinition
+# Nhánh lỗi / cảnh báo của code gNB theo bản tin (docs/ban-tin-va-nhanh-log-gnb.pdf). Sau handler, tool tìm các dòng này
+# trong cửa sổ của bản tin (từ bằng chứng cuối của bản tin trước tới bằng chứng cuối của bản tin này + ERR_AFTER; bản
+# tin còn thiếu bằng chứng: + ERR_MISSING; không có bằng chứng nào: + ERR_WAIT), và chỉ nhận dòng in đúng từ lệnh LOG ở file:dòng ghi kèm (cùng một câu lỗi có
+# thể in ở nhiều hàm, ví dụ "could not find UE context ..." ở rrc_gNB_decode_dcch và rrc_CU_process_ue_context_*):
+#   STOP: gNB dừng thủ tục ở nhánh này -> bản tin BLOCKED, chỉ ra dòng lỗi (kể cả khi handler thấy dòng khác)
+#   WARN: gNB cảnh báo rồi đi tiếp -> bản tin WARN
+# {new}/{old}: RNTI mới/cũ (hex 4 chữ số); {new_dec}/{old_dec}: cùng giá trị ở dạng thập phân (UE ID của RLC/MAC).
+ERR_AFTER = 0.05   # dòng lỗi in trong cùng lần xử lý, ngay sau bằng chứng cuối
+ERR_WAIT = 0.5
+# bản tin thiếu bằng chứng: dòng lỗi có thể đến sau cả chuỗi thử lại của gNB (lab 20261203T172335Z: 3 lần NACK Msg4,
+# "RA Procedure failed at Msg4" sau Generate Msg4 đầu 116 ms) -> tìm tới hết khoảng chờ của handler (Msg4: 2 s)
+ERR_MISSING = 2.0
+RA_SCHED = "openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_primitives.c"
+MAC_UL = "openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_uci.c"
+RLC_API = "openair2/LAYER2/nr_rlc/nr_rlc_oai_api.c"
+F1_DU_IUL = "openair2/F1AP/f1ap_du_rrc_message_transfer.c"
+F1_CU_IUL = "openair2/F1AP/f1ap_cu_rrc_message_transfer.c"
+F1_CU_UE = "openair2/F1AP/f1ap_cu_ue_context_management.c"
+DU_UL_RRC = (D, r'Failed to encode F1 UL RRC MESSAGE TRANSFER', "DU không mã hóa được F1 ULRRCMessageTransfer",
+             f"{F1_DU_IUL}:85")
+CU_UL_RRC = [
+    (C, r'Received F1 on stream != 0', "CU-CP nhận F1 UL RRC trên stream SCTP khác 0", f"{F1_CU_IUL}:73"),
+    (C, r'cannot decode F1 UL RRC message Transfer', "CU-CP không giải mã được F1 ULRRCMessageTransfer",
+     f"{F1_CU_IUL}:82"),
+    (C, r'unknown CU UE ID \d+', "CU-CP không biết CU UE ID", f"{F1_CU_IUL}:88"),
+    (C, r'unexpected DU UE ID \d+ received, expected it to be \d+', "DU UE ID không khớp (DU chưa cập nhật ID?)",
+     f"{F1_CU_IUL}:98"),
+    (C, r'Unexpected UL RRC MESSAGE for SRB \d+', "UL RRC trên SRB < 1", f"{F1_CU_IUL}:104"),
+]
+DCCH_ERR = [
+    (C, r'could not find UE context for CU UE ID \d+, aborting transaction', "CU-CP RRC không còn UE context",
+     f"{RRC_C}:2404"),
+    (C, r'Received message on SRB \d+, discarding message', "bản tin UL-DCCH trên SRB không hợp lệ", f"{RRC_C}:2410"),
+    (C, r'Failed to decode UL-DCCH', "CU-CP RRC không giải mã được UL-DCCH", f"{RRC_C}:2421"),
+]
+MSG4_FAIL = (D, r'UE {new}: RA Procedure failed at Msg4', "DU: hết số lần phát lại Msg4, RA hỏng", f"{RA_C}:2238")
+SRB1_NO_RB = (D, r'Fatal, no RB found for ue {new_dec}\b', "DU RLC không tìm thấy bearer của gói SRB1", f"{RLC_API}:439")
+E1_RESP_STOP = (C, r'no UE with CU-CP UE ID \d+ found', "CU-CP không còn UE của E1 Response", f"{RRC_C}:3608")
+E1_RESP_WARN = [
+    (C, r'UE \d+: PDU session ID \d+ not found', "CU-CP không thấy PDU session trong E1 Response", f"{RRC_C}:3633"),
+    (C, r'E1: DRB \d+ not found for PDU session \d+', "CU-CP không thấy DRB của PDU session", f"{RRC_C}:3659"),
+]
+E1_REQ_WARN = (C, r'Failed to append E1 DRB mod for reestablishment', "không thêm được DRB vào E1 Request",
+               f"{RRC_C}:1212")
+CUUP_TUN = (P, r'Update tunnel for a existing ue id \d+, but wrong bearer_id', "CU-UP: tunnel F1-U sai bearer_id",
+            "openair3/ocp-gtpu/gtp_itf.cpp:662")
+# lệnh LOG nằm trong macro RETURN_IF_INVALID_ASSOC_ID (rrc_gNB_du.h:42): dòng log mang hàm và số dòng nơi gọi macro
+DU_OFFLINE = lambda line: (C, r'cannot send data: invalid assoc_id 0, DU offline',
+                           "DU offline (assoc_id 0): CU-CP không gửi được", f"{RRC_C}:{line}")
+MODREQ_ENC = (C, r'Failed to encode F1 UE Context Modification Request',
+              "CU-CP không mã hóa được UEContextModificationRequest", f"{F1_CU_UE}:130")
+MODRESP_DEC = (C, r'cannot decode F1 UE Context Modification Response',
+               "CU-CP không giải mã được UEContextModificationResponse", f"{F1_CU_UE}:144")
+DL_RRC_ENC = (C, r'Failed to encode F1 DL RRC MESSAGE TRANSFER', "CU-CP không mã hóa được F1 DLRRCMessageTransfer",
+              f"{F1_CU_IUL}:47")
+RELC_DEC = (C, r'cannot decode F1 UE Context Release Complete', "CU-CP không giải mã được UEContextReleaseComplete",
+            f"{F1_CU_UE}:111")
+DU_NO_UE = (D, r'could not find UE with RNTI {new}\b', "DU không thấy UE", f"{MAC_DL}:882")
+
+GNB_ERRORS: Dict[int, List[Tuple[str, Any, str, str, str]]] = {
+    3: [("STOP", D, r'TC-RNTI {new}: exceeded RA window, cannot schedule Msg2', "DU quá cửa sổ RAR, không gửi Msg2",
+         f"{RA_C}:1682")],
+    5: [("STOP", D, r'nr_process_mac_pdu\(\) Invalid CCCH1 message', "DU MAC: CCCH1 không hợp lệ, bỏ gói",
+         "openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_ulsch.c:498"),
+        ("STOP", D, r'SRB0 already exists for UE {new}', "DU RLC: SRB0 đã có, không chuyển CCCH", f"{RLC_API}:1065"),
+        ("STOP", D, r'prepare_initial_ul_rrc_message\(\) returned false, cannot forward CCCH message',
+         "DU MAC: không chuyển được CCCH lên CU-CP", "openair2/LAYER2/NR_MAC_gNB/gNB_scheduler_ulsch.c:515"),
+        ("WARN", D, r'Maximum number of UE alllowed at DU reached\. Cannot serve UE {new}',
+         "DU đã đủ số UE tối đa (vẫn chuyển CCCH lên CU-CP)", f"{RA_SCHED}:4162")],
+    6: [("STOP", D, r'Failed to encode F1 INITIAL UL RRC MESSAGE TRANSFER',
+         "DU không mã hóa được F1 InitialULRRCMessageTransfer", f"{F1_DU_IUL}:64"),
+        ("STOP", C, r'cannot decode F1 initial UL RRC message Transfer',
+         "CU-CP không giải mã được F1 InitialULRRCMessageTransfer", f"{F1_CU_IUL}:25")],
+    9: [("STOP", C, r'In NGAP_UE_CONTEXT_RELEASE_REQ: invalid UE', "RRC: UE context rỗng, không gửi NGAP release",
+         f"{RRC_NGAP}:1353")],
+    10: [("STOP", C, r'In NGAP_UE_CONTEXT_RELEASE_COMMAND: unknown UE from gNB_ue_ngap_id',
+          "RRC không biết UE trong lệnh release của AMF", f"{RRC_NGAP}:1643")],
+    11: [("STOP", C, r'Failed to encode F1 context release command',
+          "CU-CP không mã hóa được UEContextReleaseCommand", f"{F1_CU_UE}:97"),
+         ("WARN", DO, r'UE Context Release Command for unknown RNTI {old}', "DU không còn UE này (đã tự xóa?)",
+          f"{MAC_DL}:1109")],
+    12: [("STOP",) + RELC_DEC],
+    13: [("WARN", C, r'Trying to free a NULL UE context', "RRC: UE context đã rỗng khi xóa",
+          "openair2/RRC/NR/rrc_gNB_UE_context.c:143")],
+    16: [("STOP",) + DL_RRC_ENC,
+         ("STOP", C, r'Send RRCReject to RNTI {new}', "không có DU→CU container: CU-CP gửi RRCReject (UE bị từ chối)",
+          "openair2/RRC/NR/rrc_gNB.c:692")],
+    17: [("STOP",) + MSG4_FAIL],
+    18: [("STOP",) + SRB1_NO_RB],
+    19: [("STOP",) + DU_UL_RRC] + [("STOP",) + x for x in CU_UL_RRC],
+    20: [("STOP",) + x for x in DCCH_ERR],
+    21: [("WARN", DO, r'UE Context Release Command for unknown RNTI {old}', "DU cũ không còn UE này (đã tự xóa?)",
+          f"{MAC_DL}:1109")],
+    22: [("STOP",) + RELC_DEC],
+    25: [("STOP",) + DL_RRC_ENC,
+         ("STOP", D, r'Current and old gNB DU UE ID are the same \({new}\), cannot do reestablishment',
+          "DU: ID cũ = ID mới, không làm re-establishment", f"{MAC_DL}:1263")],
+    30: [("STOP",) + MSG4_FAIL],
+    32: [("STOP",) + SRB1_NO_RB],
+    33: [("STOP",) + DU_UL_RRC] + [("STOP",) + x for x in CU_UL_RRC],
+    34: [("STOP", C, r'expected presence of rrcReestablishmentComplete',
+          "UL-DCCH không có rrcReestablishmentComplete", f"{RRC_C}:2045")] + [("STOP",) + x for x in DCCH_ERR],
+    35: [("STOP",) + DU_OFFLINE(1320), ("STOP",) + MODREQ_ENC],
+    36: [("STOP",) + DU_NO_UE],
+    37: [("STOP",) + MODRESP_DEC],
+    38: [("STOP", C, r'UE \d+: no PCell for reestablishment on different DU', "khác DU mà CU-CP không có PCell",
+          f"{RRC_C}:1330"),
+         ("STOP", C, r'Failed to encode F1 UE CONTEXT SETUP REQUEST',
+          "CU-CP không mã hóa được UEContextSetupRequest", f"{F1_CU_UE}:32")],
+    40: [("STOP", C, r'cannot decode F1 UE Context Setup Resp', "CU-CP không giải mã được UEContextSetupResponse",
+          f"{F1_CU_UE}:52")],
+    41: [("WARN",) + E1_REQ_WARN],
+    42: [("STOP",) + CUUP_TUN],
+    43: [("STOP",) + E1_RESP_STOP] + [("WARN",) + x for x in E1_RESP_WARN],
+    45: [("WARN",) + E1_REQ_WARN],
+    46: [("STOP",) + CUUP_TUN],
+    47: [("STOP",) + E1_RESP_STOP] + [("WARN",) + x for x in E1_RESP_WARN],
+    48: [("STOP", C, r'\) Generate RRCReconfiguration \(bytes',
+          "CU-CP gửi RRCReconfiguration thường (CellGroupConfig không có cờ re-establishment)", f"{RRC_C}:1105")],
+    50: [("STOP",) + SRB1_NO_RB],
+    51: [("STOP",) + DU_UL_RRC] + [("STOP",) + x for x in CU_UL_RRC],
+    52: [("STOP", C, r'Received RRC Reconfiguration Complete with xid \d+ while no transaction is ongoing',
+          "không có transaction nào chờ xid này", f"{RRC_C}:2337"),
+         ("STOP", C, r'Received unexpected transaction type \d+ for xid \d+', "loại transaction không đúng",
+          f"{RRC_C}:2344"),
+         ("WARN", C, r'transaction \d+ still ongoing for action \d+', "còn transaction khác đang chờ", f"{RRC_C}:2351")],
+    53: [("STOP",) + DU_OFFLINE(2364), ("STOP",) + MODREQ_ENC],
+    54: [("STOP", D, r'RRC reconfiguration outcome unsuccessful', "CU-CP báo cấu hình hỏng", f"{MAC_DL}:927"),
+         ("STOP",) + DU_NO_UE],
+    55: [("STOP",) + MODRESP_DEC],
+    58: [("STOP", P, r'fatal, no RB found for UE ID/RNTI', "CU-UP PDCP không thấy DRB", f"{PDCP_API}:423")],
+}
+
+
+def check_gnb_errors(S: "ProcedureSession", res: MessageResult):
+    """Áp GNB_ERRORS cho một bản tin sau khi handler chạy (xem chú thích bảng)."""
+    entries = GNB_ERRORS.get(res.msg_def.msg_id)
+    if not entries or res.status == FlowStatus.SKIPPED:
+        return
+    if res.status == FlowStatus.BLOCKED and any(e.label == "nhánh lỗi" for e in res.evidence):
+        return
+    c = S.ctx
+    ids = {"new": hx(c.new_rnti), "old": hx(c.old_rnti), "new_dec": str(c.new_rnti), "old_dec": str(c.old_rnti)}
+    prev = None
+    for r in reversed(S.results[:-1]):
+        monos = [e.rec.mono for e in r.evidence if e.rec.mono is not None]
+        if monos:
+            prev = max(monos)
+            break
+    mine = [e.rec.mono for e in res.evidence if e.rec.mono is not None]
+    lo = prev if prev is not None else S.t_ref
+    if mine:
+        lo = min(lo, min(mine))
+    hi = (max(mine) if mine else lo) + (ERR_MISSING if res.missing else ERR_AFTER if mine else ERR_WAIT)
+    for kind, src, pattern, text, ref in entries:
+        line = int(ref.rsplit(":", 1)[1])
+        hit = S.find(src, pattern.format(**ids), lo - TOL, hi,
+                     pred=lambda m, rec, line=line: rec.code_line is None or rec.code_line == line)
+        if hit is None:
+            continue
+        if kind == "STOP":
+            res.missing = []
+            return res.block(f"gNB: {text}", hit=hit, ref=ref)
+        if not any(e.rec is hit.rec for e in res.evidence):
+            res.warn(text, hit=hit, ref=ref)
+
+
 CALL_FLOW_MESSAGES: List[MessageDefinition] = [
     # Bước 1-5: chung cho mọi trường hợp
     M(1, "DU detects UL failure of old UE", E.MAC, E.MAC, "self", "common",
@@ -2299,6 +2491,7 @@ def evaluate_session(S: ProcedureSession):
             continue
         try:
             md.handler(S, res)
+            check_gnb_errors(S, res)
         except Exception as exc:  # lỗi tool không được che thành kết luận nghiệp vụ
             res.block(f"lỗi tool khi phân tích: {type(exc).__name__}: {exc}")
         res.missing = [(role, label, S.real(src)) for role, label, src in res.missing]
