@@ -1,1 +1,0 @@
-mode=split seconds=2.0 extra_args= ping_window=30s started=2026-11-30T10:32:04.955899078Z

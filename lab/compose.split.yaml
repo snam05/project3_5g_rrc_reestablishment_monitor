@@ -7,6 +7,9 @@
 # Mô hình kênh ở UE theo thứ tự client nối vào (radio/rfsimulator/simulator.cpp:345): model 0 rfsimu_channel_ue0 =
 # đường xuống từ oai-du (lab.sh up bật oai-du trước), model 1 rfsimu_channel_ue1 = từ oai-du2. DU không phục vụ UE
 # được "đỗ" ở ploss 65 dB để UE không thấy cell đó; kịch bản cell-change đổi vai hai model (lab/fade.py --switch).
+# Đường lên: mỗi DU là client rfsim nên áp model rfsimu_channel_enB0 (simulator.cpp:345, có sẵn trong
+# gnb-du.sa.band78.106prb.rfsim.conf: AWGN, ploss 10 dB) lên mẫu nhận từ UE. oai-du2 đỗ đường lên ở 65 dB như
+# đường xuống, để DU không phục vụ cũng không nghe thấy UE. lab.sh fade cả hai chiều (FADE_UL=0: chỉ đường xuống).
 # Quota CPU: cucp .20 + cuup .10 + du .60 + du2 .60 + ue .90 cùng core trên cpuset 3 nhân.
 
 x-lab-cpuset: &lab-cpuset "${OAI_LAB_CPUSET:-1-3}"
@@ -103,6 +106,7 @@ services:
         --log_config.gtpu_log_level debug
         --log_config.ASN1_debug 1
         --telnetsrv --telnetsrv.listenaddr 127.0.0.1 --telnetsrv.shrmod ci
+        --rfsimulator.[0].options chanmod
 
   # DU thứ hai của cùng gNB: dịch vụ oai-du2 của OAI ghép với cuup2 (mạng f1u_2_net); ở đây F1-U đi tới CU-UP chung
   # qua f1u_1_net để UE đổi DU vẫn giữ bearer ở cùng CU-UP. Cờ log giống oai-du.
@@ -136,6 +140,8 @@ services:
         --log_config.gtpu_log_level debug
         --log_config.ASN1_debug 1
         --telnetsrv --telnetsrv.listenaddr 127.0.0.1 --telnetsrv.shrmod ci
+        --rfsimulator.[0].options chanmod
+        --channelmod.modellist_rfsimu_1.[0].ploss_dB 65
 
   oai-nr-ue:
     cpuset: *lab-cpuset

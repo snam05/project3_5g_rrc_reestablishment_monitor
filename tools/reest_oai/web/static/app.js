@@ -21,10 +21,41 @@ const STEP = {
 };
 const HEX = { ok: "#1d7f62", warn: "#b26f12", fail: "#c2352a", fb: "#6a4cb8", skip: "#a3adb5", na: "#a3adb5",
   inc: "#a3adb5", proc: "#2b67c9" };
-const SCENARIO = {
-  fade: "RLF do fade", reestab: "Ép re-establish từ DU", fallback: "CU-CP release giữa chừng",
-  "du-lost": "DU xóa UE cũ giữa chừng", idle: "Fade dài, T311 hết", "cell-change": "Chuyển sang cell của DU kia",
+// Mỗi loại lượt chạy (đuôi tên thư mục run): [tiêu đề, cách gây, có fade không]. Theo chú thích trong lab/lab.sh.
+const KINDS = {
+  "rlf-split": ["RLF do fade", "Suy hao kênh {seconds} s rồi trả lại", true],
+  rlf: ["RLF do fade", "Suy hao kênh {seconds} s rồi trả lại", true],
+  "sc-reestab": ["Ép re-establish từ DU", "DU reset RLC của UE (ci force_reestab), không fade", false],
+  "sc-fallback": ["Fallback: CU-CP xóa context giữa chừng", "Fade 2 s; khi UE bắt đầu re-establish, CU-CP xin AMF release UE", true],
+  "sc-fallback-t311": ["Fallback, fade 3 s", "Fade 3 s; khi UE bắt đầu re-establish, CU-CP xin AMF release UE", true],
+  "sc-du-lost": ["DU xóa UE cũ giữa chừng", "Fade 2 s; khi UE bắt đầu re-establish, DU tự xóa UE cũ", true],
+  "sc-idle": ["Fade dài: T311 hết, UE về IDLE", "Fade 6 s", true],
+  "sc-cell-change": ["Chuyển sang cell của DU kia", "Kênh của DU đang phục vụ xuống 65 dB, kênh DU kia lên 10 dB, giữ nguyên", true],
+  "sc-ul-only": ["Chỉ mất đường lên", "Suy hao đường lên 2 s, đường xuống giữ nguyên", true],
+  "sc-short": ["Mất sóng ngắn", "Fade 0,5 s", true],
+  "sc-ramp": ["Sóng yếu dần rồi mạnh lại", "Yếu dần 0,75 s, giữ 0,5 s, mạnh dần 0,75 s", true],
+  "sc-crossfade": ["Chuyển cell dần", "Hai DU đổi vai dần trong 2 s", true],
+  "sc-double": ["Hai lần RLF liên tiếp", "Fade 2 s; phục hồi xong thì fade 2 s lần nữa", true],
+  "sc-ping-pong": ["Qua lại giữa hai cell", "Sang DU kia; phục hồi xong thì quay về DU cũ", true],
+  "ft-rel-old-du": ["Gây lỗi: DU cũ đã tự xóa UE", "Chuyển cell, rồi DU cũ tự xóa UE mà không báo CU-CP", true],
+  "ft-msg4": ["Gây lỗi: Msg4 không tới UE", "Ép re-establish; fade 2 s ngay khi DU nhận Msg3", true],
+  "ft-msg4-fb": ["Gây lỗi: Msg4 RRCSetup hỏng", "Như fallback; fade thêm 2 s ngay khi DU gửi Msg2", true],
+  "ft-no-complete": ["Gây lỗi: thiếu RRCReestablishment\u00adComplete", "Ép re-establish; fade 2 s ngay khi DU nhận ACK Msg4", true],
+  "ft-no-reconf": ["Gây lỗi: thiếu RRCReconfiguration\u00adComplete", "Ép re-establish; fade 2 s ngay khi CU-CP sinh RRCReconfiguration", true],
+  "ft-e1-pause": ["Gây lỗi: CU-UP không trả lời E1", "Tạm dừng CU-UP 20 s, ép re-establish", false],
+  "ft-no-drb": ["Thử: UE không còn DRB", "CU-CP release PDU session rồi ép re-establish (kịch bản đã bỏ)", false],
 };
+// Tên 21 bước bằng tiếng Việt; tên bản tin giữ như tool và tài liệu PDF.
+const STEP_VI = {
+  1: "DU mất UE cũ (UL failure)", 2: "Truy nhập ngẫu nhiên: Msg1, Msg2", 3: "Msg3: RRCReestablishmentRequest",
+  4: "F1: chuyển bản tin RRC đầu tiên lên CU-CP", 5: "CU-CP kiểm tra yêu cầu", 6: "Fallback: AMF giải phóng UE cũ",
+  7: "Fallback: RRCSetup và RRCSetupComplete", 8: "Khác cell: giải phóng UE ở DU cũ", 9: "Sinh RRCReestablishment, PDCP SRB1",
+  10: "F1: gửi RRCReestablishment xuống DU", 11: "Cùng cell: DU tiếp quản UE cũ", 12: "Khác cell: DU mới không có UE cũ",
+  13: "Msg4: RRCReestablishment tới UE", 14: "RRCReestablishmentComplete", 15: "Cùng cell: F1 UE Context Modification",
+  16: "Khác cell: F1 UE Context Setup và E1 lần 1", 17: "PDCP SRB2, E1 khôi phục DRB", 18: "RRCReconfiguration",
+  19: "RRCReconfigurationComplete", 20: "F1: báo DU cấu hình đã xong", 21: "User plane chạy lại",
+};
+const stepName = (st) => STEP_VI[st.id] || st.name;
 const CASE = { fallback: "Fallback RRCSetup", same: "Cùng cell", other: "Khác cell" };
 const CELL = { same_cell: "cùng cell", other_du: "khác cell, khác DU", other_cell_same_du: "khác cell, cùng DU",
   rollback: "quay về cell nguồn" };
@@ -85,7 +116,21 @@ function localClock(iso) {
   const d = iso ? new Date(iso.replace(/(\.\d{3})\d*Z$/, "$1Z")) : null;
   return d && !isNaN(d) ? d.toLocaleTimeString("vi-VN", { timeZone: state.tz || undefined, hour12: false }) : "?";
 }
-const runTitle = (r) => SCENARIO[r.params?.scenario] || r.label;
+const kindOf = (r) => KINDS[r.label];
+const runTitle = (r) => kindOf(r)?.[0] || r.label;
+function runHow(r) {
+  const k = kindOf(r), p = r.params || {};
+  return k ? k[1].replace("{seconds}", String(p.seconds || "2.0").replace(".", ",")) : "";
+}
+// Điều kiện chạy: chiều fade (lượt trước 4/12 chưa có fade_ul: chỉ downlink), DU phục vụ, DU đích
+function runConds(r) {
+  const k = kindOf(r), p = r.params || {}, out = [];
+  if (r.label === "sc-ul-only") out.push("Fade chỉ uplink");
+  else if (k?.[2]) out.push(p.fade_ul === "1" ? "Fade hai chiều" : "Fade chỉ downlink");
+  if (p.serving_du) out.push(`Bắt đầu ở ${p.serving_du}`);
+  if (p.target_du) out.push(`Sang ${p.target_du}`);
+  return out;
+}
 async function getJSON(url) {
   const res = await fetch(url, { cache: "no-store" });
   const body = await res.json();
@@ -149,7 +194,7 @@ function renderRunList() {
     const [olabel, ocls] = runOutcome(r);
     const title = runTitle(r);
     const cells = [...new Set(r.sessions.map((s) => CELL[s.cell_change]).filter(Boolean))];
-    if (q && !`${r.name} ${title} ${olabel} ${cells.join(" ")}`.toLowerCase().includes(q)) continue;
+    if (q && !`${r.name} ${title} ${runHow(r)} ${olabel} ${cells.join(" ")}`.toLowerCase().includes(q)) continue;
     shown++;
     const day = r.day || "Không rõ ngày";
     if (day !== lastDay) { html += `<p class="run-day">${esc(day)}</p>`; lastDay = day; }
@@ -204,11 +249,13 @@ function defaultMsg(S, st) {
 function renderRun(keepScroll) {
   const r = state.run, p = r.params || {};
   $("run-label").textContent = runTitle(r);
-  const bits = [`${esc(r.day || "")} ${esc(r.time || "")} (${esc(state.tzAbbr)})`, `<code>${esc(r.name)}</code>`];
-  const fade = p.fade_s || p.fade || p.seconds;
-  if (fade) bits.push(`fade ${esc(fade)} s`);
+  const how = runHow(r);
+  const bits = [`${esc(r.day || "")} ${esc(r.time || "")} (${esc(state.tzAbbr)})`];
   if (STOP[p.stop]) bits.push(STOP[p.stop](p));
-  $("run-meta").innerHTML = bits.join(", ");
+  bits.push(`<code>${esc(r.name)}</code>`);
+  $("run-meta").innerHTML = (how ? `<span class="how">${esc(how)}</span>` : "")
+    + `<span class="conds">${runConds(r).map((c) => `<span class="cond">${esc(c)}</span>`).join("")}</span>`
+    + `<span class="when">${bits.join(" · ")}</span>`;
   $("session-tabs").innerHTML = r.sessions.length > 1
     ? r.sessions.map((s) => `<button role="tab" data-sid="${s.id}" aria-selected="${s.id === state.sid}">Phiên ${s.id}, ${esc(s.time.slice(0, 8))}</button>`).join("")
     : "";
@@ -246,33 +293,70 @@ $("session-tabs").addEventListener("click", (ev) => {
 });
 
 // ---------------------------------------------------------------- kết luận
+const ROLE_VERB = { SEND: "phía gửi", RECV: "phía nhận", PROC: "xử lý" };
+// Câu "vì sao" dựng từ dữ liệu có cấu trúc (bản tin dừng, thứ thiếu trong log), không dùng chuỗi kết luận nội bộ.
+function why(S) {
+  const b = S.blocked_at != null ? msgOf(S, S.blocked_at) : null;
+  if (b) {
+    const st = stepOf(S, b.step);
+    const what = b.missing.length
+      ? `không thấy trong log ${b.missing.map((x) => `${ROLE_VERB[x.role] || x.role} (${x.file}): ${x.label}`).join("; ")}`
+      : (b.reason || "").replace(/^gNB: /, "log gNB: ");
+    return { head: `Dừng ở bước ${b.step}: ${st ? stepName(st) : ""}`, msgs: [b], text: what };
+  }
+  const warns = S.messages.filter((m) => m.status === "WARN");
+  if (S.outcome === "FALLBACK_RRCSETUP") return { head: "CU-CP chuyển sang RRCSetup", msgs: S.messages.filter((m) => m.status === "FALLBACK"), text: S.reason };
+  if (S.outcome === "SUCCESS") return warns.length
+    ? { head: `Đủ bằng chứng, ${warns.length} cảnh báo`, msgs: warns, text: "" }
+    : { head: "Đủ bằng chứng cho mọi bản tin", msgs: [], text: "" };
+  return { head: "", msgs: [], text: S.reason };
+}
+
 function renderVerdict(S) {
   const [olabel, ocls] = OUTCOME[S.outcome] || [S.outcome, "skip"];
   const c = S.ctx, mk = S.marks || {};
   const since = (k) => (mk[k] != null && mk.t_req != null ? (mk[k] - mk.t_req) * 1000 : null);
   const where = S.case === "fallback" ? "" : CASE[S.case] || "";
   const figs = [
-    ["RRCReestablishmentComplete", since("t_rrc")],
-    ["RRCReconfigurationComplete", since("t_cfg"), "cfg_recovery"],
-    ["Gói DRB đầu tiên qua CU-UP", since("t_drb"), "drb_recovery"],
+    ["Hoàn tất re-establishment", "t_rrc − t_req", since("t_rrc")],
+    ["Khôi phục cấu hình", "cfg_recovery_ms", since("t_cfg")],
+    ["DRB thông lại", "drb_recovery_ms", since("t_drb")],
   ];
-  const ids = [];
-  if (c.old_rnti || c.new_rnti) ids.push(`C-RNTI ${c.old_rnti ?? "?"} → ${c.new_rnti ?? "?"}`);
-  if (c.cu_ue_id != null) ids.push(`CU UE ID ${c.cu_ue_id}`);
-  if (c.cell_text) ids.push(c.cell_text);
-  else if (c.pci != null) ids.push(`PCI ${c.pci}`);
-  if (c.cause) ids.push(`cause ${c.cause}`);
-  if (mk.t_ul_fail != null && mk.t_req != null) ids.push(`DU mất UE ${dur((mk.t_req - mk.t_ul_fail) * 1000)} trước khi có yêu cầu`);
+  const facts = [];
+  if (c.old_rnti || c.new_rnti) facts.push(["C-RNTI", `${c.old_rnti ?? "?"} → ${c.new_rnti ?? "?"}`]);
+  if (c.cell_text) facts.push(["Cell", c.cell_text]);
+  else if (c.pci != null) facts.push(["Cell", `PCI ${c.pci}`]);
+  if (c.cause) facts.push(["Nguyên nhân UE báo", c.cause]);
+  if (mk.t_ul_fail != null && mk.t_req != null) facts.push(["DU mất UE trước yêu cầu", dur((mk.t_req - mk.t_ul_fail) * 1000)]);
+  if (c.cu_ue_id != null) facts.push(["UE ID ở CU-CP", c.cu_ue_id]);
+  const w = why(S);
+  const jumps = w.msgs.map((m) => {
+    const [, mc] = MSG[m.status] || [m.status, "skip"];
+    return `<button type="button" class="jump s-${mc}" data-id="${m.id}">#${m.id}</button> ${esc(m.name)}`;
+  });
+  const notes = (S.context_notes || []).map((n) => `<li>${esc(n.text)} <span class="soft">(${esc(n.where)})</span></li>`).join("");
   const v = $("verdict");
   v.className = `verdict s-${ocls}`;
   v.innerHTML = `<div class="v-main">
-      <p class="outcome">${esc(olabel)}${where ? `<span class="where">${esc(where)}</span>` : ""}</p>
-      <p class="reason">${esc(S.reason)}</p>
-      <p class="ids">${ids.map(esc).join(", ")}</p>
+      <p class="outcome">${esc(olabel)}${where ? ` <span class="where">${esc(where)}</span>` : ""}</p>
+      ${w.head ? `<p class="why-head">${esc(w.head)}</p>` : ""}
+      ${jumps.length ? `<ul class="why-msgs">${jumps.map((j) => `<li>${j}</li>`).join("")}</ul>` : ""}
+      ${w.text ? `<p class="why-text">${esc(w.text)}</p>` : ""}
+      <dl class="facts">${facts.map(([k, x]) => `<div><dt>${esc(k)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>
+      ${notes ? `<div class="ctx-notes"><p>Ghi chú thêm (không phải bằng chứng):</p><ul>${notes}</ul></div>` : ""}
     </div>
-    ${mk.t_req != null ? `<div class="v-figs"><p class="figs-cap">Tính từ lúc CU-CP nhận yêu cầu (t_req)</p><dl class="figs">${figs.map(([lab, ms, key]) =>
-      `<div${ms == null ? ' class="none"' : ""}><dt>${esc(lab)}${key ? ` <i>${key}</i>` : ""}</dt><dd>${ms == null ? "không có" : esc(dur(ms))}</dd></div>`).join("")}</dl></div>` : ""}`;
+    ${mk.t_req != null && figs.every((f) => f[2] == null) ? `<p class="figs-none">Không có số đo: phiên dừng trước RRCReestablishmentComplete.</p>` : ""}
+    ${mk.t_req != null && figs.some((f) => f[2] != null) ? `<div class="v-figs"><p class="figs-cap">Tính từ lúc CU-CP nhận yêu cầu (t_req), đồng hồ máy lab</p>
+      <dl class="figs">${figs.map(([lab, key, ms]) =>
+      `<div${ms == null ? ' class="none"' : ""}><dt>${esc(lab)} <i>${esc(key)}</i></dt><dd>${ms == null ? "không có" : esc(dur(ms))}</dd></div>`).join("")}</dl></div>` : ""}`;
 }
+$("verdict").addEventListener("click", (ev) => {
+  const j = ev.target.closest(".jump");
+  if (j) {
+    select(+j.dataset.id);
+    document.querySelector(".detail").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+  }
+});
 
 // ---------------------------------------------------------------- sơ đồ tuyến
 const sx = (id) => COL0 + STATION[id][0] * COLW;
@@ -305,8 +389,8 @@ function renderRoute(S) {
     const ty = below ? y + 30 : y - 22 - (lines.length - 1) * 13;
     const off = reach.has(st.id) ? "" : " off";
     return `<g class="stn s-${cls}${off}${st.id === state.step ? " cur" : ""}" data-step="${st.id}" tabindex="0" role="button"
-        aria-label="Bước ${st.id}: ${esc(st.name)}, ${esc(lab)}" aria-pressed="${st.id === state.step}">
-      <title>Bước ${st.id}: ${esc(st.name)} (${esc(lab)})</title>
+        aria-label="Bước ${st.id}: ${esc(stepName(st))}, ${esc(lab)}" aria-pressed="${st.id === state.step}">
+      <title>Bước ${st.id}: ${esc(stepName(st))} (${esc(lab)})</title>
       <circle class="halo" cx="${x}" cy="${y}" r="19"/><circle class="dot" cx="${x}" cy="${y}" r="13"/>
       <text class="num" x="${x}" y="${y + 4.5}">${st.id}</text>
       <text class="lab" x="${x}" y="${ty}">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? 13 : 0}">${esc(l)}</tspan>`).join("")}</text>
@@ -351,7 +435,7 @@ document.querySelector(".seg").addEventListener("click", (ev) => {
 function renderDetail(S) {
   const st = stepOf(S, state.step);
   const [lab, cls] = STEP[st.status] || [st.status, "skip"];
-  $("step-title").innerHTML = `<span class="no">Bước ${st.id}</span> ${esc(st.name)} ${chip(lab, cls)}`;
+  $("step-title").innerHTML = `<span class="no">Bước ${st.id}</span> ${esc(stepName(st))} ${chip(lab, cls)}`;
   $("step-desc").textContent = st.desc;
   document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === state.view));
   $("prev-step").disabled = st.id <= 1;
@@ -383,7 +467,7 @@ function renderLadder(S) {
       const skip = s.status === "SKIPPED";
       rows.push(`<g class="band s-${cls}${skip ? " skip" : ""}${s.id === state.step ? " cur" : ""}" data-step="${s.id}">
         <rect x="0" y="${y}" width="${W}" height="${skip ? 22 : 28}"/>
-        <text x="12" y="${y + (skip ? 15 : 19)}">Bước ${s.id}  ${esc(s.name)}</text>
+        <text x="12" y="${y + (skip ? 15 : 19)}">Bước ${s.id}  ${esc(stepName(s))}</text>
         <text class="st" x="${W - 12}" y="${y + (skip ? 15 : 19)}" text-anchor="end">${esc(lab)}</text></g>`);
       y += skip ? 26 : 32;
       if (skip) continue;
@@ -503,7 +587,9 @@ function renderInspector(S) {
   let html = `<h4 class="i-title"><span>#${m.id}</span> ${esc(m.name)}</h4>
     <p class="i-path">${chip(lab, cls)} ${esc(path)}</p>
     <p class="i-desc">${esc(m.description)}</p>`;
-  if (m.reason && m.status !== "SUCCESS") html += `<p class="i-reason s-${cls}">${esc(m.reason)}</p>`;
+  // lý do "thiếu bằng chứng: [...]" đã có ở mục "Thiếu trong log" bên dưới, không lặp lại
+  if (m.reason && m.status !== "SUCCESS" && !(m.missing.length && m.reason.startsWith("thiếu bằng chứng")))
+    html += `<p class="i-reason s-${cls}">${esc(m.reason.replace(/^gNB: /, "log gNB: "))}</p>`;
   if (m.missing.length) {
     html += `<h5>Thiếu trong log</h5><ul class="missing">${m.missing.map((x) =>
       `<li><b>${esc(ROLE[x.role] || x.role)}</b>, <code>${esc(x.file)}</code>: ${esc(x.label)}</li>`).join("")}</ul>`;

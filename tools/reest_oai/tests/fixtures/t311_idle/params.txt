@@ -1,2 +1,0 @@
-mode=split scenario=fallback ping_window=30s started=2026-12-02T13:46:03.445848233Z
-note=lab.sh dừng ở wait_ue_reestab_start (lỗi SIGPIPE), log thu bù sau; fade 3 s làm T311 hết

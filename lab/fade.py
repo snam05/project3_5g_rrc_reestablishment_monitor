@@ -1,13 +1,23 @@
 """Tạo một lần suy hao downlink trong RFsimulator để gây RLF cho NR-UE.
 
-Script chạy bên trong container oai-nr-ue (lab.sh đẩy nó qua stdin vào python3) và nói chuyện
-với telnet server của nr-uesoftmodem ở 127.0.0.1:9090. UE là server rfsim: model N (rfsimu_channel_ueN)
-là kênh AWGN UE áp lên đường xuống từ DU nối vào thứ N (0 = oai-du, 1 = oai-du2; xem compose.split.yaml).
+Script chạy bên trong container oai-nr-ue hoặc oai-du/oai-du2 (lab.sh đẩy nó qua stdin vào python3) và nói chuyện
+với telnet server của softmodem ở 127.0.0.1:9090. Ở UE (server rfsim), model N (rfsimu_channel_ueN) là kênh AWGN
+áp lên đường xuống từ DU nối vào thứ N (0 = oai-du, 1 = oai-du2). Ở DU (client), model 0 (rfsimu_channel_enB0)
+là kênh áp lên đường lên từ UE. Xem compose.split.yaml. lab.sh chạy một bản ở UE và một bản ở DU cùng lúc để fade
+cả hai chiều.
 
-Hai cách dùng:
+Ba cách dùng:
   fade.py 2.0 --model 0          suy hao model 0 trong 2 s ảo rồi trả về mức bình thường (RLF, cùng cell)
+  fade.py 2.0 --model 0 --wait   như trên, nhưng chờ một dòng trên stdin mới bắt đầu (lab.sh gửi dòng đó khi thấy
+                                 một dòng log của gNB, để fade đúng lúc một bản tin; chạy bằng python3 -c vì stdin
+                                 dùng để báo). Telnet server của UE chỉ phục vụ một kết nối mỗi lúc nên chỉ nối sau
+                                 khi nhận tín hiệu, và đặt suy hao ngay, không kiểm mức trước (mỗi lệnh telnet mất
+                                 hàng chục ms, dài hơn khoảng Msg3 -> Msg4)
   fade.py --switch 0 1           model 0 -> mức đỗ, model 1 -> mức bình thường, giữ nguyên (UE sang vùng
                                  phủ của DU kia: re-establishment ở cell khác)
+  fade.py --set 65 --model 0     đặt path loss của một model rồi giữ nguyên (đường lên ở DU khi đổi vùng phủ)
+  --ramp T                       với ba cách trên (trừ --wait): đổi path loss dần trong T giây ảo thay vì một bước
+                                 (fade: yếu dần T, giữ "seconds", mạnh dần T; --switch/--set: chuyển dần trong T)
 
 Thời gian giữ suy hao tính theo đồng hồ mẫu của RFsimulator (lệnh "rfsimu vtime"), không theo
 đồng hồ máy, vì RFsimulator có thể chạy chậm hoặc nhanh hơn thời gian thực tùy CPU.
@@ -15,6 +25,7 @@ Thời gian giữ suy hao tính theo đồng hồ mẫu của RFsimulator (lện
 
 import re
 import socket
+import sys
 import time
 from argparse import ArgumentParser
 
@@ -72,13 +83,41 @@ def set_path_loss(conn, model, db):
     print(f"model {model} ploss={db:g} dB", flush=True)
 
 
-def switch(conn, src, dst, loss, nominal):
+def ramp(conn, moves, seconds):
+    """Đổi path loss tuyến tính theo thời gian ảo: moves = [(model, từ dB, tới dB)], trong `seconds` giây ảo.
+
+    Bước 0,5 dB, chỉ gửi lệnh khi giá trị đổi; mỗi vòng đọc lại "rfsimu vtime" (cỡ vài ms ảo một lệnh)."""
+    if seconds <= 0:
+        for m, _, b in moves:
+            set_path_loss(conn, m, b)
+        return
+    ts0, rate = virtual_time(conn)
+    wall0 = time.monotonic()
+    cur = {m: a for m, a, _ in moves}
+    while True:
+        ts, _ = virtual_time(conn)
+        frac = min(1.0, (ts - ts0) / (seconds * rate))
+        for m, a, b in moves:
+            v = round((a + (b - a) * frac) * 2) / 2
+            if v != cur[m]:
+                command(conn, f"channelmod modify {m} ploss {v:g}")
+                cur[m] = v
+        if frac >= 1.0:
+            break
+        if time.monotonic() - wall0 > WALL_TIMEOUT_S:
+            raise TimeoutError("RFsimulator không chạy tới thời điểm ảo mong muốn")
+        time.sleep(0.02)
+    for m, _, b in moves:
+        set_path_loss(conn, m, b)
+    print(f"ramp virtual={(ts - ts0) / rate:.3f}s wall={time.monotonic() - wall0:.3f}s", flush=True)
+
+
+def switch(conn, src, dst, loss, nominal, ramp_s=0.0):
     """Đổi vai hai model: src (đang phục vụ) -> loss, dst (đang đỗ) -> nominal. Không trả lại."""
     a, b = path_loss(conn, src), path_loss(conn, dst)
     if abs(a - nominal) > 1e-6 or abs(b - loss) > 1e-6:
         raise SystemExit(f"model {src}={a} dB, model {dst}={b} dB; cần {src}={nominal}, {dst}={loss}: dừng")
-    set_path_loss(conn, src, loss)
-    set_path_loss(conn, dst, nominal)
+    ramp(conn, [(src, nominal, loss), (dst, loss, nominal)], ramp_s)
     ts, rate = virtual_time(conn)
     print(f"switch {src}->{dst} at virtual {ts / rate:.3f}s", flush=True)
     print(f"path loss after: model {src}={path_loss(conn, src):g} model {dst}={path_loss(conn, dst):g}", flush=True)
@@ -92,22 +131,43 @@ def main():
                         help="chuyển vùng phủ từ model FROM sang model TO, giữ nguyên")
     parser.add_argument("--loss", type=float, default=65.0, help="path loss khi fade và mức đỗ DU không phục vụ (dB)")
     parser.add_argument("--nominal", type=float, default=10.0, help="path loss bình thường (dB), như nrue.uicc.yaml")
+    parser.add_argument("--ramp", type=float, default=0.0, help="đổi dần trong số giây ảo này (0 = một bước)")
+    parser.add_argument("--set", type=float, metavar="DB", help="đặt path loss của --model thành DB, giữ nguyên")
+    parser.add_argument("--wait", action="store_true", help="chờ một dòng trên stdin rồi mới fade")
+    parser.add_argument("--delay", type=float, default=0.0, help="với --wait: chờ thêm (giây, đồng hồ máy) sau tín hiệu")
     args = parser.parse_args()
     if args.switch:
         with socket.create_connection(TELNET, timeout=5) as conn:
-            switch(conn, args.switch[0], args.switch[1], args.loss, args.nominal)
+            switch(conn, args.switch[0], args.switch[1], args.loss, args.nominal, args.ramp)
+        return
+    if args.set is not None:
+        with socket.create_connection(TELNET, timeout=5) as conn:
+            before = path_loss(conn, args.model)
+            ramp(conn, [(args.model, before, args.set)], args.ramp)
+            ts, rate = virtual_time(conn)
+            print(f"model {args.model}: {before:g} -> {path_loss(conn, args.model):g} dB at virtual {ts / rate:.3f}s",
+                  flush=True)
         return
     if not 0 < args.seconds < 600:
         parser.error("seconds phải nằm trong (0, 600)")
 
+    if args.wait:
+        print("chờ tín hiệu", flush=True)
+        if not sys.stdin.readline():
+            raise SystemExit("stdin đóng, không fade")
+        if args.delay > 0:
+            time.sleep(args.delay)
     with socket.create_connection(TELNET, timeout=5) as conn:
         m = args.model
-        before = path_loss(conn, m)
+        before = args.nominal if args.wait else path_loss(conn, m)
         if abs(before - args.nominal) > 1e-6:
             raise SystemExit(f"path loss đang là {before} dB, không phải {args.nominal} dB; dừng để không chồng hai lần fade")
         wall_start = time.monotonic()
         try:
-            set_path_loss(conn, m, args.loss)
+            if args.ramp > 0 and not args.wait:
+                ramp(conn, [(m, args.nominal, args.loss)], args.ramp)
+            else:
+                set_path_loss(conn, m, args.loss)
             ts_start, rate = virtual_time(conn)
             ts_target = ts_start + round(args.seconds * rate)
             ts = ts_start
@@ -117,6 +177,8 @@ def main():
                 time.sleep(0.02)
                 ts, _ = virtual_time(conn)
             print(f"fade virtual={(ts - ts_start) / rate:.3f}s wall={time.monotonic() - wall_start:.3f}s", flush=True)
+            if args.ramp > 0 and not args.wait:
+                ramp(conn, [(m, args.loss, args.nominal)], args.ramp)
         finally:
             set_path_loss(conn, m, args.nominal)
         after = path_loss(conn, m)
