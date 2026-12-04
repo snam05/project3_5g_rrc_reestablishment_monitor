@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RRC re-establishment: kết quả phân tích</title>
+  <title>RRC re-establishment</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <aside class="runs" aria-label="Các lượt chạy">
     <header class="runs-head">
       <h1>RRC re-establishment</h1>
-      <p class="sub">OAI 2026.w47, lab tách CU-CP, CU-UP, DU. Chỉ đọc log gNB. <span id="tz"></span></p>
+      <p class="sub">OAI 2026.w47 · <span id="tz"></span></p>
       <label class="filter">
         <span class="visually-hidden">Lọc lượt chạy</span>
-        <input id="filter" type="search" placeholder="Lọc theo tên hoặc kết quả" autocomplete="off">
+        <input id="filter" type="search" placeholder="Lọc" autocomplete="off">
       </label>
     </header>
     <nav id="run-list" class="run-list" aria-live="polite"></nav>
-    <footer class="watch" id="watch"><span class="dot" aria-hidden="true"></span><span id="watch-text">Đang kết nối</span></footer>
+    <footer class="watch" id="watch"><span class="dot" aria-hidden="true"></span><span id="watch-text">Đang kết nối máy chủ</span></footer>
   </aside>
 
   <main id="main" class="main">
     <section class="empty" id="empty">
       <h2>Chọn một lượt chạy</h2>
-      <p>Danh sách bên trái lấy từ thư mục run của lab. Mỗi lượt là một lần <code>./lab.sh rlf</code> hoặc <code>./lab.sh scenario</code>.</p>
+      <p>Mỗi lượt là một lần <code>./lab.sh rlf</code>, <code>scenario</code> hoặc <code>fault</code>.</p>
     </section>
 
     <div id="run-view" hidden>
@@ -40,17 +40,14 @@
         <section id="verdict" class="verdict" aria-label="Kết luận"></section>
 
         <section class="route" aria-labelledby="route-title">
-          <h3 id="route-title" class="visually-hidden">Sơ đồ tuyến 21 bước</h3>
+          <h3 id="route-title" class="visually-hidden">21 bước</h3>
           <div id="route" class="route-map"></div>
-          <p class="route-key">Đường đậm là đường phiên này đi. Nhánh mờ là trường hợp khác, các bước trên đó bỏ qua. Bấm một bước để xem bản tin.</p>
+          <p class="route-key">Đường đậm: đường phiên này đi. Bấm một bước để xem bản tin.</p>
         </section>
 
         <section class="detail" aria-label="Bản tin của bước">
           <header class="detail-head">
-            <div class="step-title">
-              <h3 id="step-title"></h3>
-              <p id="step-desc"></p>
-            </div>
+            <h3 id="step-title" class="step-title"></h3>
             <div class="detail-tools">
               <div class="seg" role="group" aria-label="Phạm vi sơ đồ">
                 <button type="button" data-view="step" aria-pressed="true">Bước này</button>
@@ -70,8 +67,8 @@
         </section>
       </div>
 
-      <details class="run-files">
-        <summary>Tham số và phiên bản của lượt chạy</summary>
+      <details class="run-files" id="run-files-box">
+        <summary>File của lượt chạy</summary>
         <div id="run-files"></div>
       </details>
     </div>

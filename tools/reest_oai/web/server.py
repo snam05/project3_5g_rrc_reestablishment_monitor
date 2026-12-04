@@ -41,6 +41,39 @@ RUN_NAME = re.compile(r'^[\w.-]+$')
 RUN_STAMP = re.compile(r'^(\d{8}T\d{6}Z)-(.+)$')
 EXTRA_FILES = ("params.txt", "versions.txt", "summary.txt", "action.txt", "fade.txt")
 MAX_EXCERPT = 600
+# Loại run cũ đã bỏ khỏi catalog() của lab.sh, vẫn còn thư mục trong lab/runs.
+LEGACY_KINDS = {
+    "sc-fallback-t311": ("Fallback, fade 3 s", "fade 3 s; khi UE bắt đầu re-establish, CU-CP \"rrc ctx_rel_req\""),
+    "ft-no-drb": ("Thử: UE không còn DRB", "CU-CP \"ci pdu_session_release 1\" rồi DU \"ci force_reestab\" (đã bỏ)"),
+}
+
+
+def load_kinds(lab_sh: Path) -> dict:
+    """Tiêu đề và cách gây của từng loại run (đuôi tên thư mục: sc-<tên>, ft-<tên>), đọc từ catalog() của lab.sh."""
+    try:
+        text = lab_sh.read_text()
+    except OSError:
+        return dict(LEGACY_KINDS)
+    m = re.search(r"^catalog\(\) \{\n  cat <<'EOF'\n(.*?)\nEOF$", text, re.S | re.M)
+    kinds = dict(LEGACY_KINDS)
+    for line in m.group(1).splitlines() if m else []:
+        f = line.split("|")
+        if len(f) == 5:
+            kinds[("sc-" if f[0] == "scenario" else "ft-") + f[1]] = (f[2], f[3])
+    return kinds
+
+
+def run_kind(kinds: dict, label: str, p: dict):
+    """(tiêu đề, cách gây) của một run; rlf dựng từ tham số trong params.txt."""
+    if label in ("rlf", "rlf-split"):
+        num = lambda v: f"{float(v):g}".replace(".", ",")  # noqa: E731  2.0 -> "2", 0.5 -> "0,5" như catalog
+        how = f"fade {num(p.get('seconds', '2.0'))} s"
+        if p.get("ramp_s", "0") not in ("0", "0.0"):
+            how += f", yếu dần/mạnh dần {num(p['ramp_s'])} s"
+        if p.get("loss_db", "65") != "65":
+            how += f", {p['loss_db']} dB"
+        return "RLF do fade", how
+    return kinds.get(label, (label, ""))
 
 
 # ==================================================================================================
@@ -118,8 +151,9 @@ def parse_params(text: str) -> dict:
 # ==================================================================================================
 
 class RunStore:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, kinds: dict):
         self.root = root
+        self.kinds = kinds
         self._cache = {}
         self._lock = threading.Lock()
         self._run_locks = {}
@@ -175,6 +209,7 @@ class RunStore:
             if p.is_file():
                 info["extra"][f] = p.read_text(errors="replace")[:20000]
         info["params"] = parse_params(info["extra"].get("params.txt", ""))
+        info["title"], info["how"] = run_kind(self.kinds, info["label"], info["params"])
         if "trigger" in info["params"] and "until" not in info["params"]:
             # lab.sh ghi until= khi chép log xong; trước đó thư mục run chỉ có params.txt, ping.txt.
             info["capturing"] = True
@@ -198,7 +233,8 @@ class RunStore:
 
     def summary(self, name: str) -> dict:
         r = self.get(name)
-        return {k: r[k] for k in ("name", "stamp", "day", "time", "label", "params", "error", "capturing")} | {
+        return {k: r[k] for k in ("name", "stamp", "day", "time", "label", "title", "how", "params", "error",
+                                  "capturing")} | {
             "sessions": [session_summary(s) for s in r["sessions"]]}
 
     def excerpt(self, name: str, fname: str, line: int, end: int, before: int = 6, after: int = 30) -> dict:
@@ -333,7 +369,8 @@ def main(argv=None):
         tz_name = ro.set_display_tz(args.tz)
     except ValueError as exc:
         raise SystemExit(f"lỗi: {exc}")
-    store = RunStore(Path(args.runs))
+    # lab.sh nằm cạnh thư mục runs (lab/runs -> lab/lab.sh); sửa catalog() thì ./lab.sh web restart.
+    store = RunStore(Path(args.runs), load_kinds(Path(args.runs).resolve().parent / "lab.sh"))
     Handler.store = store
 
     def warm():
