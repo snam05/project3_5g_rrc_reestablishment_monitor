@@ -38,7 +38,8 @@ NOMINAL_DB=10
 LOSS_DB=65
 
 # Danh mục kịch bản, nguồn duy nhất cho việc kiểm tên, "help" và lời nhắc khi gõ sai.
-# Mỗi dòng: nhóm|tên|tiêu đề trên web (bảng KINDS trong tools/reest_oai/web/static/app.js)|cách gây|kết quả đã thấy trên lab
+# Mỗi dòng: nhóm|tên|tiêu đề|cách gây|kết quả đã thấy trên lab. Web (tools/reest_oai/web/server.py) đọc tiêu đề và
+# cách gây từ đây; sửa danh mục thì "./lab.sh web restart".
 # Thời gian tính bằng giây ảo của rfsim. Mọi fade là hai chiều khi FADE_UL=1 (mặc định), trừ ul-only.
 catalog() {
   cat <<'EOF'
@@ -950,7 +951,7 @@ help_web() {
 web [start | stop | restart | status | logs [n]]     mặc định: status
   Trang xem kết quả phân tích mọi lượt trong lab/runs (tools/reest_oai/web/server.py). Mỗi lượt: tên kịch bản,
   kết luận từng phiên, cell, ba số đo từ t_req, sơ đồ 21 bước, bản tin, bằng chứng và đoạn log gốc. Chỉ đọc
-  log gNB. Tự làm mới khi có lượt mới; sửa tool thì cần restart. Trang không có đăng nhập.
+  log gNB. Tự làm mới khi có lượt mới; sửa tool hoặc catalog() thì cần restart. Trang không có đăng nhập.
   start / stop / restart / status   PID và log ở lab/.web/
   logs [n]         theo dõi log của web
   WEB_HOST="ip1 ip2"   địa chỉ nghe (mặc định 127.0.0.1 và IP Tailscale nếu có)    [hiện: $web_hosts]
