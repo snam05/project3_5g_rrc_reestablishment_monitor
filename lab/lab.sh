@@ -32,6 +32,47 @@ du_model() { # service
   case "$1" in oai-du) echo 0 ;; oai-du2) echo 1 ;; esac
 }
 
+# Fade đường xuống (model của DU ở UE) và, khi FADE_UL=1 (mặc định), đường lên (model 0 ở DU đó) cùng lúc. Hai bản
+# fade.py tự đếm thời gian ảo của rfsim nên cùng hết; lệch lúc bắt đầu là độ trễ docker exec (cỡ 0,1 s đồng hồ máy).
+FADE_UL="${FADE_UL:-1}"
+fade_now() { # out, du, model, giây, [tham số thêm cho fade.py]: chờ xong; out = log (đường lên thêm tiền tố "UL")
+  local out=$1 du=$2 model=$3 sec=$4 rc=0 ul_pid=""
+  shift 4
+  if [ "$FADE_UL" = 1 ]; then
+    dc exec -T "$du" python3 - "$sec" --model 0 "$@" < "$lab_dir/fade.py" > "$out.ul" 2>&1 &
+    ul_pid=$!
+  fi
+  dc exec -T oai-nr-ue python3 - "$sec" --model "$model" "$@" < "$lab_dir/fade.py" > "$out" 2>&1 || rc=$?
+  if [ -n "$ul_pid" ]; then
+    wait "$ul_pid" || rc=$?
+    sed "s/^/UL $du: /" "$out.ul" >> "$out"
+    rm -f "$out.ul"
+  fi
+  return "$rc"
+}
+
+# UE sang vùng phủ của DU kia: đường xuống đổi vai hai model ở UE (fade.py --switch); FADE_UL=1 thì đường lên ở DU cũ
+# xuống mức đỗ, ở DU mới lên mức bình thường, cùng lúc.
+switch_cov() { # out, du, other, [tham số thêm cho fade.py, ví dụ --ramp 2]
+  local out=$1 du=$2 other=$3 rc=0 p1="" p2=""
+  shift 3
+  if [ "$FADE_UL" = 1 ]; then
+    dc exec -T "$du" python3 - --set 65 --model 0 "$@" < "$lab_dir/fade.py" > "$out.ul1" 2>&1 &
+    p1=$!
+    dc exec -T "$other" python3 - --set 10 --model 0 "$@" < "$lab_dir/fade.py" > "$out.ul2" 2>&1 &
+    p2=$!
+  fi
+  dc exec -T oai-nr-ue python3 - --switch "$(du_model "$du")" "$(du_model "$other")" "$@" < "$lab_dir/fade.py" \
+    > "$out" 2>&1 || rc=$?
+  if [ -n "$p1" ]; then
+    wait "$p1" || rc=$?
+    wait "$p2" || rc=$?
+    { sed "s/^/UL $du: /" "$out.ul1"; sed "s/^/UL $other: /" "$out.ul2"; } >> "$out"
+    rm -f "$out.ul1" "$out.ul2"
+  fi
+  return "$rc"
+}
+
 # File OAI nạp trước, compose.split.yaml nạp sau để ghi đè. --project-directory giữ cho các đường dẫn
 # tương đối trong file OAI (../../conf_files/...) được hiểu từ thư mục 5g_rfsimulator_e1.
 dc() {
@@ -320,13 +361,13 @@ cmd_rlf() {
   [ -n "$(ue_ip)" ] || die "UE chưa có IP, chạy $0 status trước"
   du="$(serving_du)" || die "không xác định được DU đang phục vụ UE"
   dir="$(new_run_dir rlf-split)"
-  echo "mode=split scenario=fade seconds=$seconds extra_args=$* serving_du=$du" > "$dir/params.txt"
+  echo "mode=split scenario=fade seconds=$seconds extra_args=$* serving_du=$du fade_ul=$FADE_UL" > "$dir/params.txt"
   start_ping "$dir"
   sleep 2
   capture_begin "$dir"
   say "fade ${seconds}s (thời gian ảo) kênh từ $du"
-  dc exec -T oai-nr-ue python3 - "$seconds" --model "$(du_model "$du")" "$@" < "$lab_dir/fade.py" 2>&1 \
-    | tee "$dir/fade.txt" || fade_rc=$?
+  fade_now "$dir/fade.txt" "$du" "$(du_model "$du")" "$seconds" "$@" || fade_rc=$?
+  cat "$dir/fade.txt"
   capture_end "$dir"
   return "$fade_rc"
 }
@@ -340,18 +381,27 @@ cmd_rlf() {
 #   cell-change  UE đi sang vùng phủ của DU kia: kênh từ DU đang phục vụ xuống mức đỗ (65 dB), kênh từ DU kia
 #             lên mức bình thường, giữ nguyên. UE mất sóng rồi re-establish ở cell khác cùng gNB (CU-CP:
 #             "Re-establishment on different DU", rrc_gNB.c:1679). Chạy lại lần nữa để quay về DU cũ.
+#   ul-only   chỉ đường lên của DU đang phục vụ suy hao 2 s (UE vẫn nghe DU, DU không nghe UE)
+#   short     fade 0,5 s hai chiều: ngắn hơn T310, có thể không có RLF
+#   ramp      yếu dần 0,75 s, giữ 0,5 s, mạnh dần 0,75 s (hai chiều). Ramp 1,5 + giữ 1 s: UE bắt đầu
+#             re-establish ngay lúc yếu dần, T311 (3 s) hết, về IDLE (lab 20261204T092434Z)
+#   crossfade như cell-change nhưng hai DU đổi vai dần trong 2 s
+#   double    fade 2 s; UE re-establish xong (15 s sau khi bắt đầu) thì fade 2 s lần nữa: hai phiên
+#   ping-pong cell-change; UE re-establish xong ở DU kia (15 s) thì cell-change về DU cũ: hai phiên
+# Mọi fade ở trên là hai chiều khi FADE_UL=1 (mặc định), trừ ul-only. Thời gian tính bằng giây ảo của rfsim.
 # Fade 3 s đã đủ làm T311 hết (run 20261202T134603Z): chọn cell sau fade mất thêm vài giây.
 cmd_scenario() {
   need_checkout
   local name=${1:-} dir ping_pid rc=0 old_rnti trigger_epoch trigger_iso since_iso until_iso du other model
   [ -n "$(ue_ip)" ] || die "UE chưa có IP, chạy $0 status trước"
-  case "$name" in reestab | fallback | du-lost | idle | cell-change) ;;
-    *) die "kịch bản: reestab | fallback | du-lost | idle | cell-change" ;; esac
+  case "$name" in reestab | fallback | du-lost | idle | cell-change | ul-only | short | ramp | crossfade | double | ping-pong) ;;
+    *) die "kịch bản: reestab | fallback | du-lost | idle | cell-change | ul-only | short | ramp | crossfade | double | ping-pong" ;;
+  esac
   du="$(serving_du)" || die "không xác định được DU đang phục vụ UE"
   model="$(du_model "$du")"
   other=oai-du; [ "$du" = oai-du ] && other=oai-du2
   dir="$(new_run_dir "sc-$name")"
-  echo "mode=split scenario=$name serving_du=$du" > "$dir/params.txt"
+  echo "mode=split scenario=$name serving_du=$du fade_ul=$FADE_UL" > "$dir/params.txt"
   start_ping "$dir"
   sleep 2
   capture_begin "$dir"
@@ -362,17 +412,56 @@ cmd_scenario() {
       ;;
     idle)
       say "fade 6 s (thời gian ảo) kênh từ $du"
-      dc exec -T oai-nr-ue python3 - 6 --model "$model" < "$lab_dir/fade.py" 2>&1 | tee "$dir/fade.txt" || rc=$?
+      fade_now "$dir/fade.txt" "$du" "$model" 6 || rc=$?
+      cat "$dir/fade.txt"
+      ;;
+    ul-only)
+      say "suy hao đường lên 2 s (thời gian ảo) ở $du, đường xuống giữ nguyên"
+      dc exec -T "$du" python3 - 2 --model 0 < "$lab_dir/fade.py" > "$dir/fade.txt" 2>&1 || rc=$?
+      cat "$dir/fade.txt"
+      ;;
+    short | ramp)
+      local args=(0.5)
+      [ "$name" = ramp ] && args=(0.5 --ramp 0.75)
+      say "fade ${args[*]} (thời gian ảo) kênh từ $du"
+      fade_now "$dir/fade.txt" "$du" "$model" "${args[@]}" || rc=$?
+      cat "$dir/fade.txt"
+      ;;
+    double)
+      say "fade 2 s kênh từ $du; 15 s sau khi UE bắt đầu re-establish, fade 2 s lần nữa"
+      fade_now "$dir/fade.txt" "$du" "$model" 2 || rc=$?
+      wait_ue_reestab_start "$trigger_iso" 60 > /dev/null
+      sleep 15
+      du="$(serving_du)" || die "không xác định được DU đang phục vụ UE sau lần fade đầu"
+      echo "second_fade_du=$du $(date -u +%FT%T.%NZ)" >> "$dir/params.txt"
+      fade_now "$dir/fade2.txt" "$du" "$(du_model "$du")" 2 || rc=$?
+      cat "$dir/fade.txt" "$dir/fade2.txt"
+      ;;
+    crossfade)
+      echo "target_du=$other" >> "$dir/params.txt"
+      say "chuyển vùng phủ dần trong 2 s: $du -> $other"
+      switch_cov "$dir/fade.txt" "$du" "$other" --ramp 2 || rc=$?
+      cat "$dir/fade.txt"
+      ;;
+    ping-pong)
+      echo "target_du=$other" >> "$dir/params.txt"
+      say "chuyển vùng phủ $du -> $other; 15 s sau khi UE bắt đầu re-establish, chuyển về $du"
+      switch_cov "$dir/fade.txt" "$du" "$other" || rc=$?
+      wait_ue_reestab_start "$trigger_iso" 60 > /dev/null
+      sleep 15
+      echo "switch_back $(date -u +%FT%T.%NZ)" >> "$dir/params.txt"
+      switch_cov "$dir/fade2.txt" "$other" "$du" || rc=$?
+      cat "$dir/fade.txt" "$dir/fade2.txt"
       ;;
     cell-change)
       echo "target_du=$other" >> "$dir/params.txt"
       say "chuyển vùng phủ: $du (model $model) -> $other (model $(du_model "$other"))"
-      dc exec -T oai-nr-ue python3 - --switch "$model" "$(du_model "$other")" < "$lab_dir/fade.py" 2>&1 \
-        | tee "$dir/fade.txt" || rc=$?
+      switch_cov "$dir/fade.txt" "$du" "$other" || rc=$?
+      cat "$dir/fade.txt"
       ;;
     fallback | du-lost)
       say "fade 2 s (thời gian ảo) kênh từ $du, chạy nền"
-      dc exec -T oai-nr-ue python3 - 2 --model "$model" < "$lab_dir/fade.py" > "$dir/fade.txt" 2>&1 &
+      fade_now "$dir/fade.txt" "$du" "$model" 2 &
       local fade_pid=$!
       old_rnti="$(wait_ue_reestab_start "$trigger_iso" 30)"
       echo "old_rnti=$old_rnti" >> "$dir/params.txt"
@@ -394,16 +483,16 @@ cmd_scenario() {
 }
 
 # ---- Kịch bản gây lỗi: nhánh "nhóm 1" của tools/reest_oai/tests/branches.py gây được trên lab ----------------
-# Chỉ dùng thứ OAI 2026.w47 có sẵn (telnet ci/rrc, kênh rfsim của UE) và docker; không sửa mã OAI.
+# Chỉ dùng thứ OAI 2026.w47 có sẵn (telnet ci/rrc, kênh rfsim của UE và DU) và docker; không sửa mã OAI.
 #   rel-old-du   như cell-change, rồi DU cũ "ci force_ue_release <RNTI cũ>": DU cũ tự xóa UE, không báo CU-CP
 #                (gNB_scheduler_primitives.c:4278); lệnh release DU cũ của CU-CP (#21) gặp RNTI lạ
 #                (mac_rrc_dl_handler.c:1109, W)
 #   msg4         DU "ci force_reestab"; fade 2 s ngay khi DU nhận Msg3 (CCCH): hết lần phát lại Msg4 (#30)
 #   msg4-fb      như scenario fallback; fade thêm 2 s ngay khi DU gửi Msg2: Msg4 RRCSetup hỏng (#17). Fallback gửi
-#                RRCSetup nhanh (Msg3 -> Msg4 ~5 ms), ngắn hơn độ trễ nối telnet UE, nên báo từ Msg2; fade chỉ làm
-#                suy hao đường xuống nên Msg3 (đường lên) vẫn tới DU. Trễ thêm FAULT_DELAY giây (mặc định 0.01) để UE
-#                kịp nhận RAR. Trên lab chưa trúng lần nào: báo từ Msg3 thì muộn (UE nhận Msg4, không gửi
-#                RRCSetupComplete: #18), từ Msg2 kể cả trễ 0.02 s thì sớm (mất RAR, Msg3 hỏng: #4)
+#                RRCSetup nhanh (Msg3 -> Msg4 ~5 ms), ngắn hơn độ trễ nối telnet UE, nên báo từ Msg2, trễ thêm
+#                FAULT_DELAY giây (mặc định 0.01) để UE kịp nhận RAR. Fade hai chiều: trúng #17 3/3 (4/12,
+#                20261204T090732Z, 091007Z, 091102Z). Chỉ fade đường xuống (FADE_UL=0): chưa trúng lần nào (báo từ
+#                Msg3 thì muộn: #18; từ Msg2 thì sớm: mất RAR, Msg3 hỏng: #4); chưa xác minh vì sao hai chiều trúng
 #   no-complete  DU "ci force_reestab"; fade 2 s ngay khi DU nhận ACK Msg4: UE không gửi
 #                RRCReestablishmentComplete (#32)
 #   no-reconf    DU "ci force_reestab"; fade 2 s ngay khi CU-CP sinh RRCReconfiguration sau re-establishment: không
@@ -415,13 +504,23 @@ cmd_scenario() {
 # Fade "đúng lúc": fade.py --wait chờ tín hiệu qua FIFO; fire_when gửi tín hiệu ngay khi docker logs của container in
 # dòng khớp (đo trên lab: tín hiệu đi sau dòng log 5–30 ms, cộng một lệnh telnet tới UE).
 
-fade_armed() { # dir, model, giây [trễ]: fade.py chờ tín hiệu trên FIFO (fd 7), chạy nền; đặt fade_pid
-  local fifo="$1/.fire"
-  mkfifo "$fifo"
-  exec 7<> "$fifo"
-  dc exec -T oai-nr-ue python3 -u -c "$(cat "$lab_dir/fade.py")" "$3" --model "$2" --wait --delay "${4:-0}" < "$fifo" \
-    > "$1/fade.txt" 2>&1 &
+fade_armed() { # dir, du, model, giây [trễ]: fade.py chờ tín hiệu trên FIFO (fd 7: UE, fd 8: DU khi FADE_UL=1),
+  # chạy nền; đặt fade_pid, fade_ul_pid
+  mkfifo "$1/.fire"
+  exec 7<> "$1/.fire"
+  dc exec -T oai-nr-ue python3 -u -c "$(cat "$lab_dir/fade.py")" "$4" --model "$3" --wait --delay "${5:-0}" \
+    < "$1/.fire" > "$1/fade.txt" 2>&1 &
   fade_pid=$!
+  fade_ul_pid=""
+  if [ "$FADE_UL" = 1 ]; then
+    mkfifo "$1/.fire-ul"
+    exec 8<> "$1/.fire-ul"
+    dc exec -T "$2" python3 -u -c "$(cat "$lab_dir/fade.py")" "$4" --model 0 --wait --delay "${5:-0}" \
+      < "$1/.fire-ul" > "$1/fade-ul.txt" 2>&1 &
+    fade_ul_pid=$!
+  else
+    exec 8> /dev/null
+  fi
 }
 
 fire_when() { # dir, service, regex: dòng log đầu tiên khớp (từ mốc gây sự cố) -> tín hiệu cho fade_armed
@@ -429,7 +528,7 @@ fire_when() { # dir, service, regex: dòng log đầu tiên khớp (từ mốc g
   cid="$(docker inspect -f '{{.Id}}' "rfsim5g-$svc")"
   # docker logs thẳng vào container (không qua compose logs): trễ cỡ 1 ms
   { timeout "$capture_max" docker logs -f --timestamps --since "$trigger_iso" "$cid" 2>&1 \
-      | { grep -m1 -E "$rx" > "$dir/fire.txt" && echo go >&7 && date -u +"signal %FT%T.%NZ" >> "$dir/fire.txt"; } \
+      | { grep -m1 -E "$rx" > "$dir/fire.txt" && echo go >&7 && echo go >&8 && date -u +"signal %FT%T.%NZ" >> "$dir/fire.txt"; } \
       || true; } &
   fire_pid=$!
   echo "fire_when: $svc /$rx/" >> "$dir/params.txt"
@@ -438,9 +537,14 @@ fire_when() { # dir, service, regex: dòng log đầu tiên khớp (từ mốc g
 fire_done() { # dir: đóng FIFO, chờ fade.py, ghi dòng log đã kích hoạt
   local rc=0
   kill "$fire_pid" 2> /dev/null || true
-  exec 7>&-
+  exec 7>&- 8>&-
   wait "$fade_pid" || rc=$?
-  rm -f "$1/.fire"
+  if [ -n "${fade_ul_pid:-}" ]; then
+    wait "$fade_ul_pid" || rc=$?
+    sed "s/^/UL: /" "$1/fade-ul.txt" >> "$1/fade.txt"
+    rm -f "$1/fade-ul.txt"
+  fi
+  rm -f "$1/.fire" "$1/.fire-ul"
   echo "fire: $(cut -c1-200 "$1/fire.txt" 2> /dev/null)" >> "$1/params.txt"
   cat "$1/fade.txt"
   return "$rc"
@@ -450,6 +554,7 @@ fire_done() { # dir: đóng FIFO, chờ fade.py, ghi dòng log đã kích hoạt
 fault_cleanup() {
   [ -n "${fire_pid:-}" ] && kill "$fire_pid" 2> /dev/null
   [ -n "${fade_pid:-}" ] && kill "$fade_pid" 2> /dev/null
+  [ -n "${fade_ul_pid:-}" ] && kill "$fade_ul_pid" 2> /dev/null
   [ -n "${ping_pid:-}" ] && kill -0 "$ping_pid" 2> /dev/null && stop_ping
   [ "${name:-}" = e1-pause ] && dc unpause oai-cuup > /dev/null 2>&1
   true
@@ -457,7 +562,7 @@ fault_cleanup() {
 
 cmd_fault() {
   need_checkout
-  local name=${1:-} dir rc=0 du model other old_rnti fade_pid="" fire_pid="" ping_pid trigger_epoch trigger_iso \
+  local name=${1:-} dir rc=0 du model other old_rnti fade_pid="" fade_ul_pid="" fire_pid="" ping_pid trigger_epoch trigger_iso \
     since_iso until_iso
   case "$name" in rel-old-du | msg4 | msg4-fb | no-complete | no-reconf | e1-pause) ;;
     *) die "fault: rel-old-du | msg4 | msg4-fb | no-complete | no-reconf | e1-pause" ;; esac
@@ -469,7 +574,7 @@ cmd_fault() {
   [ -n "$old_rnti" ] || die "không đọc được RNTI của UE ở $du"
   dir="$(new_run_dir "ft-$name")"
   trap fault_cleanup EXIT
-  echo "mode=split fault=$name serving_du=$du old_rnti=$old_rnti" > "$dir/params.txt"
+  echo "mode=split fault=$name serving_du=$du old_rnti=$old_rnti fade_ul=$FADE_UL" > "$dir/params.txt"
   start_ping "$dir"
   sleep 2
   capture_begin "$dir"
@@ -477,12 +582,12 @@ cmd_fault() {
     rel-old-du)
       echo "target_du=$other" >> "$dir/params.txt"
       say "chuyển vùng phủ: $du -> $other, rồi $du: ci force_ue_release $old_rnti"
-      dc exec -T oai-nr-ue python3 - --switch "$model" "$(du_model "$other")" < "$lab_dir/fade.py" 2>&1 \
-        | tee "$dir/fade.txt" || rc=$?
+      switch_cov "$dir/fade.txt" "$du" "$other" || rc=$?
+      cat "$dir/fade.txt"
       telnet_cmd "$du" "ci force_ue_release $old_rnti" | tee -a "$dir/action.txt" || rc=$?
       ;;
     msg4 | no-complete | no-reconf)
-      fade_armed "$dir" "$model" 2
+      fade_armed "$dir" "$du" "$model" 2
       case "$name" in
         msg4) fire_when "$dir" "$du" 'Received SDU for CCCH' ;;
         no-complete) fire_when "$dir" "$du" 'Received Ack of Msg4' ;;
@@ -493,10 +598,10 @@ cmd_fault() {
       fire_done "$dir" || rc=$?
       ;;
     msg4-fb)
-      fade_armed "$dir" "$model" 2 "${FAULT_DELAY:-0.01}"
+      fade_armed "$dir" "$du" "$model" 2 "${FAULT_DELAY:-0.01}"
       fire_when "$dir" "$du" 'Generating RA-Msg2 DCI'
       say "fade 2 s kênh từ $du, chạy nền; CU-CP rrc ctx_rel_req khi UE bắt đầu re-establish"
-      dc exec -T oai-nr-ue python3 - 2 --model "$model" < "$lab_dir/fade.py" > "$dir/fade-cause.txt" 2>&1 &
+      fade_now "$dir/fade-cause.txt" "$du" "$model" 2 &
       local cause_pid=$!
       wait_ue_reestab_start "$trigger_iso" 30 > /dev/null
       telnet_cmd oai-cucp "rrc ctx_rel_req" | tee -a "$dir/action.txt" || rc=$?
@@ -617,10 +722,11 @@ Cách dùng: $0 <lệnh> [tham số]
   up                 chạy Core -> gNB -> UE theo thứ tự OAI, chờ UE có IP
   status             trạng thái container, IP UE, ping 5 gói tới oai-ext-dn
   baseline           lưu log/ping/phiên bản vào lab/runs/<UTC>-baseline/
-  rlf [giây] [...]   một lần fade downlink rồi thu log vào lab/runs/<UTC>-rlf-split/
-                     tham số thêm chuyển cho fade.py, ví dụ: rlf 3 --loss 70
+  rlf [giây] [...]   một lần fade (hai chiều; FADE_UL=0: chỉ downlink) rồi thu log vào lab/runs/<UTC>-rlf-split/
+                     tham số thêm chuyển cho fade.py, ví dụ: rlf 3 --loss 70, rlf 1 --ramp 1.5
   scenario <tên>     kịch bản có tên, thu log vào lab/runs/<UTC>-sc-<tên>/:
-                     reestab | fallback | du-lost | idle | cell-change (sang cell của DU kia)
+                     reestab | fallback | du-lost | idle | cell-change (sang cell của DU kia) |
+                     ul-only | short | ramp | crossfade | double | ping-pong (xem chú thích cmd_scenario)
                      rlf và scenario cắt log từ lúc gây sự cố - CAPTURE_PRE (10 s) tới khi mọi
                      phiên có kết luận + CAPTURE_POST (5 s); không có re-establishment sau
                      CAPTURE_IDLE (20 s) hoặc quá CAPTURE_MAX (90 s) thì dừng
