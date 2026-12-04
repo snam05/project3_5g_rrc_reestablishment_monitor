@@ -389,5 +389,51 @@ class TestBranchTable(unittest.TestCase):
                 self.assertRegex(m.group("msg"), rx, f"định dạng {site[4]!r}")
 
 
+class TestRntiLeadingZero(unittest.TestCase):
+    def test_new_rnti_with_leading_zero(self):
+        """RNTI mới 0b66: phần lớn dòng in "%04x" (0b66) nhưng DU_send_UL_NR_RRC_MESSAGE in "%x" (b66,
+        f1ap_du_rrc_message_transfer.c:78). Lab 20261204T082810Z (RNTI 085a): tool từng FAILED oan ở #33."""
+        src = base_dir("same_cell")
+        dst = Path(tempfile.mkdtemp(prefix="reest_rnti0_"))
+        try:
+            for f in src.iterdir():
+                t = f.read_text(errors="replace")
+                t = t.replace(f"UE RNTI {SAMPLE['new']} in SRB", "UE RNTI b66 in SRB")
+                t = t.replace(SAMPLE["new"], "0b66")
+                t = re.sub(rf"\b{SAMPLE['new_dec']}\b", str(0x0b66), t)
+                (dst / f.name).write_text(t)
+            want = analyze(src).sessions[0]
+            got = analyze(dst).sessions[0]
+            self.assertEqual(got.ctx.new_rnti, 0x0b66)
+            self.assertEqual(got.outcome, want.outcome, got.outcome_reason)
+            self.assertEqual([r.status for r in got.results], [r.status for r in want.results])
+        finally:
+            shutil.rmtree(dst, ignore_errors=True)
+
+
+class TestE1ResponsesBackToBack(unittest.TestCase):
+    def test_second_response_sent_before_first_is_decoded(self):
+        """CU-UP gửi hai BearerContextModificationResponse cách nhau 13 µs, trước khi CU-CP decode bản đầu
+        (lab 20261204T094230Z-sc-crossfade): #43 vẫn phải tìm được bản decode của Response đầu."""
+        src = base_dir("cell_change")
+        want = analyze(src).sessions[0]
+        send = next(e.rec for r in want.results if r.msg_def.msg_id == 43 for e in r.evidence
+                    if "e1apCUUP_send_BEARER_CONTEXT_MODIFICATION_RESPONSE" in e.rec.raw)
+        dst = Path(tempfile.mkdtemp(prefix="reest_e1x2_"))
+        try:
+            for f in src.iterdir():
+                ls = f.read_text(errors="replace").splitlines(keepends=True)
+                if f.name == "cuup.log":
+                    i = next(k for k, l in enumerate(ls) if f"{send.mono:.6f}" in l and "BEARER_CONTEXT_MODIFICATION_RESPONSE" in l)
+                    ls.insert(i + 1, ls[i].replace(f"{send.mono:.6f}", f"{send.mono + 0.000013:.6f}"))
+                (dst / f.name).write_text("".join(ls))
+            got = analyze(dst).sessions[0]
+            st = {r.msg_def.msg_id: r.status for r in got.results}
+            self.assertEqual(st[43], FS.SUCCESS, got.outcome_reason)
+            self.assertEqual(got.outcome, want.outcome, got.outcome_reason)
+        finally:
+            shutil.rmtree(dst, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main()

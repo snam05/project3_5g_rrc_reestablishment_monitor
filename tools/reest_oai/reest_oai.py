@@ -622,6 +622,12 @@ def hx(v: Optional[int]) -> str:
     return f"{v:04x}" if v is not None else "N/A"
 
 
+def rx_rnti(v: Optional[int]) -> str:
+    """RNTI trong regex: OAI in lúc %04x lúc %x (f1ap_du_rrc_message_transfer.c:78 "UE RNTI %x"), nên số 0 đứng
+    đầu là tùy chọn. RNTI 085a: khớp cả "085a" và "85a"."""
+    return f"0*{v:x}" if v is not None else "N/A"
+
+
 def rx_hex(v: int) -> str:
     """RNTI hex không có số 0 đầu (OAI in %x ở vài chỗ, %04x ở chỗ khác)."""
     return f"0*{v:x}"
@@ -720,12 +726,12 @@ class ProcedureSession:
 
         new = old = None
         if c.new_rnti is not None and self.anchor is not None:
-            pat = (rf'TC-RNTI {hx(c.new_rnti)}: initiating RA|Received SDU for CCCH length \d+ for UE {hx(c.new_rnti)}\b'
-                   rf'|PUSCH with TC_RNTI 0x{hx(c.new_rnti)} received correctly')
+            pat = (rf'TC-RNTI {rx_rnti(c.new_rnti)}: initiating RA|Received SDU for CCCH length \d+ for UE {rx_rnti(c.new_rnti)}\b'
+                   rf'|PUSCH with TC_RNTI 0x{rx_rnti(c.new_rnti)} received correctly')
             hits = [(tt, s) for s in dus for tt in [latest(s, pat, t - 5.0, t + TOL)] if tt is not None]
             new = max(hits)[1] if hits else None
         if c.old_rnti is not None:
-            pat = rf'(?<![0-9a-fA-F]){hx(c.old_rnti)}(?![0-9a-fA-F])'
+            pat = rf'(?<![0-9a-fA-F]){rx_rnti(c.old_rnti)}(?![0-9a-fA-F])'
             hits = [(tt, s) for s in dus for tt in [latest(s, pat, t - 60.0, t - TOL)] if tt is not None]
             old = max(hits)[1] if hits else None
         if self.ul_fail is not None:
@@ -870,7 +876,7 @@ class PacketParserFramework:
         if S.ul_fail is not None:
             hit = S.ul_fail
         else:
-            hit = S.find(DO, rf'UE ({hx(c.old_rnti)}): Detected UL Failure on PUSCH after (\d+) PUSCH DTX',
+            hit = S.find(DO, rf'UE ({rx_rnti(c.old_rnti)}): Detected UL Failure on PUSCH after (\d+) PUSCH DTX',
                          S.t_ref - UL_FAIL_LOOKBACK, S.t_ref + TOL, last=True)
         if hit is None:
             return r.skip("DU không in 'Detected UL Failure' cho C-RNTI cũ trước t_req: UE re-establish khi DU chưa "
@@ -879,10 +885,10 @@ class PacketParserFramework:
         c.mark("t_ul_fail", hit.t)
         r.details.update(rnti=hx(c.old_rnti), dtx=int(hit.g(2)), du=LOG_FILES[hit.rec.source])
         t_end = S.t_ref + TOL if S.anchor else S.t_end
-        rel = S.find(DO, rf'UE {hx(c.old_rnti)}: request release after UL failure timer expiry', hit.t, t_end)
+        rel = S.find(DO, rf'UE {rx_rnti(c.old_rnti)}: request release after UL failure timer expiry', hit.t, t_end)
         if r.opt("PROC", "DU MAC: hết timer UL failure, xin CU-CP release UE cũ", rel):
             S.context_notes.append(("DU hết timer UL failure, xin CU-CP release UE cũ (F1 UEContextReleaseRequest)", rel))
-        drop = S.find(DO, rf'UE {hx(c.old_rnti)}: no answer for release request, dropping UE', hit.t, t_end)
+        drop = S.find(DO, rf'UE {rx_rnti(c.old_rnti)}: no answer for release request, dropping UE', hit.t, t_end)
         if r.opt("PROC", "DU MAC: CU-CP không trả lời, DU tự xóa UE cũ", drop):
             S.context_notes.append(("CU-CP không trả lời yêu cầu release, DU tự xóa UE cũ", drop))
 
@@ -921,7 +927,7 @@ class PacketParserFramework:
     def msg2_rar(S: ProcedureSession, r: MessageResult):
         c = S.ctx
         t0 = S.rt(2, "RECV")
-        du = S.find(D, rf'UE {hx(c.new_rnti)}: (\S+) Generating RA-Msg2 DCI, RA RNTI 0x(\w+).*'
+        du = S.find(D, rf'UE {rx_rnti(c.new_rnti)}: (\S+) Generating RA-Msg2 DCI, RA RNTI 0x(\w+).*'
                        rf'preamble_index\(RAPID\) {c.rapid}\b', t0 - TOL, t0 + 1.0)
         r.need("SEND", "DU MAC: Generating RA-Msg2 DCI (RAR)", D, du)
 
@@ -930,9 +936,9 @@ class PacketParserFramework:
     def msg3_reest_request(S: ProcedureSession, r: MessageResult):
         c = S.ctx
         t0 = S.rt(3, "SEND")
-        du = S.find(D, rf'(\S+) PUSCH with TC_RNTI 0x{hx(c.new_rnti)} received correctly', t0 - TOL, t0 + 1.0)
+        du = S.find(D, rf'(\S+) PUSCH with TC_RNTI 0x{rx_rnti(c.new_rnti)} received correctly', t0 - TOL, t0 + 1.0)
         if du is None:
-            fail = S.find(D, rf'UE {hx(c.new_rnti)} RA failed at state (\S+) \((.*)\)', t0 - TOL, t0 + 1.0)
+            fail = S.find(D, rf'UE {rx_rnti(c.new_rnti)} RA failed at state (\S+) \((.*)\)', t0 - TOL, t0 + 1.0)
             if fail is not None:
                 return r.block(f"DU: RA hỏng ở {fail.g(1)} ({fail.g(2)})", hit=fail, ref=f"{ULSCH_C}:752")
         r.need("RECV", "DU MAC: PUSCH Msg3 với TC-RNTI nhận đúng (UE đã nhận RAR)", D, du)
@@ -941,7 +947,7 @@ class PacketParserFramework:
     def ccch_sdu_to_rlc(S: ProcedureSession, r: MessageResult):
         c = S.ctx
         t0 = S.rt(4, "RECV")
-        mac = S.find(D, rf'Received SDU for CCCH length (\d+) for UE {hx(c.new_rnti)}', t0 - TOL, t0 + 0.5)
+        mac = S.find(D, rf'Received SDU for CCCH length (\d+) for UE {rx_rnti(c.new_rnti)}', t0 - TOL, t0 + 0.5)
         r.need("SEND", "DU MAC: SDU CCCH (nr_process_mac_pdu)", D, mac)
         t1 = mac.t if mac else t0
         srb0 = S.find(D, rf'Activated srb0 for UE {c.new_rnti}\b', t1 - TOL, t1 + 0.5)
@@ -1041,7 +1047,7 @@ class PacketParserFramework:
         if du is not None:
             r.details.update(old_du=LOG_FILES[S.du_old], du_ue_id=du.xer.ie_int(41))
             r.opt("PROC", "DU cũ MAC: Remove NR rnti <cũ>",
-                  S.find(DO, rf'Remove NR rnti 0x{hx(c.old_rnti)}', du.t - TOL, du.t + 0.5))
+                  S.find(DO, rf'Remove NR rnti 0x{rx_rnti(c.old_rnti)}', du.t - TOL, du.t + 0.5))
 
     @staticmethod
     def _f1_release_complete(S: ProcedureSession, r: MessageResult, du_src, t0: float, du_ue_id: Optional[int]):
@@ -1120,7 +1126,7 @@ class PacketParserFramework:
         r.need("RECV", f"DU ({LOG_FILES[S.du_old]}): XER proc 6 UEContextReleaseCommand", DO, du)
         if du is not None:
             r.opt("PROC", "DU MAC: Remove NR rnti <cũ>",
-                  S.find(DO, rf'Remove NR rnti 0x{hx(c.old_rnti)}', du.t - TOL, du.t + 0.5))
+                  S.find(DO, rf'Remove NR rnti 0x{rx_rnti(c.old_rnti)}', du.t - TOL, du.t + 0.5))
 
     @staticmethod
     def f1_release_complete_old_ue(S: ProcedureSession, r: MessageResult):
@@ -1191,10 +1197,10 @@ class PacketParserFramework:
     def msg4_rrc_setup(S: ProcedureSession, r: MessageResult):
         c = S.ctx
         t0 = S.rt(16, "RECV")
-        du = S.find(D, rf'UE {hx(c.new_rnti)} Generate Msg4: feedback at\s+(\d+\.\s*\d+), payload (\d+) bytes', t0 - TOL, t0 + 2.0)
+        du = S.find(D, rf'UE {rx_rnti(c.new_rnti)} Generate Msg4: feedback at\s+(\d+\.\s*\d+), payload (\d+) bytes', t0 - TOL, t0 + 2.0)
         r.need("SEND", "DU MAC: Msg4 mang RRCSetup", D, du)
         ts = du.t if du else t0
-        ack = S.find(D, rf'UE {hx(c.new_rnti)}: Received Ack of Msg4\. CBRA procedure succeeded', ts - TOL, ts + 2.0)
+        ack = S.find(D, rf'UE {rx_rnti(c.new_rnti)}: Received Ack of Msg4\. CBRA procedure succeeded', ts - TOL, ts + 2.0)
         r.need("PROC", "DU MAC: Received Ack of Msg4 (HARQ ACK của UE)", D, ack)
 
     @staticmethod
@@ -1300,7 +1306,7 @@ class PacketParserFramework:
     def du_mac_reestablishment(S: ProcedureSession, r: MessageResult):
         c = S.ctx
         t0 = S.rt(25, "RECV")
-        bad = S.find(D, rf"couldn't find UE with RNTI {hx(c.new_rnti)}", t0 - TOL, t0 + 0.5)
+        bad = S.find(D, rf"couldn't find UE with RNTI {rx_rnti(c.new_rnti)}", t0 - TOL, t0 + 0.5)
         if bad is not None:
             return r.block("DU không tìm thấy UE mới, bỏ DL RRC Message Transfer", hit=bad, ref=f"{MAC_DL}:1141")
         gone = S.find(D, r'old gNB-DU UE F1AP ID (\w+) has no matching UE-associated F1-connection', t0 - TOL, t0 + 0.5)
@@ -1312,7 +1318,7 @@ class PacketParserFramework:
         pend = S.find(D, r'reestablishment while other reestablishment still pending', t0 - TOL, t0 + 0.5)
         if pend is not None:
             r.warn("re-establishment chồng lên lần trước còn treo", pend, ref=f"{MAC_DL}:1211")
-        rm = S.find(D, rf'Remove NR rnti 0x{hx(c.old_rnti)}', t0 - TOL, t0 + 0.5)
+        rm = S.find(D, rf'Remove NR rnti 0x{rx_rnti(c.old_rnti)}', t0 - TOL, t0 + 0.5)
         r.need("RECV", "DU MAC: Remove NR rnti <cũ> (process_reestablishment)", D, rm)
 
     @staticmethod
@@ -1321,7 +1327,7 @@ class PacketParserFramework:
         nên process_reestablishment chỉ ghi log. DU mới giữ RLC tạo từ Msg3; tunnel F1-U tạo khi có UEContextSetup."""
         c = S.ctx
         t0 = S.rt(25, "RECV")
-        bad = S.find(D, rf"couldn't find UE with RNTI {hx(c.new_rnti)}", t0 - TOL, t0 + 0.5)
+        bad = S.find(D, rf"couldn't find UE with RNTI {rx_rnti(c.new_rnti)}", t0 - TOL, t0 + 0.5)
         if bad is not None:
             return r.block("DU không tìm thấy UE mới, bỏ DL RRC Message Transfer", hit=bad, ref=f"{MAC_DL}:1141")
         gone = S.find(D, r'old gNB-DU UE F1AP ID (\w+) has no matching UE-associated F1-connection', t0 - TOL, t0 + 0.5)
@@ -1365,10 +1371,10 @@ class PacketParserFramework:
         c = S.ctx
         t0 = S.rt(25, "RECV")
         # OAI in "feedback at %4d.%2d" (gNB_scheduler_RA.c:2196): slot < 10 có khoảng trắng đệm, ví dụ "618. 7"
-        du = S.find(D, rf'UE {hx(c.new_rnti)} Generate Msg4: feedback at\s+(\d+\.\s*\d+), payload (\d+) bytes', t0 - TOL, t0 + 2.0)
+        du = S.find(D, rf'UE {rx_rnti(c.new_rnti)} Generate Msg4: feedback at\s+(\d+\.\s*\d+), payload (\d+) bytes', t0 - TOL, t0 + 2.0)
         r.need("SEND", "DU MAC: Generate Msg4 (contention resolution + RRCReestablishment)", D, du)
         ts = du.t if du else t0
-        ack = S.find(D, rf'UE {hx(c.new_rnti)}: Received Ack of Msg4\. CBRA procedure succeeded', ts - TOL, ts + 2.0)
+        ack = S.find(D, rf'UE {rx_rnti(c.new_rnti)}: Received Ack of Msg4\. CBRA procedure succeeded', ts - TOL, ts + 2.0)
         r.need("PROC", "DU MAC: Received Ack of Msg4 (HARQ ACK của UE)", D, ack)
         if du is not None:
             r.details["payload_bytes"] = int(du.g(2))
@@ -1378,14 +1384,14 @@ class PacketParserFramework:
     def ra_crnti_mac_ce(S: ProcedureSession, r: MessageResult):
         c = S.ctx
         t0 = S.rt(30, "PROC") or S.rt(30)
-        ce = S.find(D, rf'Received a MAC CE for C-RNTI with {hx(c.new_rnti)}', t0 - TOL, t0 + 2.0)
+        ce = S.find(D, rf'Received a MAC CE for C-RNTI with {rx_rnti(c.new_rnti)}', t0 - TOL, t0 + 2.0)
         if ce is None:
             return r.skip("UE không chạy RA với MAC CE C-RNTI (đã có grant UL)")
         r.need("RECV", "DU MAC: Received a MAC CE for C-RNTI (Msg3 của RA xin grant UL)", D, ce)
-        bad = S.find(D, rf'No UE found with C-RNTI {hx(c.new_rnti)}', ce.t - TOL, ce.t + 0.5)
+        bad = S.find(D, rf'No UE found with C-RNTI {rx_rnti(c.new_rnti)}', ce.t - TOL, ce.t + 0.5)
         if bad is not None:
             return r.block("DU không tìm thấy UE theo C-RNTI", hit=bad, ref=f"{ULSCH_C}:912")
-        done = S.find(D, rf'RA with C-RNTI {hx(c.new_rnti)} complete', ce.t - TOL, ce.t + 0.5)
+        done = S.find(D, rf'RA with C-RNTI {rx_rnti(c.new_rnti)} complete', ce.t - TOL, ce.t + 0.5)
         r.need("SEND", "DU MAC: RA with C-RNTI complete (cấp grant UL cho C-RNTI)", D, done)
 
     @staticmethod
@@ -1399,7 +1405,7 @@ class PacketParserFramework:
         du = S.find(D, r'DU Task Received F1AP_UL_RRC_MESSAGE', t0 - TOL, t0 + 0.5)
         r.need("SEND", "DU F1AP: DU Task Received F1AP_UL_RRC_MESSAGE", D, du)
         ts = du.t if du else t0
-        size = S.find(D, rf'size (\d+) UE RNTI {hx(c.new_rnti)} in SRB (\d+)', ts - TOL, ts + 0.5)
+        size = S.find(D, rf'size (\d+) UE RNTI {rx_rnti(c.new_rnti)} in SRB (\d+)', ts - TOL, ts + 0.5)
         r.opt("SEND", "DU F1AP: size/RNTI/SRB", size)
         t1 = S.until_next(D, r'DU Task Received F1AP_UL_RRC_MESSAGE', ts, 1.0)
         cu_t1 = t1
@@ -1470,20 +1476,20 @@ class PacketParserFramework:
     def du_build_cellgroup(S: ProcedureSession, r: MessageResult):
         c = S.ctx
         t0 = S.rt(35, "RECV")
-        only = S.find(D, rf'UE {hx(c.new_rnti)}: re-establishment with only one LCID', t0 - TOL, t0 + 0.5)
+        only = S.find(D, rf'UE {rx_rnti(c.new_rnti)}: re-establishment with only one LCID', t0 - TOL, t0 + 0.5)
         if only is not None:
             return r.block("DU bỏ UE Context Modification Request (chỉ một LCID), không có Response",
                            hit=only, ref=f"{MAC_DL}:894")
-        inc = S.find(D, rf'UE {hx(c.new_rnti)}: include CellGroupConfig in DU to CU transfer IE \(query (\d)\)',
+        inc = S.find(D, rf'UE {rx_rnti(c.new_rnti)}: include CellGroupConfig in DU to CU transfer IE \(query (\d)\)',
                      t0 - TOL, t0 + 0.5)
         r.need("SEND", "DU MAC: include CellGroupConfig (query 1)", D, inc)
-        det = S.find(D, rf'UE {hx(c.new_rnti)}: Re-establishment detected, setting reestablishRLC flags', t0 - TOL, t0 + 0.5)
+        det = S.find(D, rf'UE {rx_rnti(c.new_rnti)}: Re-establishment detected, setting reestablishRLC flags', t0 - TOL, t0 + 0.5)
         race = S.find(D, r'possible double reestablishment race', t0 - TOL, t0 + 0.5)
         if race is not None:
             r.warn("DU bỏ cập nhật reestablishRLC (double reestablishment race)", race, ref=f"{MAC_DL}:696")
         else:
             r.need("RECV", "DU MAC: Re-establishment detected, setting reestablishRLC flags", D, det)
-        bearers = S.find(D, rf'UE {hx(c.new_rnti)}: CellGroupConfig has (\d+) bearers', t0 - TOL, t0 + 0.5)
+        bearers = S.find(D, rf'UE {rx_rnti(c.new_rnti)}: CellGroupConfig has (\d+) bearers', t0 - TOL, t0 + 0.5)
         if r.opt("PROC", "DU MAC: CellGroupConfig has N bearers", bearers):
             r.details["bearers"] = int(bearers.g(1))
 
@@ -1550,9 +1556,9 @@ class PacketParserFramework:
         tun = S.find(D, r'Create tunnel TEID incoming (0x[0-9a-f]+) outgoing (0x[0-9a-f]+) to remote IPv4 ([\d.]+)',
                      t0 - TOL, t0 + 0.5)
         r.opt("PROC", "DU GTP-U: tạo tunnel F1-U tới CU-UP", tun)
-        det = S.find(D, rf'UE {hx(c.new_rnti)}: Re-establishment detected, setting reestablishRLC flags', t0 - TOL, t0 + 0.5)
+        det = S.find(D, rf'UE {rx_rnti(c.new_rnti)}: Re-establishment detected, setting reestablishRLC flags', t0 - TOL, t0 + 0.5)
         r.need("PROC", "DU MAC: Re-establishment detected, setting reestablishRLC flags", D, det)
-        bearers = S.find(D, rf'UE {hx(c.new_rnti)}: CellGroupConfig has (\d+) bearers', t0 - TOL, t0 + 0.5)
+        bearers = S.find(D, rf'UE {rx_rnti(c.new_rnti)}: CellGroupConfig has (\d+) bearers', t0 - TOL, t0 + 0.5)
         if r.opt("PROC", "DU MAC: CellGroupConfig has N bearers", bearers):
             r.details["bearers"] = int(bearers.g(1))
 
@@ -1646,7 +1652,10 @@ class PacketParserFramework:
         x["up_send"] = send.t if send else None
         r.need("SEND", "CU-UP E1AP: e1apCUUP_send_BEARER_CONTEXT_MODIFICATION_RESPONSE", P, send)
         ts = send.t if send else t0
-        t1 = S.until_next(P, r'e1apCUUP_send_BEARER_CONTEXT_MODIFICATION_RESPONSE', ts, 1.0)
+        # Không chặn ở lần gửi Response kế tiếp của CU-UP: hai Request liền nhau thì CU-UP gửi hai Response cách
+        # nhau vài µs, trước khi CU-CP decode bản đầu (lab 20261204T094230Z-sc-crossfade). SCTP giữ thứ tự nên
+        # bản decode đầu tiên sau lần trao đổi trước (lo) là của Response này.
+        t1 = ts + 1.0
         dec = S.find_xer(C, lo("dec", ts - TOL), t1, root="E1AP-PDU", proc=9, kind="successfulOutcome", direction="DEC")
         x["dec"] = dec.t if dec else None
         if dec is not None:
@@ -1654,7 +1663,7 @@ class PacketParserFramework:
             r.details["cucp_ue_e1ap_id"] = dec.xer.ie_int(2)
         else:
             r.need("RECV", "CU-CP: E1AP_BEARER_CONTEXT_MODIFICATION_RESP tới RRC (không có XER)", C,
-                   S.find(C, r'RRC GNB Task Received E1AP_BEARER_CONTEXT_MODIFICATION_RESP', ts - TOL, t1))
+                   S.find(C, r'RRC GNB Task Received E1AP_BEARER_CONTEXT_MODIFICATION_RESP', lo("dec", ts - TOL), t1))
         tr = dec.t if dec else ts
         rrc = S.find(C, rf'Received E1AP Bearer Context Modification Response for UE CU-CP ID {c.cu_ue_id}\b',
                      lo("rrc", tr - TOL), tr + 0.5)
@@ -1804,7 +1813,7 @@ class PacketParserFramework:
         still = S.find(D, r'reconfigCellGroup still present, did we miss ACK for RRCReconfiguration', t0 - TOL, t0 + 0.5)
         if still is not None:
             r.warn("DU còn reconfigCellGroup (thiếu ACK RRCReconfiguration?)", still, ref=f"{MAC_DL}:936")
-        lcids = S.find_all(D, rf'UE {hx(c.new_rnti)}: Re-establishing RLC for LCID (\d+)', t0 - TOL, t0 + 0.5)
+        lcids = S.find_all(D, rf'UE {rx_rnti(c.new_rnti)}: Re-establishing RLC for LCID (\d+)', t0 - TOL, t0 + 0.5)
         r.need("RECV", "DU RLC: Re-establishing RLC for LCID n", D, lcids[0] if lcids else None)
         for extra in lcids[1:]:
             r.opt("RECV", "DU RLC: Re-establishing RLC for LCID", extra)
@@ -1894,7 +1903,7 @@ M = MessageDefinition
 # thể in ở nhiều hàm, ví dụ "could not find UE context ..." ở rrc_gNB_decode_dcch và rrc_CU_process_ue_context_*):
 #   STOP: gNB dừng thủ tục ở nhánh này -> bản tin BLOCKED, chỉ ra dòng lỗi (kể cả khi handler thấy dòng khác)
 #   WARN: gNB cảnh báo rồi đi tiếp -> bản tin WARN
-# {new}/{old}: RNTI mới/cũ (hex 4 chữ số); {new_dec}/{old_dec}: cùng giá trị ở dạng thập phân (UE ID của RLC/MAC).
+# {new}/{old}: RNTI mới/cũ (mẫu hex, số 0 đầu tùy chọn: rx_rnti); {new_dec}/{old_dec}: cùng giá trị ở dạng thập phân (UE ID của RLC/MAC).
 ERR_AFTER = 0.05   # dòng lỗi in trong cùng lần xử lý, ngay sau bằng chứng cuối
 ERR_WAIT = 0.5
 # bản tin thiếu bằng chứng: dòng lỗi có thể đến sau cả chuỗi thử lại của gNB (lab 20261203T172335Z: 3 lần NACK Msg4,
@@ -2030,7 +2039,7 @@ def check_gnb_errors(S: "ProcedureSession", res: MessageResult):
     if res.status == FlowStatus.BLOCKED and any(e.label == "nhánh lỗi" for e in res.evidence):
         return
     c = S.ctx
-    ids = {"new": hx(c.new_rnti), "old": hx(c.old_rnti), "new_dec": str(c.new_rnti), "old_dec": str(c.old_rnti)}
+    ids = {"new": rx_rnti(c.new_rnti), "old": rx_rnti(c.old_rnti), "new_dec": str(c.new_rnti), "old_dec": str(c.old_rnti)}
     prev = None
     for r in reversed(S.results[:-1]):
         monos = [e.rec.mono for e in r.evidence if e.rec.mono is not None]
