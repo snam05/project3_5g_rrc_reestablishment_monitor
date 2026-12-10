@@ -33,6 +33,12 @@ TELNET = ("127.0.0.1", 9090)
 WALL_TIMEOUT_S = 60
 
 
+def wall_limit(virtual_s):
+    """Giới hạn đồng hồ máy cho một đoạn virtual_s giây ảo: rfsim chậm hơn thời gian thực (wall/ảo khoảng 4,5 khi fade
+    hai chiều), nên 60 s cố định cắt mất fade dài hơn khoảng 12 s ảo. Quá giới hạn này mới coi là rfsim đứng."""
+    return WALL_TIMEOUT_S + 10 * virtual_s
+
+
 def model_names(model):
     # rfsimu_channel_enB0: tên cũ khi UE là client (trước khi lab có 2 DU)
     return (f"rfsimu_channel_ue{model}",) + (("rfsimu_channel_enB0",) if model == 0 else ())
@@ -104,7 +110,7 @@ def ramp(conn, moves, seconds):
                 cur[m] = v
         if frac >= 1.0:
             break
-        if time.monotonic() - wall0 > WALL_TIMEOUT_S:
+        if time.monotonic() - wall0 > wall_limit(seconds):
             raise TimeoutError("RFsimulator không chạy tới thời điểm ảo mong muốn")
         time.sleep(0.02)
     for m, _, b in moves:
@@ -172,7 +178,7 @@ def main():
             ts_target = ts_start + round(args.seconds * rate)
             ts = ts_start
             while ts < ts_target:
-                if time.monotonic() - wall_start > WALL_TIMEOUT_S:
+                if time.monotonic() - wall_start > wall_limit(args.seconds + max(args.ramp, 0)):
                     raise TimeoutError("RFsimulator không chạy tới thời điểm ảo mong muốn")
                 time.sleep(0.02)
                 ts, _ = virtual_time(conn)

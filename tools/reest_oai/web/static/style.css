@@ -188,9 +188,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .skip-note { margin: 0 0 10px; padding: 8px 14px; border-left: 3px solid var(--skip); border-radius: 0 6px 6px 0; background: var(--card); font-size: var(--t-md); max-width: 90ch; }
 .skip-note p { margin: 2px 0; }
 
-/* sơ đồ bản tin 680–1180 px (app.js vẽ theo bề rộng khung), cột bằng chứng 320–520 px */
-.work { display: grid; grid-template-columns: minmax(680px, 1182px) minmax(320px, 520px); gap: 16px; align-items: start; }
-.ladder { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; max-height: 70vh; overflow: auto; }
+/* sơ đồ bản tin 860–1180 px khi cột bằng chứng (320–520 px) ở bên: hẹp hơn thì nhãn đầu cột và giờ ở lề chạm lifeline;
+   cột bằng chứng xuống dưới thì sơ đồ rộng hết khung (app.js vẽ theo bề rộng khung) */
+.work { display: grid; grid-template-columns: minmax(860px, 1182px) minmax(320px, 520px); gap: 16px; align-items: start; }
+/* scrollbar-gutter: chừa chỗ thanh cuộn dọc sẵn, bề rộng khung không đổi khi nội dung dài ra (app.js đo trước khi vẽ). */
+.ladder { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; max-height: 70vh; overflow: auto; scrollbar-gutter: stable; }
 .ladder svg { display: block; font-family: var(--ui); }
 .ladder-head { position: sticky; top: 0; z-index: 2; background: var(--card); border-bottom: 1px solid var(--rule-2); }
 .ladder .grp rect { fill: var(--panel); stroke: var(--rule); stroke-width: 1; }
@@ -277,7 +279,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   body { grid-template-columns: 236px minmax(0, 1fr); }
   .main { padding: 20px 20px 40px; }
 }
-@media (max-width: 1300px) {   /* 236 cột run + 40 lề + 680 + 16 + 320: hẹp hơn thì cột bằng chứng xuống dưới */
+@media (max-width: 1530px) {   /* 258 cột run + 60 lề + 860 + 16 + 320 + 15 thanh cuộn: hẹp hơn thì cột bằng chứng xuống dưới */
   .work { grid-template-columns: minmax(0, 1fr); }
   .inspector { position: static; max-height: none; }
 }
