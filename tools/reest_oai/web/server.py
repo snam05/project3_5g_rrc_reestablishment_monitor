@@ -109,8 +109,10 @@ def run_kind(kinds: dict, label: str, p: dict):
 
 
 def fade_dir(label: str, p: dict):
-    """Chiều fade của run: "both", "dl", "ul" hoặc None (không fade). Run trước 4/12 không có fade_ul: chỉ đường xuống."""
-    if label in NO_FADE:
+    """Chiều fade của run: "both", "dl", "ul" hoặc None (không fade). Run trước 4/12 không có fade_ul: chỉ đường xuống.
+
+    Không có params.txt (baseline, thư mục không do rlf/scenario/fault tạo): None. Mọi run gây sự cố đều có params.txt."""
+    if not p or label in NO_FADE:
         return None
     if label in UL_ONLY:
         return "ul"

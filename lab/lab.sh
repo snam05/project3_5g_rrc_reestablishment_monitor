@@ -72,25 +72,32 @@ catalog_help() { # nhóm: mỗi tên một khối "tên  tiêu đề / cách gâ
 
 # Fade đường xuống (model của DU ở UE) và, khi FADE_UL=1 (mặc định), đường lên (model 0 ở DU đó) cùng lúc. Hai bản
 # fade.py tự đếm thời gian ảo của rfsim nên cùng hết; lệch lúc bắt đầu là độ trễ docker exec (cỡ 0,1 s đồng hồ máy).
+# Không ngắt fade.py giữa chừng (CLAUDE.md mục 7): mọi client fade.py chạy qua dcs (session riêng, Ctrl-C không tới);
+# fade_now và switch_cov chạy trong subshell bỏ qua INT, HUP nên chờ đủ mọi client và gộp log đường lên; trap INT của
+# lab.sh chạy khi subshell xong (xem run_cleanup).
 FADE_UL="${FADE_UL:-1}"
 need_ul_switch() { # tên kịch bản: dừng trước khi động vào lab nếu kịch bản đổi vùng phủ mà FADE_UL=0
   [ "$FADE_UL" = 1 ] || die "$1 đổi vùng phủ sang DU kia, cần FADE_UL=1: với FADE_UL=0 đường lên của DU mới vẫn đỗ ở" \
     "$LOSS_DB dB nên DU mới không nghe được UE"
 }
 fade_now() { # out, du, model, giây, [tham số thêm cho fade.py]: chờ xong; out = log (đường lên thêm tiền tố "UL")
-  local out=$1 du=$2 model=$3 sec=$4 rc=0 ul_pid=""
+  local out=$1 du=$2 model=$3 sec=$4
   shift 4
-  if [ "$FADE_UL" = 1 ]; then
-    dc exec -T "$du" python3 - "$sec" --model 0 "$@" < "$lab_dir/fade.py" > "$out.ul" 2>&1 &
-    ul_pid=$!
-  fi
-  dc exec -T oai-nr-ue python3 - "$sec" --model "$model" "$@" < "$lab_dir/fade.py" > "$out" 2>&1 || rc=$?
-  if [ -n "$ul_pid" ]; then
-    wait "$ul_pid" || rc=$?
-    sed "s/^/UL $du: /" "$out.ul" >> "$out"
-    rm -f "$out.ul"
-  fi
-  return "$rc"
+  (
+    trap '' INT HUP
+    rc=0 ul_pid=""
+    if [ "$FADE_UL" = 1 ]; then
+      dcs exec -T "$du" python3 - "$sec" --model 0 "$@" < "$lab_dir/fade.py" > "$out.ul" 2>&1 &
+      ul_pid=$!
+    fi
+    dcs exec -T oai-nr-ue python3 - "$sec" --model "$model" "$@" < "$lab_dir/fade.py" > "$out" 2>&1 || rc=$?
+    if [ -n "$ul_pid" ]; then
+      wait "$ul_pid" || rc=$?
+      sed "s/^/UL $du: /" "$out.ul" >> "$out"
+      rm -f "$out.ul"
+    fi
+    exit "$rc"
+  )
 }
 
 # UE sang vùng phủ của DU kia: đường xuống đổi vai hai model ở UE (fade.py --switch); FADE_UL=1 thì đường lên ở DU cũ
@@ -98,31 +105,40 @@ fade_now() { # out, du, model, giây, [tham số thêm cho fade.py]: chờ xong;
 # LOSS_DB từ lúc up (compose.split.yaml), DU mới không nghe được UE: các kịch bản đổi vùng phủ cần FADE_UL=1
 # (need_ul_switch).
 switch_cov() { # out, du, other, [tham số thêm cho fade.py, ví dụ --ramp 2]
-  local out=$1 du=$2 other=$3 rc=0 p1="" p2=""
+  local out=$1 du=$2 other=$3
   shift 3
-  if [ "$FADE_UL" = 1 ]; then
-    dc exec -T "$du" python3 - --set "$LOSS_DB" --model 0 "$@" < "$lab_dir/fade.py" > "$out.ul1" 2>&1 &
-    p1=$!
-    dc exec -T "$other" python3 - --set "$NOMINAL_DB" --model 0 "$@" < "$lab_dir/fade.py" > "$out.ul2" 2>&1 &
-    p2=$!
-  fi
-  dc exec -T oai-nr-ue python3 - --switch "$(du_model "$du")" "$(du_model "$other")" "$@" < "$lab_dir/fade.py" \
-    > "$out" 2>&1 || rc=$?
-  if [ -n "$p1" ]; then
-    wait "$p1" || rc=$?
-    wait "$p2" || rc=$?
-    { sed "s/^/UL $du: /" "$out.ul1"; sed "s/^/UL $other: /" "$out.ul2"; } >> "$out"
-    rm -f "$out.ul1" "$out.ul2"
-  fi
-  return "$rc"
+  ( # như fade_now: subshell bỏ qua INT, HUP
+    trap '' INT HUP
+    rc=0 p1="" p2=""
+    if [ "$FADE_UL" = 1 ]; then
+      dcs exec -T "$du" python3 - --set "$LOSS_DB" --model 0 "$@" < "$lab_dir/fade.py" > "$out.ul1" 2>&1 &
+      p1=$!
+      dcs exec -T "$other" python3 - --set "$NOMINAL_DB" --model 0 "$@" < "$lab_dir/fade.py" > "$out.ul2" 2>&1 &
+      p2=$!
+    fi
+    dcs exec -T oai-nr-ue python3 - --switch "$(du_model "$du")" "$(du_model "$other")" "$@" < "$lab_dir/fade.py" \
+      > "$out" 2>&1 || rc=$?
+    if [ -n "$p1" ]; then
+      wait "$p1" || rc=$?
+      wait "$p2" || rc=$?
+      { sed "s/^/UL $du: /" "$out.ul1"; sed "s/^/UL $other: /" "$out.ul2"; } >> "$out"
+      rm -f "$out.ul1" "$out.ul2"
+    fi
+    exit "$rc"
+  )
 }
 
 # File OAI nạp trước, compose.split.yaml nạp sau để ghi đè. --project-directory giữ cho các đường dẫn
 # tương đối trong file OAI (../../conf_files/...) được hiểu từ thư mục 5g_rfsimulator_e1.
+# dc_setsid khác rỗng (dcs, run_cleanup): client chạy trong session riêng (setsid), Ctrl-C và đóng terminal không tới
+# nó. Shell bỏ qua SIGINT (trap '') thì chưa đủ: Docker Compose (Go) tự bắt lại SIGINT và thoát 130.
+dc_setsid=""
 dc() {
-  docker compose --project-directory "$compose_dir" --env-file "$versions_env" \
+  set -- docker compose --project-directory "$compose_dir" --env-file "$versions_env" \
     -f "$compose_dir/docker-compose.yaml" -f "$overlay" "$@"
+  if [ -n "$dc_setsid" ]; then setsid -w "$@"; else "$@"; fi
 }
+dcs() { local dc_setsid=1; dc "$@"; }
 
 need_checkout() {
   [ -f "$compose_dir/docker-compose.yaml" ] || die "chưa có checkout OAI, chạy: $0 setup"
@@ -364,14 +380,16 @@ capture_end() { # dir
   capture_tmp=""
   stop_ping
   until_iso="$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)"
-  echo "until=$until_iso stop=$reason last_check=${st// /,}" >> "$dir/params.txt"
-  capture_open=""
   case "$reason" in
     final) echo "mọi phiên đã có kết luận, đã chờ thêm ${capture_post}s" ;;
     no_reestab) echo "không xảy ra re-establishment trong ${capture_idle}s sau khi gây sự cố" ;;
     max) echo "quá ${capture_max}s: phiên chưa có kết luận sẽ là \"Chưa đủ log\"" ;;
   esac
   collect_run "$dir" "$since_iso" "$until_iso"
+  # until= ghi sau cùng, khi log đã chép đủ: tới lúc đó web coi run là đang thu, và dừng giữa lúc chép log thì
+  # run_cleanup chép lại rồi ghi stop=aborted.
+  echo "until=$until_iso stop=$reason last_check=${st// /,}" >> "$dir/params.txt"
+  capture_open=""
 }
 
 # Chạy lệnh telnet trong container (127.0.0.1:9090 của chính container đó).
@@ -413,8 +431,9 @@ wait_ue_reestab_start() { # started, timeout(s)
 # (trigger, since, capture_*, target_du, old_rnti, fire_when, fire, until, stop...).
 # Mọi thứ run_cleanup cần (PID nền, thư mục tạm, lượt đang thu) là biến toàn cục, không local: lệnh lỗi dưới set -e
 # làm bash gỡ hết hàm đang chạy rồi mới chạy trap EXIT, biến local của cmd_* đã mất. Mỗi biến được xóa ngay khi việc
-# của nó đã xong.
-ping_pid="" fire_pid="" fade_pid="" fade_ul_pid="" unpause_pid="" capture_tmp="" capture_open="" capture_since=""
+# của nó đã xong. fade_bg: fade chạy nền trong lúc lệnh chính làm việc khác (scenario fallback, du-lost; fault msg4-fb).
+ping_pid="" fire_pid="" fade_pid="" fade_ul_pid="" fade_bg="" unpause_pid="" capture_tmp="" capture_open=""
+capture_since=""
 run_begin() { # nhãn thư mục, kind, name, [key=value của lệnh]; đặt du, model, other, dir của lệnh gọi
   local label=$1 kind=$2 rname=$3
   shift 3
@@ -424,6 +443,9 @@ run_begin() { # nhãn thư mục, kind, name, [key=value của lệnh]; đặt d
   other=oai-du; [ "$du" = oai-du ] && other=oai-du2
   run_name=$rname
   dir="$(new_run_dir "$label")"
+  # fd 5, 6: stdout, stderr gốc. Trap có thể chạy giữa lúc một hàm đang chuyển stdout/stderr vào file (log, fade.txt);
+  # run_cleanup lấy lại hai fd này trước khi in hay chép log.
+  exec 5>&1 6>&2
   trap run_cleanup EXIT
   # Tín hiệu đi qua exit để run_cleanup thấy mã khác 0 (ghi rc= vào params.txt). Không có trap riêng thì SIGHUP (đóng
   # terminal) vẫn chạy trap EXIT nhưng $? là mã của lệnh vừa xong (thường 0). Trap INT còn làm một lần Ctrl-C đủ dừng
@@ -439,41 +461,60 @@ run_begin() { # nhãn thư mục, kind, name, [key=value của lệnh]; đặt d
   capture_begin "$dir"
 }
 
-# Khi lệnh kết thúc (bình thường, die hay Ctrl-C): dọn tiến trình nền còn sót của lượt chạy; lab.sh không bao giờ
-# thoát khi CU-UP còn pause (e1-pause); lượt dừng giữa lúc thu vẫn được chép log và ghi until= stop=aborted.
-# fade.py không bị ngắt giữa lúc nói với telnet (CLAUDE.md mục 7): fade.py chạy nền của scenario (bg_fade) chạy hết;
-# fade.py của fault đang chờ tín hiệu thì đóng FIFO để nó thấy stdin đóng và tự thoát, đã nhận tín hiệu thì chờ nó xong.
-# Mỗi lệnh nằm trong if hoặc có || true: trap chạy dưới set -e, một kill thất bại (tiến trình đã được thu dọn) không
-# được làm dừng phần dọn dẹp còn lại.
+# Khi lệnh kết thúc (bình thường, die hay Ctrl-C): dọn tiến trình nền còn sót của lượt chạy; lab.sh không bỏ bộ hẹn
+# giờ unpause khi CU-UP còn pause (e1-pause); lượt dừng giữa lúc thu vẫn được chép log (như collect_run) và ghi
+# until= stop=aborted.
+# fade.py không bị ngắt giữa lúc nói với telnet (CLAUDE.md mục 7): client của nó chạy trong session riêng (dcs), Ctrl-C
+# không tới. Fade chạy foreground (rlf, phần lớn scenario): bash chỉ chạy trap sau khi lệnh foreground xong, tức là
+# Ctrl-C có tác dụng khi fade xong. Fade chạy nền (fade_bg, fade_armed của fault) đã nhận tín hiệu: chờ nó xong (tối
+# đa 30 s mỗi tiến trình); fade.py của fault còn chờ tín hiệu: đóng FIFO để nó thấy stdin đóng và tự thoát, không fade.
+# Phần dọn chạy với set +e (một lệnh lỗi, kể cả ghi ra terminal đã đóng hay pipe đã đứt, không được dừng phần còn
+# lại), bỏ qua INT HUP TERM PIPE, ghi ra stdout/stderr gốc (fd 5, 6 của run_begin, không phải file mà hàm bị ngắt đang
+# ghi), và mọi lệnh dc từ đây chạy trong session riêng: Ctrl-C lần nữa không cắt ngang.
+# Hành vi với docker thật (session riêng, EOF tới fade.py trong container): cần xác minh trên lab.
 run_cleanup() {
-  local rc=$? p t until_iso
-  # Tín hiệu thứ hai (Ctrl-C lần nữa, đóng terminal) không được cắt ngang phần dọn dẹp.
-  trap '' INT HUP TERM
-  # Unpause trước mọi việc khác, rồi mới bỏ tiến trình unpause hẹn giờ (nó bỏ qua SIGINT, sẽ unpause muộn). Kết thúc
-  # bình thường thì CU-UP đã được unpause, lệnh này chỉ báo lỗi (bỏ qua).
+  local rc=$? p t up="" until_iso
+  set +e
+  trap '' INT HUP TERM PIPE
+  exec 1>&5 2>&6
+  dc_setsid=1
+  # Unpause trước mọi việc khác; chỉ bỏ bộ hẹn giờ unpause khi đã thấy oai-cuup chạy lại. Kết thúc bình thường thì
+  # CU-UP đã được unpause, lệnh unpause chỉ báo lỗi (bỏ qua).
   if [ "${run_name:-}" = e1-pause ]; then
-    dc unpause oai-cuup > /dev/null 2>&1 || true
-    if [ -n "${unpause_pid:-}" ]; then kill "$unpause_pid" 2> /dev/null || true; fi
+    for t in 1 2 3; do
+      dc unpause oai-cuup > /dev/null 2>&1
+      up="$(dc ps -q --status running oai-cuup 2> /dev/null)"
+      [ -z "$up" ] || break
+      sleep 1
+    done
+    if [ -z "$up" ]; then
+      echo "cảnh báo: chưa thấy oai-cuup chạy lại sau unpause; kiểm: $0 compose ps oai-cuup" >&2
+    elif [ -n "${unpause_pid:-}" ]; then
+      kill "$unpause_pid" 2> /dev/null
+    fi
   fi
   if [ -n "${fire_pid:-}" ]; then fire_stop; fi
   exec 7>&- 8>&-
-  for p in "${fade_pid:-}" "${fade_ul_pid:-}"; do
-    [ -n "$p" ] || continue
-    kill -0 "$p" 2> /dev/null && echo "chờ fade.py chạy xong (PID $p)" >&2
+  for p in ${fade_pid:-} ${fade_ul_pid:-} ${fade_bg:-}; do
+    if kill -0 "$p" 2> /dev/null; then echo "chờ fade.py chạy xong (PID $p)" >&2; fi
     for t in $(seq 60); do
       kill -0 "$p" 2> /dev/null || break
       sleep 0.5
     done
   done
   # Không xét client docker trên host còn sống: Ctrl-C giết client nhưng ping trong container UE vẫn chạy (tới -w).
-  if [ -n "${ping_pid:-}" ]; then stop_ping || true; fi
+  if [ -n "${ping_pid:-}" ]; then stop_ping; fi
   if [ -n "${capture_tmp:-}" ]; then rm -rf "$capture_tmp"; fi
   if [ -n "${capture_open:-}" ]; then
     rm -f "$capture_open/.fire" "$capture_open/.fire-ul"
+    if [ -f "$capture_open/fade-ul.txt" ]; then # fire_done chưa chạy: gộp log fade đường lên như nó
+      sed "s/^/UL: /" "$capture_open/fade-ul.txt" >> "$capture_open/fade.txt"
+      rm -f "$capture_open/fade-ul.txt"
+    fi
     until_iso="$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)"
     echo "dừng giữa chừng (mã $rc): chép log tới lúc dừng vào $capture_open" >&2
-    snapshot_logs "$capture_open" "$capture_since" "$until_iso" || true
-    echo "until=$until_iso stop=aborted rc=$rc" >> "$capture_open/params.txt" || true
+    collect_run "$capture_open" "$capture_since" "$until_iso"
+    echo "until=$until_iso stop=aborted rc=$rc" >> "$capture_open/params.txt"
   fi
   true
 }
@@ -481,16 +522,17 @@ run_cleanup() {
 is_number() { [[ $1 =~ ^[0-9]+([.][0-9]+)?$ ]]; }
 num_cmp() { awk -v a="$1" -v b="$3" "BEGIN { exit !(a $2 b) }"; } # a, toán tử (< <= > >=), b; số thực
 
-# Giới hạn độ dài fade của rlf, giây ảo (giữ + 2 lần ramp): wall/ảo khoảng 4,5 khi fade hai chiều, 15 s ảo mất khoảng
-# 70 s thật, vẫn trong CAPTURE_MAX mặc định (90 s tính từ mốc gây sự cố, fade chạy trong khoảng đó).
-RLF_MAX_S=15
+# Giới hạn độ dài fade của rlf, giây ảo (giữ + 2 lần ramp), tính từ CAPTURE_MAX: fade chạy trong khoảng thu (tính từ
+# mốc gây sự cố), sau fade còn chừa 20 s cho re-establishment và CAPTURE_POST. wall/ảo lấy 4,5 (đo với fade 2 s hai
+# chiều); với fade dài hơn: cần xác minh. CAPTURE_MAX=90 (mặc định): 15 s ảo.
+rlf_max_s="$(awk -v m="$capture_max" 'BEGIN { v = int((m - 20) / 4.5); print (v > 0 ? v : 0) }')"
 
 cmd_rlf() {
   need_checkout
   local seconds=2.0 dir fade_rc=0 trigger_epoch trigger_iso since_iso until_iso du model other
   local loss_db=$LOSS_DB ramp_s=0 extra
-  # Số giây là tham số đầu nếu không bắt đầu bằng "--"; bỏ trống thì 2.0.
-  if [ $# -gt 0 ] && [[ $1 != --* ]]; then seconds=$1; shift; fi
+  # Số giây là tham số đầu nếu không bắt đầu bằng "--"; bỏ trống (kể cả chuỗi rỗng) thì 2.0.
+  if [ $# -gt 0 ] && [[ $1 != --* ]]; then seconds=${1:-2.0}; shift; fi
   extra=("$@")
   is_number "$seconds" && num_cmp "$seconds" '>' 0 \
     || die "rlf: số giây phải là số lớn hơn 0 (giây ảo), ví dụ: $0 rlf 2.0 (xem: $0 help rlf)"
@@ -503,8 +545,9 @@ cmd_rlf() {
       *) die "rlf: không nhận '$1'; chỉ có --loss DB và --ramp GIÂY (xem: $0 help rlf)" ;;
     esac
   done
-  num_cmp "$(echo "$seconds + 2 * $ramp_s" | bc)" '<=' "$RLF_MAX_S" \
-    || die "rlf: giây + 2 × ramp phải ≤ $RLF_MAX_S s ảo (fade dài hơn vượt CAPTURE_MAX; xem: $0 help rlf)"
+  num_cmp "$(echo "$seconds + 2 * $ramp_s" | bc)" '<=' "$rlf_max_s" \
+    || die "rlf: giây + 2 × ramp phải ≤ $rlf_max_s s ảo với CAPTURE_MAX=$capture_max; fade dài hơn cần CAPTURE_MAX lớn" \
+      "hơn (xem: $0 help rlf)"
   run_begin rlf-split rlf rlf "scenario=fade seconds=$seconds ramp_s=$ramp_s extra_args=${extra[*]}"
   say "fade ${seconds}s (thời gian ảo) kênh từ $du, ${loss_db} dB${extra:+ (${extra[*]})}"
   fade_now "$dir/fade.txt" "$du" "$model" "$seconds" "${extra[@]}" || fade_rc=$?
@@ -536,7 +579,7 @@ cmd_scenario() {
       ;;
     ul-only)
       say "suy hao đường lên 2 s (thời gian ảo) ở $du, đường xuống giữ nguyên"
-      dc exec -T "$du" python3 - 2 --model 0 < "$lab_dir/fade.py" > "$dir/fade.txt" 2>&1 || rc=$?
+      dcs exec -T "$du" python3 - 2 --model 0 < "$lab_dir/fade.py" > "$dir/fade.txt" 2>&1 || rc=$?
       cat "$dir/fade.txt"
       ;;
     short | ramp)
@@ -581,7 +624,7 @@ cmd_scenario() {
     fallback | du-lost)
       say "fade 2 s (thời gian ảo) kênh từ $du, chạy nền"
       fade_now "$dir/fade.txt" "$du" "$model" 2 &
-      local bg_fade=$! # không dùng fade_pid (của fault): dừng giữa chừng thì fade.py này cứ chạy hết, không ai chờ
+      fade_bg=$! # dừng giữa chừng thì run_cleanup chờ fade này xong
       old_rnti="$(wait_ue_reestab_start "$trigger_iso" 30)"
       echo "old_rnti=$old_rnti" >> "$dir/params.txt"
       if [ "$name" = fallback ]; then
@@ -593,7 +636,8 @@ cmd_scenario() {
         say "$du: ci force_ue_release $old_rnti"
         telnet_cmd "$du" "ci force_ue_release $old_rnti" | tee "$dir/action.txt" || rc=$?
       fi
-      wait "$bg_fade" || rc=$?
+      wait "$fade_bg" || rc=$?
+      fade_bg=""
       cat "$dir/fade.txt"
       ;;
   esac
@@ -628,14 +672,14 @@ fade_armed() { # dir, du, model, giây [trễ]: fade.py chờ tín hiệu trên 
   # đóng fd 7, 8): đóng cả hai thì fade.py đang chờ thấy stdin đóng và thoát, không fade.
   mkfifo "$1/.fire"
   exec 7<> "$1/.fire"
-  dc exec -T oai-nr-ue python3 -u -c "$(cat "$lab_dir/fade.py")" "$4" --model "$3" --wait --delay "${5:-0}" \
+  dcs exec -T oai-nr-ue python3 -u -c "$(cat "$lab_dir/fade.py")" "$4" --model "$3" --wait --delay "${5:-0}" \
     < "$1/.fire" > "$1/fade.txt" 2>&1 7>&- &
   fade_pid=$!
   fade_ul_pid=""
   if [ "$FADE_UL" = 1 ]; then
     mkfifo "$1/.fire-ul"
     exec 8<> "$1/.fire-ul"
-    dc exec -T "$2" python3 -u -c "$(cat "$lab_dir/fade.py")" "$4" --model 0 --wait --delay "${5:-0}" \
+    dcs exec -T "$2" python3 -u -c "$(cat "$lab_dir/fade.py")" "$4" --model 0 --wait --delay "${5:-0}" \
       < "$1/.fire-ul" > "$1/fade-ul.txt" 2>&1 7>&- 8>&- &
     fade_ul_pid=$!
   else
@@ -721,17 +765,18 @@ cmd_fault() {
       fire_when "$dir" "$du" 'Generating RA-Msg2 DCI'
       say "fade 2 s kênh từ $du, chạy nền; CU-CP rrc ctx_rel_req khi UE bắt đầu re-establish"
       fade_now "$dir/fade-cause.txt" "$du" "$model" 2 7>&- 8>&- &
-      local cause_pid=$!
+      fade_bg=$!
       wait_ue_reestab_start "$trigger_iso" 30 > /dev/null
       telnet_cmd oai-cucp "rrc ctx_rel_req" | tee -a "$dir/action.txt" || rc=$?
-      wait "$cause_pid" || rc=$?
+      wait "$fade_bg" || rc=$?
+      fade_bg=""
       fire_done "$dir" "$rc" || rc=$?
       ;;
     e1-pause)
       say "pause oai-cuup, $du: ci force_reestab, unpause sau 20 s"
       dc pause oai-cuup
       telnet_cmd "$du" "ci force_reestab" | tee -a "$dir/action.txt" || rc=$?
-      { sleep 20; dc unpause oai-cuup; echo "unpause oai-cuup $(date -u +%FT%T.%NZ)" >> "$dir/params.txt"; } &
+      { sleep 20; dcs unpause oai-cuup; echo "unpause oai-cuup $(date -u +%FT%T.%NZ)" >> "$dir/params.txt"; } &
       unpause_pid=$!
       ;;
   esac
@@ -904,7 +949,9 @@ help_rlf() {
 rlf [giây] [--loss DB] [--ramp GIÂY]     thư mục: lab/runs/<UTC>-rlf-split/, tên trên web: "RLF do fade"
   Fade kênh của DU đang phục vụ rồi trả lại $NOMINAL_DB dB. Hai chiều (đường xuống ở UE, đường lên ở DU) khi FADE_UL=1.
   giây         thời gian giữ suy hao, giây ảo của rfsim (mặc định 2.0, lớn hơn 0); bỏ trống được, ví dụ: rlf --loss 70
-               giây + 2 × ramp tối đa $RLF_MAX_S s ảo (wall/ảo khoảng 4,5: fade dài hơn vượt CAPTURE_MAX=$capture_max s)
+               giây + 2 × ramp tối đa $rlf_max_s s ảo, tính từ CAPTURE_MAX=$capture_max: (CAPTURE_MAX − 20) / 4,5.
+               Fade chạy trong khoảng thu log và chừa 20 s sau fade; tăng CAPTURE_MAX để fade dài hơn.
+               wall/ảo 4,5 đo với fade 2 s hai chiều; với fade dài: cần xác minh.
   --loss DB    mức suy hao khi fade (mặc định $LOSS_DB)
   --ramp GIÂY  yếu dần trong GIÂY, giữ "giây", mạnh dần trong GIÂY (mặc định 0 = một bước)
   Ví dụ:
@@ -959,13 +1006,15 @@ TRÌNH TỰ MỘT LƯỢT rlf / scenario / fault
        final       mọi phiên re-establishment đã có kết luận, chờ thêm CAPTURE_POST giây cho bản tin đến muộn
        no_reestab  sau CAPTURE_IDLE giây kể từ mốc gây sự cố vẫn không có phiên nào
        max         quá CAPTURE_MAX giây; phiên còn dở hiện "Chưa đủ log"
-       aborted     lab.sh dừng giữa chừng (lỗi, Ctrl-C); rc= là mã thoát
-  7. Chép log mọi container trong cùng cửa sổ [trigger − CAPTURE_PRE, until], ghi versions.txt, summary.txt.
+  7. Chép log mọi container trong cùng cửa sổ [trigger − CAPTURE_PRE, until], ghi versions.txt, summary.txt, rồi
+     mới ghi until= stop= vào params.txt (trước đó web coi lượt là đang thu).
   Giá trị hiện tại: CAPTURE_PRE=$capture_pre CAPTURE_POST=$capture_post CAPTURE_IDLE=$capture_idle CAPTURE_MAX=$capture_max CAPTURE_WAIT=$capture_wait (giây, đồng hồ máy)
-  Dừng giữa chừng (lỗi, Ctrl-C): fault e1-pause được unpause CU-UP trước tiên; ping nền bị dừng; log tới lúc dừng
-  được chép vào thư mục run, params.txt ghi stop=aborted. Ctrl-C lần nữa trong lúc dọn không có tác dụng.
-  fade.py đang chạy được để chạy hết (ngắt giữa chừng từng làm UE crash); fade.py của fault còn chờ tín hiệu thì
-  tự thoát, không fade. Mỗi lúc chỉ chạy một lượt.
+  Dừng giữa chừng (lỗi, Ctrl-C, đóng terminal) sau bước 4 thì params.txt ghi stop=aborted rc=<mã thoát>, không theo
+  ba điều kiện trên: fault e1-pause được unpause CU-UP trước tiên; ping nền bị dừng; log tới lúc dừng được chép như
+  bước 7. fade.py không bị ngắt giữa chừng (từng làm UE crash): Ctrl-C trong lúc fade chạy thì lab.sh chờ fade xong
+  rồi mới dọn; fade.py của fault còn chờ tín hiệu thì tự thoát, không fade. Client docker của fade và của phần dọn
+  chạy trong session riêng nên Ctrl-C lần nữa không cắt ngang. Cần xác minh trên lab (mới thử bằng docker giả).
+  Mỗi lúc chỉ chạy một lượt.
 EOF
 }
 
@@ -999,7 +1048,7 @@ BIẾN MÔI TRƯỜNG (đặt trước lệnh, ví dụ: FADE_UL=0 $0 rlf 2)
   CAPTURE_PRE=10   giây log lấy trước mốc gây sự cố                                                 [hiện: $capture_pre]
   CAPTURE_POST=5   giây chờ thêm sau khi mọi phiên có kết luận                                      [hiện: $capture_post]
   CAPTURE_IDLE=20  không có re-establishment sau từng ấy giây thì dừng                              [hiện: $capture_idle]
-  CAPTURE_MAX=90   giới hạn thời gian thu tính từ mốc gây sự cố                                     [hiện: $capture_max]
+  CAPTURE_MAX=90   giới hạn thời gian thu tính từ mốc gây sự cố; cũng giới hạn độ dài fade của rlf  [hiện: $capture_max]
   CAPTURE_WAIT=5   khi đang thu, bản tin thiếu chỉ coi là chặn sau từng ấy giây log                 [hiện: $capture_wait]
   FAULT_DELAY=0.01 fault msg4-fb: chờ thêm sau tín hiệu Msg2 rồi mới fade                            [hiện: ${FAULT_DELAY:-0.01}]
   OAI_LAB_CPUSET=1-3  tập CPU cho mọi container RAN/Core, áp dụng lúc up; giữ cố định giữa các lần đo

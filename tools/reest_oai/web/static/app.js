@@ -144,6 +144,8 @@ async function loadRuns() {
 
 function runOutcome(r) {
   if (r.capturing) return ["Đang thu log", "proc"];
+  // lab.sh dừng giữa chừng trước khi có phiên: log chưa đủ để nói là không re-establish
+  if (r.params?.stop === "aborted" && !r.sessions.length) return ["Dừng giữa chừng", "skip"];
   if (r.error) return ["Lỗi phân tích", "skip"];
   if (!r.sessions.length) return [OUTCOME.NO_REESTABLISHMENT[0], "skip"];
   const order = ["PROCESSING", "FAILED", "DROPPED", "NO_REESTABLISHMENT", "INCOMPLETE", "FALLBACK_RRCSETUP", "SUCCESS"];
@@ -238,7 +240,7 @@ function renderRun(keepScroll) {
   if (p.stop === "aborted") notes += `<p>lab.sh dừng giữa chừng (lỗi hoặc Ctrl-C, mã ${esc(p.rc ?? "?")}); log chép tới lúc dừng, có thể chưa đủ.</p>`;
   if (p.stop === "max") notes += `<p>Dừng thu log sau ${esc(p.capture_max)} s; phiên chưa có kết luận lúc đó ghi là Chưa đủ log.</p>`;
   if (r.notes?.length) notes += r.notes.map((n) => `<p>${esc(n)}</p>`).join("");
-  if (!r.error && !r.capturing && !r.sessions.length) notes += `<p>CU-CP không nhận RRCReestablishmentRequest nào, DU không có UL failure nào mà UE không tự hồi.</p>`;
+  if (!r.error && !r.capturing && !r.sessions.length && p.stop !== "aborted") notes += `<p>CU-CP không nhận RRCReestablishmentRequest nào, DU không có UL failure nào mà UE không tự hồi.</p>`;
   $("run-notes").innerHTML = (r.error ? `<div class="notice error"><p>${esc(r.error)}</p></div>` : "")
     + (notes ? `<div class="notice">${notes}</div>` : "");
 
@@ -327,7 +329,7 @@ function renderVerdict(S) {
 $("verdict").addEventListener("click", (ev) => {
   const j = ev.target.closest(".jump");
   if (j) {
-    select(+j.dataset.id);
+    select(+j.dataset.id, false);   // cuộn tới đầu phần chi tiết; đầu cột bằng chứng nằm trong màn hình ngay dưới sơ đồ
     document.querySelector(".detail").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
   }
 });
@@ -552,7 +554,7 @@ $("ladder").addEventListener("keydown", (ev) => {
   }
 });
 
-function select(id) {
+function select(id, reveal = true) {
   const S = session();
   const m = msgOf(S, id);
   if (!m) return;
@@ -566,6 +568,18 @@ function select(id) {
     renderInspector(S);
   }
   writeHash();
+  if (reveal) revealInspector(id);
+}
+
+// Màn ≤ 1530 px: cột bằng chứng nằm dưới sơ đồ bản tin (style.css). Chọn bản tin khi đầu cột còn dưới mép màn hình
+// thì cuộn trang vừa đủ để thấy đầu cột, nhưng không đẩy hàng vừa chọn khỏi màn hình.
+function revealInspector(id) {
+  if (!matchMedia("(max-width: 1530px)").matches) return;
+  const want = $("inspector").getBoundingClientRect().top - (innerHeight - 200);   // thấy 200 px đầu cột
+  if (want <= 0) return;
+  const row = $("ladder").querySelector(`.row[data-id="${id}"]`);
+  const by = Math.min(want, row ? row.getBoundingClientRect().top - 8 : want);
+  if (by > 0) window.scrollBy({ top: by, behavior: reduced() ? "auto" : "smooth" });
 }
 
 // ---------------------------------------------------------------- bằng chứng của một bản tin

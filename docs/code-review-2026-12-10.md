@@ -1,8 +1,8 @@
-# Code review PR #7 và các thay đổi sửa lỗi (10/12/2026)
+# Code review PR #7 và các thay đổi sửa lỗi (10/12/2026; lần hai 12/12/2026)
 
 - Phạm vi review: PR #7 `lab-chuan-hoa-web` (merge `b83ae50`, so với `HEAD~1`), `/code-review max`.
 - Kết quả review: 15 lỗi (3 quan trọng, 6 có từ trước PR, 6 nhỏ), cộng 5 lỗi nhỏ bị cắt vì giới hạn 15 mục.
-- Sửa trên branch `sua-loi-review-pr7`, **chưa commit**.
+- Sửa trên branch `sua-loi-review-pr7`, commit `d31a458`. Review lần hai trên commit đó: mục 7.
 - File đổi: `lab/lab.sh`, `lab/fade.py`, `tools/reest_oai/web/server.py`, `tools/reest_oai/web/static/app.js`,
   `tools/reest_oai/web/static/style.css`, `CONTEXT.md`.
 - Trên máy lab thật: **cần xác minh**. Phần `lab.sh` mới chỉ thử bằng docker giả (stub), không chạy `./lab.sh` trên lab.
@@ -65,10 +65,64 @@
   - e1-pause, Ctrl-C hai lần cách 0,3 s và 1,2 s: vẫn unpause, chép log, ghi `stop=aborted rc=130`.
 - `rlf`: `""`, `2`, `6`, `--loss 70`, `--ramp 1.5`, `1 --ramp 1.5` được nhận; `0`, `600`, `16`, `0.5 --ramp 7.5`, `abc`, `2 --bad`, `2 --loss` bị từ chối trước khi động vào lab. `FADE_UL=0` với `scenario cell-change`, `fault rel-old-du` bị từ chối.
 
-## 6. Cần xác minh trên máy lab trước khi commit
+## 6. Cần xác minh trên máy lab
 
 1. `docker compose exec -T` chuyển EOF của stdin vào `fade.py --wait` trong container (fade.py còn chờ thì tự thoát khi lab.sh đóng FIFO).
 2. Một lượt `fault` bình thường (ví dụ `msg4`, `no-reconf`): `fire.txt` có dòng kích hoạt và "signal …", fade xảy ra đúng lúc, `fire_done` không chờ thừa.
 3. Ctrl-C giữa `fault e1-pause` và giữa `fault msg4-fb`: CU-UP được unpause, không có fade lạc trong lượt kế tiếp, web hiện ghi chú dừng giữa chừng.
 4. `rlf --loss 70` và một fade dài gần 15 s ảo: thu log đủ trong `CAPTURE_MAX` mặc định.
 5. `./lab.sh web restart` để server nạp `server.py` mới.
+
+## 7. Review lần hai (12/12/2026)
+
+- Phạm vi: `/code-review max` trên commit `d31a458`. Kết quả: 13 lỗi (3 quan trọng, 1 có từ trước, 9 nhỏ), sửa ở commit kế
+  tiếp trên cùng branch. Lúc thử bản sửa lộ thêm một lỗi (#21).
+- File đổi: `lab/lab.sh`, `tools/reest_oai/web/server.py`, `tools/reest_oai/web/static/app.js`, `CONTEXT.md`, file này.
+- Vì sao lần 1 không thấy #17, #20: docker giả lần 1 là hàm `dc` viết bằng bash, không bắt lại SIGINT như Docker
+  Compose. Đã thử với Docker Compose v5.8.1 thật (lệnh chỉ đọc `compose events`): shell bỏ qua SIGINT (`trap ''`) thì
+  Compose vẫn thoát 130 khi nhận SIGINT; chạy bằng `setsid` thì không nhận.
+
+| # | Chỗ | Lỗi | Cách sửa |
+|---|-----|-----|----------|
+| 16 | `lab.sh` `run_cleanup` | Mất SSH (terminal đóng) hoặc stdout/stderr là pipe đã đứt (`2>&1 \| tee` rồi Ctrl-C): `echo >&2` lỗi EIO hoặc nhận SIGPIPE, set -e dừng phần dọn trước khi chép log; web hiện "Đang thu log" mãi (#5 chưa hết). | `run_cleanup` chạy với `set +e`, bỏ qua thêm SIGPIPE. |
+| 17 | `lab.sh` `run_cleanup` (e1-pause) | Ctrl-C lần hai trúng lúc `dc unpause` đang chạy: Compose thoát 130 trước khi unpause, bộ hẹn giờ unpause bị kill, CU-UP kẹt pause. | `dc` có chế độ chạy client trong session riêng (`setsid -w`): hàm `dcs`, và `run_cleanup` đặt `dc_setsid=1` cho mọi lệnh dc của nó. Unpause tối đa 3 lần; chỉ kill bộ hẹn giờ khi `dc ps --status running oai-cuup` thấy CU-UP chạy lại, không thì in cảnh báo. |
+| 18 | `app.js` `runOutcome` | Run dừng giữa chừng trước khi có phiên hiện "Không re-establish" như một kết luận, kèm câu "CU-CP không nhận RRCReestablishmentRequest nào…". | Nhãn "Dừng giữa chừng"; bỏ câu đó với run `stop=aborted`. |
+| 19 | `lab.sh` `capture_end` (có từ trước) | Ghi `until= stop=` và xóa `capture_open` trước khi chép log cuối: Ctrl-C lúc chép thì log cụt mà `params.txt` vẫn `stop=final`, web coi như lượt chạy xong. | Chép log (`collect_run`) trước, ghi `until=` sau cùng. |
+| 20 | `lab.sh` fade | `run_cleanup` chờ PID của client `docker compose exec` trên host, client thoát ngay khi Ctrl-C nên không chờ thật; fade.py trong container có thể còn giữ telnet UE khi lab.sh đã thoát. | Mọi client fade.py chạy qua `dcs`. `fade_now`, `switch_cov` chạy trong subshell bỏ qua INT, HUP: Ctrl-C trong lúc fade thì lab.sh dừng khi fade xong (bash chạy trap sau khi lệnh foreground xong), log đường lên vẫn được gộp. Fade nền (`fade_bg`: scenario fallback, du-lost; fault msg4-fb) và fade của fault được `run_cleanup` chờ. |
+| 21 | `lab.sh` `run_cleanup` (lộ ra khi thử #20) | Trap chạy giữa lúc một hàm đang chuyển stdout/stderr vào file (`dcs … > fade.txt 2>&1`, `dc logs > cucp.log`): thông báo dọn dẹp và summary ghi vào file đó (đã thấy rơi vào `fade.txt`). | `run_begin` giữ stdout, stderr gốc ở fd 5, 6; `run_cleanup` lấy lại trước khi in hay chép log. |
+| 22 | `lab.sh` nhánh aborted | Run dừng giữa chừng thiếu `versions.txt` (tag, commit, cpuset) và `summary.txt`, trái CLAUDE.md mục 5. | Nhánh aborted gọi `collect_run` như lúc thu xong; gộp `fade-ul.txt` vào `fade.txt` như `fire_done`. |
+| 23 | `server.py` `fade_dir` | Run baseline (không có `params.txt`) ghi "fade chỉ đường xuống". | Không có `params.txt` thì không có nhãn fade. Mọi run gây sự cố trong `lab/runs` đều có `params.txt`. |
+| 24 | `lab.sh` `cmd_rlf` | Giới hạn 15 s ảo cố định nhưng lời báo nói do CAPTURE_MAX: `CAPTURE_MAX=300` vẫn từ chối `rlf 20`, `CAPTURE_MAX=40` lại nhận `rlf 10` (thu log dừng ngay sau fade). | Giới hạn = (CAPTURE_MAX − 20) / 4,5 s ảo, 15 với mặc định 90; lời báo và help ghi theo CAPTURE_MAX đang dùng. |
+| 25 | `lab.sh` `cmd_rlf` | `rlf "" --loss 70` bị từ chối, mã cũ dùng 2.0. | Chuỗi rỗng là 2.0. |
+| 26 | `app.js` `select` | Màn 1301–1530 px: chọn bản tin chỉ đổi cột bằng chứng, mà cột này nằm dưới sơ đồ, ngoài màn hình. | `revealInspector`: khi cột bằng chứng nằm dưới sơ đồ (≤ 1530 px) và đầu cột còn dưới mép màn hình, cuộn trang vừa đủ để thấy 200 px đầu cột, không đẩy hàng vừa chọn khỏi màn hình (chuột, phím, nút bản tin trả lời). |
+| 27 | `lab.sh` help, comment | Khẳng định chưa kiểm trên lab mà không ghi "cần xác minh": Ctrl-C lần nữa vô hại, chờ fade.py xong, 15 s ảo ≈ 70 s. | Viết lại help capture, help rlf và comment, ghi "cần xác minh". |
+| 28 | `lab.sh` help capture; file này | "ba điều kiện" nhưng liệt kê bốn (aborted); file này ghi "chưa commit" và "cần xác minh trước khi commit" dù đã commit `d31a458`. | aborted thành đoạn riêng; sửa dòng đầu và tiêu đề mục 6. |
+
+Đã kiểm:
+
+- `bash -n`, `py_compile`, `node --check`, `python3 -m unittest discover -s tools/reest_oai/tests`: qua.
+- `lab.sh` với docker giả viết bằng Python, tự cài lại handler SIGINT như Compose. Chạy chính các lệnh `cmd_rlf`,
+  `cmd_fault`, `cmd_scenario` trong session riêng, Ctrl-C gửi cả nhóm tiến trình như terminal; so với bản `d31a458`:
+  - `rlf`, Ctrl-C lúc fade: thoát 130 sau khi fade xong, `fade.txt` đủ cả dòng đường lên, `stop=aborted rc=130`.
+  - `rlf 2>&1 | cat`, Ctrl-C giết cả đầu đọc: mới ghi `stop=aborted rc=130`, đủ log. Cũ: không có `until=`, chỉ còn
+    `fade.txt`, `params.txt`, `ping.txt`.
+  - Đóng terminal (pty) lúc đang thu: mới `stop=aborted rc=129`, đủ log. Cũ: thoát 1, không có `until=`.
+  - `fault e1-pause`, Ctrl-C hai lần cách 0,1 s: mới CU-UP chạy lại (unpause chạy trong session riêng). Cũ: lệnh
+    unpause nhận SIGINT, CU-UP còn pause.
+  - Ctrl-C lúc chép log cuối: mới chỉ có `stop=aborted`, có `summary.txt`. Cũ: `stop=no_reestab`, thiếu `summary.txt`.
+  - `fault msg4`, Ctrl-C lúc fade.py đang fade: mới cả hai fade.py chạy xong, `run_cleanup` chờ, `fade.txt` có dòng
+    `UL:`. Cũ: cả hai client nhận SIGINT giữa lúc fade, không chờ.
+  - `fault msg4` khớp và không khớp (`CAPTURE_MAX=6`), `scenario fallback` Ctrl-C khi fade nền còn chạy: đúng, không
+    còn tiến trình sót. Không file nào trong thư mục run dính output của phần dọn.
+  - `rlf`: `""`, `"" --loss 70`, `--loss 70` nhận 2.0; giới hạn 15, 4, 62, 0 s ảo với `CAPTURE_MAX` 90, 40, 300, 20.
+- Web (Chromium headless, server thử): run aborted không phiên hiện "Dừng giữa chừng", không còn câu về CU-CP;
+  baseline không có nhãn fade; 1280×720, 1366×768, 1440×900: bấm hàng và phím ↓ khi đầu cột bằng chứng dưới mép màn
+  hình thì thấy đầu cột, hàng đang chọn vẫn trong màn hình; 1600 px không cuộn; nút bản tin ở kết luận vẫn thấy đầu
+  cột: 13/13. 33 mục kiểm của lần 1 trên `lab/runs`: 33/33.
+
+Cần xác minh trên máy lab (thêm vào mục 6):
+
+1. `setsid -w docker compose …`: client fade.py và lệnh của phần dọn không nhận Ctrl-C; Ctrl-C trong lúc `rlf` fade
+   thì lab.sh dừng sau khi fade xong, lượt kế tiếp không đụng telnet UE của fade cũ.
+2. `fault e1-pause`, Ctrl-C hai lần nhanh: `docker compose ps --status running oai-cuup` thấy CU-UP sau unpause.
+3. Tỉ số wall/ảo 4,5 với fade dài (giới hạn của `rlf`).
