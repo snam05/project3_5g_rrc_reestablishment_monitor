@@ -52,6 +52,10 @@ const CASE = { same: "Cùng cell", other: "Khác cell" };
 const CELL = { same_cell: "cùng cell", other_du: "khác cell", other_cell_same_du: "khác cell, cùng DU",
   rollback: "quay về cell nguồn" };
 const DU_OF = { "du.log": "oai-du", "du2.log": "oai-du2" };
+// Chiều fade của run (server.py fade_dir): run trước 4/12 không có fade_ul là chỉ đường xuống.
+const FADE = { both: "fade hai chiều", dl: "fade chỉ đường xuống", ul: "fade chỉ đường lên" };
+// Tiêu đề run; server cũ (chưa restart sau khi cập nhật) không gửi title thì dùng nhãn thư mục.
+const runTitle = (r) => r.title || r.label || r.name;
 const ROLE = { SEND: "Gửi", RECV: "Nhận", PROC: "Xử lý" };
 const ROLE_SIDE = { SEND: "phía gửi", RECV: "phía nhận", PROC: "xử lý" };
 const ENT = {
@@ -105,7 +109,7 @@ async function getJSON(url) {
 }
 
 // ---------------------------------------------------------------- trạng thái
-const state = { runs: [], run: null, runName: null, sid: null, step: null, sel: null, view: "step", tz: "" };
+const state = { runs: [], run: null, runJSON: "", runName: null, sid: null, step: null, sel: null, view: "step", tz: "" };
 const session = () => state.run?.sessions.find((s) => s.id === state.sid);
 const msgOf = (S, id) => S.messages.find((m) => m.id === id);
 const stepOf = (S, id) => S.steps.find((s) => s.id === id);
@@ -140,6 +144,8 @@ async function loadRuns() {
 
 function runOutcome(r) {
   if (r.capturing) return ["Đang thu log", "proc"];
+  // lab.sh dừng giữa chừng trước khi có phiên: log chưa đủ để nói là không re-establish
+  if (r.params?.stop === "aborted" && !r.sessions.length) return ["Dừng giữa chừng", "skip"];
   if (r.error) return ["Lỗi phân tích", "skip"];
   if (!r.sessions.length) return [OUTCOME.NO_REESTABLISHMENT[0], "skip"];
   const order = ["PROCESSING", "FAILED", "DROPPED", "NO_REESTABLISHMENT", "INCOMPLETE", "FALLBACK_RRCSETUP", "SUCCESS"];
@@ -158,13 +164,13 @@ function renderRunList() {
   for (const r of state.runs) {
     const [olabel, ocls] = runOutcome(r);
     const cells = [...new Set(r.sessions.map((s) => CELL[s.cell_change]).filter(Boolean))];
-    if (q && !`${r.name} ${r.title} ${r.how} ${olabel} ${cells.join(" ")}`.toLowerCase().includes(q)) continue;
+    if (q && !`${r.name} ${runTitle(r)} ${r.how || ""} ${olabel} ${cells.join(" ")}`.toLowerCase().includes(q)) continue;
     shown++;
     const day = r.day || "Không rõ ngày";
     if (day !== lastDay) { html += `<p class="run-day">${esc(day)}</p>`; lastDay = day; }
     const extra = [cells.join(", "), r.sessions.length > 1 ? `${r.sessions.length} phiên` : ""].filter(Boolean).join(", ");
     html += `<button class="run-item s-${ocls}" data-run="${esc(r.name)}" aria-current="${r.name === state.runName}">
-      <span class="name">${wrapName(r.title)}</span><span class="time">${esc(r.time || "")}</span>
+      <span class="name">${wrapName(runTitle(r))}</span><span class="time">${esc(r.time || "")}</span>
       <span class="res"><b>${esc(olabel)}</b>${extra ? ` ${esc(extra)}` : ""}</span></button>`;
   }
   list.innerHTML = shown ? html : `<p class="run-day">Không có lượt chạy nào khớp “${esc(q)}”.</p>`;
@@ -176,26 +182,32 @@ $("run-list").addEventListener("click", (ev) => {
 $("filter").addEventListener("input", renderRunList);
 
 // ---------------------------------------------------------------- mở một run
-async function openRun(name, sid = null, step = null, msg = null, keepScroll = false) {
+// refresh: làm mới do SSE; run không đổi thì giữ nguyên trang (cuộn, đoạn log đang mở), đổi thì vẽ lại giữ cuộn.
+async function openRun(name, sid = null, step = null, msg = null, refresh = false) {
   state.runName = name;
   renderRunList();
-  let run;
+  let run, text;
   try {
     run = await getJSON(`/api/runs/${encodeURIComponent(name)}`);
+    text = JSON.stringify(run);
   } catch (e) {
+    if (state.runName !== name) return;   // đã bấm sang run khác trong lúc chờ
     $("empty").hidden = false;
     $("run-view").hidden = true;
     $("empty").innerHTML = `<h2>Không mở được lượt chạy này</h2><p>${esc(e.message)}</p>`;
     return;
   }
+  if (state.runName !== name) return;     // đã bấm sang run khác trong lúc chờ: bỏ kết quả muộn
+  if (refresh && text === state.runJSON && !$("run-view").hidden) return;
   state.run = run;
+  state.runJSON = text;
   const ids = run.sessions.map((s) => s.id);
   state.sid = ids.includes(sid) ? sid : ids[0] ?? null;
   state.step = step;
   state.sel = msg;
   $("empty").hidden = true;
   $("run-view").hidden = false;
-  renderRun(keepScroll);
+  renderRun(refresh);
 }
 
 function defaultStep(S) {
@@ -212,22 +224,23 @@ function defaultMsg(S, st) {
 
 function renderRun(keepScroll) {
   const r = state.run, p = r.params || {};
-  $("run-label").innerHTML = wrapName(r.title);
-  // Dòng phụ: cách gây (catalog() của lab.sh), giờ, DU, chiều fade nếu không phải mặc định, tên thư mục run.
+  $("run-label").innerHTML = wrapName(runTitle(r));
+  // Dòng phụ: cách gây (catalog() của lab.sh), giờ, DU, chiều fade (điều kiện lab đi kèm số đo), tên thư mục run.
   const du = p.serving_du ? `${p.serving_du}${p.target_du ? ` → ${p.target_du}` : ""}` : "";
-  const bits = [`${r.day || ""} ${r.time || ""}`, du, p.fade_ul === "0" ? "fade chỉ đường xuống" : "",
-    `<code>${esc(r.name)}</code>`].filter(Boolean);
+  const bits = [`${r.day || ""} ${r.time || ""}`, du, FADE[r.fade] || ""].filter((b) => b.trim()).map(esc);
+  bits.push(`<code>${esc(r.name)}</code>`);
   $("run-meta").innerHTML = (r.how ? `<span class="how">${esc(r.how)}</span>` : "")
-    + `<span class="when">${bits.map((b) => (b.startsWith("<code>") ? b : esc(b))).join(" · ")}</span>`;
+    + `<span class="when">${bits.join(" · ")}</span>`;
   $("session-tabs").innerHTML = r.sessions.length > 1
     ? r.sessions.map((s) => `<button role="tab" data-sid="${s.id}" aria-selected="${s.id === state.sid}">Phiên ${s.id}, ${esc(s.time.slice(0, 8))}</button>`).join("")
     : "";
 
   let notes = "";
   if (r.capturing) notes += `<p>lab.sh đang thu log (từ ${esc(localClock(p.since))}), kết quả hiện khi thu xong.</p>`;
+  if (p.stop === "aborted") notes += `<p>lab.sh dừng giữa chừng (lỗi hoặc Ctrl-C, mã ${esc(p.rc ?? "?")}); log chép tới lúc dừng, có thể chưa đủ.</p>`;
   if (p.stop === "max") notes += `<p>Dừng thu log sau ${esc(p.capture_max)} s; phiên chưa có kết luận lúc đó ghi là Chưa đủ log.</p>`;
   if (r.notes?.length) notes += r.notes.map((n) => `<p>${esc(n)}</p>`).join("");
-  if (!r.error && !r.capturing && !r.sessions.length) notes += `<p>CU-CP không nhận RRCReestablishmentRequest nào, DU không có UL failure nào mà UE không tự hồi.</p>`;
+  if (!r.error && !r.capturing && !r.sessions.length && p.stop !== "aborted") notes += `<p>CU-CP không nhận RRCReestablishmentRequest nào, DU không có UL failure nào mà UE không tự hồi.</p>`;
   $("run-notes").innerHTML = (r.error ? `<div class="notice error"><p>${esc(r.error)}</p></div>` : "")
     + (notes ? `<div class="notice">${notes}</div>` : "");
 
@@ -244,7 +257,7 @@ function renderRun(keepScroll) {
   if (!st.msg_ids.includes(state.sel) && !(state.view === "all" && msgOf(S, state.sel))) state.sel = defaultMsg(S, st);
   renderVerdict(S);
   renderRoute(S);
-  renderDetail(S);
+  renderDetail(S, keepScroll);
   writeHash();
   if (!keepScroll) window.scrollTo({ top: 0 });
 }
@@ -316,7 +329,7 @@ function renderVerdict(S) {
 $("verdict").addEventListener("click", (ev) => {
   const j = ev.target.closest(".jump");
   if (j) {
-    select(+j.dataset.id);
+    select(+j.dataset.id, false);   // cuộn tới đầu phần chi tiết; đầu cột bằng chứng nằm trong màn hình ngay dưới sơ đồ
     document.querySelector(".detail").scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
   }
 });
@@ -334,10 +347,12 @@ function routePath(ids) {
   }
   return d;
 }
-function renderRoute(S) {
-  // cột rộng 54–96 px (dưới 60 px thì chữ nhỏ hơn 0,5 px cho nhãn khỏi chạm nhau); hẹp hơn nữa thì cuộn ngang
+function renderRoute(S, again = true) {
+  // cột rộng 53–96 px (dưới 60 px thì chữ nhỏ hơn 0,5 px cho nhãn khỏi chạm nhau; 53 px vừa khung 989 px của màn
+  // 1280 px có thanh cuộn); hẹp hơn nữa thì cuộn ngang
   const avail = $("route").clientWidth || 1100;
-  colW = Math.max(54, Math.min(96, (avail - ROUTE_X0 - ROUTE_R) / (ROUTE_COLS - 1)));
+  lastW = avail;
+  colW = Math.max(53, Math.min(96, (avail - ROUTE_X0 - ROUTE_R) / (ROUTE_COLS - 1)));
   const W = Math.round(ROUTE_X0 + (ROUTE_COLS - 1) * colW + ROUTE_R), H = 300;
   const active = S.case ? ROUTES[S.case] : ROUTES.common;
   const reach = new Set(active);
@@ -363,6 +378,9 @@ function renderRoute(S) {
   }).join("");
   $("route").innerHTML = `<svg class="${colW < 60 ? "tight" : ""}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Sơ đồ 21 bước của phiên ${S.id}">
     ${lanes}${ghost}<path class="track on" d="${routePath(active)}"/>${ends}${stations}</svg>`;
+  // Nội dung vừa vẽ có thể làm hiện thanh cuộn dọc của trang (thanh cuộn thường, không overlay): khung hẹp lại thì
+  // vẽ lại một lần theo bề rộng mới.
+  if (again && $("route").clientWidth && Math.abs($("route").clientWidth - avail) >= 1) renderRoute(S, false);
 }
 function pickStep(id, focus = false) {
   const S = session();
@@ -397,7 +415,7 @@ document.querySelector(".seg").addEventListener("click", (ev) => {
 });
 
 // ---------------------------------------------------------------- chi tiết bước
-function renderDetail(S) {
+function renderDetail(S, keepScroll = false) {
   const st = stepOf(S, state.step);
   const [lab, cls] = STEP[st.status] || [st.status, "skip"];
   $("step-title").innerHTML = `<span class="no">Bước ${st.id}</span> ${esc(stepName(st))} ${chip(lab, cls)}`;
@@ -407,7 +425,7 @@ function renderDetail(S) {
   const note = $("skip-note");
   note.hidden = !(st.status === "SKIPPED" && state.view === "step");
   if (!note.hidden) note.innerHTML = `<p><b>Bỏ qua:</b> ${esc(msgOf(S, st.msg_ids[0]).reason || "")}</p>`;
-  renderLadder(S);
+  renderLadder(S, keepScroll);
   renderInspector(S);
 }
 
@@ -430,6 +448,7 @@ const lx = (k) => Math.round(X[k] * kx);
 function renderLadder(S, keepScroll = false) {
   const full = state.view === "all";
   const box = $("ladder"), oldTop = box.scrollTop;
+  lastLadderW = box.clientWidth;
   W = Math.round(Math.max(680, Math.min(1180, box.clientWidth || BASE_W)));
   kx = W / BASE_W;
   const st = stepOf(S, state.step);
@@ -468,7 +487,7 @@ function renderLadder(S, keepScroll = false) {
     const a = Math.round(x1 * kx), b = Math.round(x2 * kx);
     return `<g class="grp"><rect x="${a}" y="6" width="${b - a}" height="24" rx="3"/>
       <text x="${(a + b) / 2}" y="23" text-anchor="middle">${esc(name)}</text></g>`;
-  }).join("") + `<text class="ent nolog" x="8" y="23">từ t_req</text>` + Object.keys(X).map((k) =>
+  }).join("") + (S.t_ref_name ? `<text class="ent nolog" x="8" y="23">từ ${esc(S.t_ref_name)}</text>` : "") + Object.keys(X).map((k) =>
     `<text class="ent${k === "UE" ? " nolog" : ""}" x="${lx(k)}" y="50" text-anchor="middle">${k === "UE" ? "không có log" : esc(ENT[k][0])}</text>`).join("");
   const lifes = Object.keys(X).map((k) => `<line class="life" x1="${lx(k)}" y1="0" x2="${lx(k)}" y2="${H}"/>`).join("");
   $("ladder").innerHTML = `<div class="ladder-head"><svg width="${W}" height="${HEAD_H}" viewBox="0 0 ${W} ${HEAD_H}" aria-hidden="true">${head}</svg></div>
@@ -535,7 +554,7 @@ $("ladder").addEventListener("keydown", (ev) => {
   }
 });
 
-function select(id) {
+function select(id, reveal = true) {
   const S = session();
   const m = msgOf(S, id);
   if (!m) return;
@@ -549,6 +568,18 @@ function select(id) {
     renderInspector(S);
   }
   writeHash();
+  if (reveal) revealInspector(id);
+}
+
+// Màn ≤ 1530 px: cột bằng chứng nằm dưới sơ đồ bản tin (style.css). Chọn bản tin khi đầu cột còn dưới mép màn hình
+// thì cuộn trang vừa đủ để thấy đầu cột, nhưng không đẩy hàng vừa chọn khỏi màn hình.
+function revealInspector(id) {
+  if (!matchMedia("(max-width: 1530px)").matches) return;
+  const want = $("inspector").getBoundingClientRect().top - (innerHeight - 200);   // thấy 200 px đầu cột
+  if (want <= 0) return;
+  const row = $("ladder").querySelector(`.row[data-id="${id}"]`);
+  const by = Math.min(want, row ? row.getBoundingClientRect().top - 8 : want);
+  if (by > 0) window.scrollBy({ top: by, behavior: reduced() ? "auto" : "smooth" });
 }
 
 // ---------------------------------------------------------------- bằng chứng của một bản tin
@@ -627,8 +658,9 @@ async function showLog(btn) {
     const d = await getJSON(`/api/runs/${encodeURIComponent(state.runName)}/log?file=${encodeURIComponent(file)}&line=${line}&end=${end}`);
     box.querySelector("pre").innerHTML = d.lines.map((l) =>
       `<span class="ln${l.n >= d.line && l.n <= d.end ? " hl" : ""}"><span>${l.n}</span>${esc(l.text)}</span>`).join("");
-    const hl = box.querySelector(".hl");
-    if (hl) box.querySelector("pre").scrollTop = hl.offsetTop - 40;
+    const hl = box.querySelector(".hl"), pre = box.querySelector("pre");
+    // vị trí của dòng tô sáng so với khung pre (offsetTop tính từ phần tử định vị gần nhất, không phải pre)
+    if (hl) pre.scrollTop += hl.getBoundingClientRect().top - pre.getBoundingClientRect().top - 40;
   } catch (e) {
     box.querySelector("pre").textContent = `Không đọc được log: ${e.message}`;
   }
@@ -647,19 +679,24 @@ function watch() {
 }
 
 // ---------------------------------------------------------------- đổi cỡ cửa sổ: vẽ lại hai sơ đồ theo bề rộng mới
-let lastW = 0, resizeQueued = false;
-new ResizeObserver(() => {
+// Xét riêng từng khung: qua điểm ngắt của .work (cột bằng chứng sang bên / xuống dưới) khung sơ đồ bản tin đổi hàng
+// trăm px trong khi khung sơ đồ 21 bước gần như không đổi.
+let lastW = 0, lastLadderW = 0, resizeQueued = false;
+const resizer = new ResizeObserver(() => {
   if (resizeQueued) return;
   resizeQueued = true;
   requestAnimationFrame(() => {
     resizeQueued = false;
-    const w = $("route").clientWidth, S = session();
-    if (!S || $("session-view").hidden || Math.abs(w - lastW) < 4) return;
-    lastW = w;
-    renderRoute(S);
-    renderLadder(S, true);
+    const S = session();
+    if (!S || $("session-view").hidden) return;
+    // hẹp lại dù 1 px cũng vẽ lại (sơ đồ vẽ đúng bề rộng khung, không thì tràn); rộng ra từ 4 px mới vẽ lại
+    const changed = (w, last) => w < last || w - last >= 4;
+    if (changed($("route").clientWidth, lastW)) renderRoute(S);
+    if (changed($("ladder").clientWidth, lastLadderW)) renderLadder(S, true);
   });
-}).observe($("main"));
+});
+resizer.observe($("main"));
+resizer.observe($("ladder"));
 
 // ---------------------------------------------------------------- khởi động
 (async function init() {

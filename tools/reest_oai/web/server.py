@@ -48,32 +48,75 @@ LEGACY_KINDS = {
 }
 
 
+# Loại run không fade, và loại chỉ fade đường lên; mọi loại khác fade theo fade_ul trong params.txt.
+NO_FADE = {"sc-reestab", "ft-e1-pause", "ft-no-drb"}
+UL_ONLY = {"sc-ul-only"}
+LOSS_DB_DEFAULT = 65.0  # thay bằng LOSS_DB đọc từ lab.sh nếu đọc được
+
+
 def load_kinds(lab_sh: Path) -> dict:
-    """Tiêu đề và cách gây của từng loại run (đuôi tên thư mục: sc-<tên>, ft-<tên>), đọc từ catalog() của lab.sh."""
+    """Tiêu đề và cách gây của từng loại run (đuôi tên thư mục: sc-<tên>, ft-<tên>), đọc từ catalog() của lab.sh.
+
+    Cũng đọc LOSS_DB của lab.sh (mức fade mặc định). Không đọc được thì báo ra stderr và chỉ còn LEGACY_KINDS."""
+    global LOSS_DB_DEFAULT
+    kinds = dict(LEGACY_KINDS)
     try:
         text = lab_sh.read_text()
-    except OSError:
-        return dict(LEGACY_KINDS)
+    except OSError as exc:
+        sys.stderr.write(f"cảnh báo: không đọc được {lab_sh} ({exc}); tiêu đề run chỉ là tên thư mục\n")
+        return kinds
     m = re.search(r"^catalog\(\) \{\n  cat <<'EOF'\n(.*?)\nEOF$", text, re.S | re.M)
-    kinds = dict(LEGACY_KINDS)
+    if not m:
+        sys.stderr.write(f"cảnh báo: không thấy catalog() trong {lab_sh}; tiêu đề run chỉ là tên thư mục\n")
     for line in m.group(1).splitlines() if m else []:
         f = line.split("|")
         if len(f) == 5:
             kinds[("sc-" if f[0] == "scenario" else "ft-") + f[1]] = (f[2], f[3])
+    ml = re.search(r"^LOSS_DB=(\d+(?:\.\d+)?)$", text, re.M)
+    if ml:
+        LOSS_DB_DEFAULT = float(ml.group(1))
     return kinds
 
 
+def _num(v):
+    """Số thực từ params.txt, None nếu không phải số (run cũ có thể ghi seconds=--ramp, seconds=2s)."""
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _fmt(v: float) -> str:
+    return f"{v:g}".replace(".", ",")  # 2.0 -> "2", 0.5 -> "0,5" như catalog
+
+
 def run_kind(kinds: dict, label: str, p: dict):
-    """(tiêu đề, cách gây) của một run; rlf dựng từ tham số trong params.txt."""
+    """(tiêu đề, cách gây) của một run; rlf dựng từ tham số trong params.txt. Giá trị không phải số hiện nguyên văn."""
     if label in ("rlf", "rlf-split"):
-        num = lambda v: f"{float(v):g}".replace(".", ",")  # noqa: E731  2.0 -> "2", 0.5 -> "0,5" như catalog
-        how = f"fade {num(p.get('seconds', '2.0'))} s"
-        if p.get("ramp_s", "0") not in ("0", "0.0"):
-            how += f", yếu dần/mạnh dần {num(p['ramp_s'])} s"
-        if p.get("loss_db", "65") != "65":
-            how += f", {p['loss_db']} dB"
+        def show(k, d):
+            v = p.get(k, d)
+            return v if _num(v) is None else _fmt(_num(v))
+
+        how = f"fade {show('seconds', '2.0')} s"
+        ramp = p.get("ramp_s", "0")
+        if _num(ramp) != 0:
+            how += f", yếu dần/mạnh dần {show('ramp_s', '0')} s"
+        loss = p.get("loss_db")
+        if loss is not None and _num(loss) != LOSS_DB_DEFAULT:
+            how += f", {show('loss_db', loss)} dB"
         return "RLF do fade", how
     return kinds.get(label, (label, ""))
+
+
+def fade_dir(label: str, p: dict):
+    """Chiều fade của run: "both", "dl", "ul" hoặc None (không fade). Run trước 4/12 không có fade_ul: chỉ đường xuống.
+
+    Không có params.txt (baseline, thư mục không do rlf/scenario/fault tạo): None. Mọi run gây sự cố đều có params.txt."""
+    if not p or label in NO_FADE:
+        return None
+    if label in UL_ONLY:
+        return "ul"
+    return "both" if p.get("fade_ul") == "1" else "dl"
 
 
 # ==================================================================================================
@@ -107,10 +150,11 @@ def message_dict(S: ro.ProcedureSession, res: ro.MessageResult) -> dict:
 def session_dict(S: ro.ProcedureSession) -> dict:
     c = S.ctx
     t_ref = c.t("t_req") or c.t("t_ul_fail")
+    t_ref_name = "t_req" if c.t("t_req") else "t_ul_fail" if t_ref else None
     return {
         "id": S.session_id, "outcome": S.outcome.value, "reason": S.outcome_reason,
         "utc": (S.anchor or S.ul_fail).rec.utc, "time": S.timestamp,
-        "mode": S.mode, "t_ref": t_ref,
+        "mode": S.mode, "t_ref": t_ref, "t_ref_name": t_ref_name,
         "ctx": {"old_rnti": ro.hx(c.old_rnti) if c.old_rnti is not None else None,
                 "new_rnti": ro.hx(c.new_rnti) if c.new_rnti is not None else None,
                 "old_du_ue_id": c.old_du_ue_id, "du_ue_id": c.du_ue_id, "cu_ue_id": c.cu_ue_id,
@@ -210,6 +254,7 @@ class RunStore:
                 info["extra"][f] = p.read_text(errors="replace")[:20000]
         info["params"] = parse_params(info["extra"].get("params.txt", ""))
         info["title"], info["how"] = run_kind(self.kinds, info["label"], info["params"])
+        info["fade"] = fade_dir(info["label"], info["params"])
         if "trigger" in info["params"] and "until" not in info["params"]:
             # lab.sh ghi until= khi chép log xong; trước đó thư mục run chỉ có params.txt, ping.txt.
             info["capturing"] = True
@@ -233,7 +278,7 @@ class RunStore:
 
     def summary(self, name: str) -> dict:
         r = self.get(name)
-        return {k: r[k] for k in ("name", "stamp", "day", "time", "label", "title", "how", "params", "error",
+        return {k: r[k] for k in ("name", "stamp", "day", "time", "label", "title", "how", "fade", "params", "error",
                                   "capturing")} | {
             "sessions": [session_summary(s) for s in r["sessions"]]}
 
@@ -369,8 +414,9 @@ def main(argv=None):
         tz_name = ro.set_display_tz(args.tz)
     except ValueError as exc:
         raise SystemExit(f"lỗi: {exc}")
-    # lab.sh nằm cạnh thư mục runs (lab/runs -> lab/lab.sh); sửa catalog() thì ./lab.sh web restart.
-    store = RunStore(Path(args.runs), load_kinds(Path(args.runs).resolve().parent / "lab.sh"))
+    # lab.sh tìm theo vị trí của file này (lab/runs có thể là symlink, --runs có thể trỏ chỗ khác); sửa catalog() thì
+    # ./lab.sh web restart.
+    store = RunStore(Path(args.runs), load_kinds(HERE.parents[2] / "lab" / "lab.sh"))
     Handler.store = store
 
     def warm():
