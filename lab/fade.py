@@ -34,8 +34,9 @@ WALL_TIMEOUT_S = 60
 
 
 def wall_limit(virtual_s):
-    """Giới hạn đồng hồ máy cho một đoạn virtual_s giây ảo: rfsim chậm hơn thời gian thực (wall/ảo khoảng 4,5 khi fade
-    hai chiều), nên 60 s cố định cắt mất fade dài hơn khoảng 12 s ảo. Quá giới hạn này mới coi là rfsim đứng."""
+    """Giới hạn đồng hồ máy cho một đoạn virtual_s giây ảo: rfsim chậm hơn thời gian thực (wall/ảo khoảng 4,5, đo với
+    fade 2 s hai chiều), nên 60 s cố định có thể cắt mất fade dài hơn khoảng 12 s ảo (ngoại suy; tỉ số với fade dài:
+    cần xác minh). Quá giới hạn này mới coi là rfsim đứng."""
     return WALL_TIMEOUT_S + 10 * virtual_s
 
 

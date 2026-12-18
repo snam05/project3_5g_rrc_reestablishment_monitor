@@ -75,6 +75,10 @@ catalog_help() { # nhóm: mỗi tên một khối "tên  tiêu đề / cách gâ
 # Không ngắt fade.py giữa chừng (CLAUDE.md mục 7): mọi client fade.py chạy qua dcs (session riêng, Ctrl-C không tới);
 # fade_now và switch_cov chạy trong subshell bỏ qua INT, HUP nên chờ đủ mọi client và gộp log đường lên; trap INT của
 # lab.sh chạy khi subshell xong (xem run_cleanup).
+# Fade chạy nền mà run_cleanup phải chờ (fade_bg, fade_pid, fade_ul_pid) khởi động bằng { trap '' HUP; …; } &: PID lưu
+# lại là của chính tiến trình đó. Tiến trình nền tự bỏ qua INT (bash không bật job control) nhưng không bỏ qua HUP:
+# đóng terminal gửi HUP cho cả nhóm tiến trình, lớp bọc ngoài chết ngay dù fade bên trong còn chạy, run_cleanup thấy
+# PID đã mất nên không chờ.
 FADE_UL="${FADE_UL:-1}"
 need_ul_switch() { # tên kịch bản: dừng trước khi động vào lab nếu kịch bản đổi vùng phủ mà FADE_UL=0
   [ "$FADE_UL" = 1 ] || die "$1 đổi vùng phủ sang DU kia, cần FADE_UL=1: với FADE_UL=0 đường lên của DU mới vẫn đỗ ở" \
@@ -467,7 +471,8 @@ run_begin() { # nhãn thư mục, kind, name, [key=value của lệnh]; đặt d
 # fade.py không bị ngắt giữa lúc nói với telnet (CLAUDE.md mục 7): client của nó chạy trong session riêng (dcs), Ctrl-C
 # không tới. Fade chạy foreground (rlf, phần lớn scenario): bash chỉ chạy trap sau khi lệnh foreground xong, tức là
 # Ctrl-C có tác dụng khi fade xong. Fade chạy nền (fade_bg, fade_armed của fault) đã nhận tín hiệu: chờ nó xong (tối
-# đa 30 s mỗi tiến trình); fade.py của fault còn chờ tín hiệu: đóng FIFO để nó thấy stdin đóng và tự thoát, không fade.
+# đa 30 s mỗi tiến trình; tiến trình nền bỏ qua cả INT lẫn HUP nên Ctrl-C hay đóng terminal đều chờ được, xem
+# fade_now); fade.py của fault còn chờ tín hiệu: đóng FIFO để nó thấy stdin đóng và tự thoát, không fade.
 # Phần dọn chạy với set +e (một lệnh lỗi, kể cả ghi ra terminal đã đóng hay pipe đã đứt, không được dừng phần còn
 # lại), bỏ qua INT HUP TERM PIPE, ghi ra stdout/stderr gốc (fd 5, 6 của run_begin, không phải file mà hàm bị ngắt đang
 # ghi), và mọi lệnh dc từ đây chạy trong session riêng: Ctrl-C lần nữa không cắt ngang.
@@ -623,8 +628,8 @@ cmd_scenario() {
       ;;
     fallback | du-lost)
       say "fade 2 s (thời gian ảo) kênh từ $du, chạy nền"
-      fade_now "$dir/fade.txt" "$du" "$model" 2 &
-      fade_bg=$! # dừng giữa chừng thì run_cleanup chờ fade này xong
+      { trap '' HUP; fade_now "$dir/fade.txt" "$du" "$model" 2; } &
+      fade_bg=$! # dừng giữa chừng thì run_cleanup chờ fade này xong (bỏ qua HUP: xem fade_now)
       old_rnti="$(wait_ue_reestab_start "$trigger_iso" 30)"
       echo "old_rnti=$old_rnti" >> "$dir/params.txt"
       if [ "$name" = fallback ]; then
@@ -668,19 +673,20 @@ cmd_scenario() {
 # dòng khớp (đo trên lab: tín hiệu đi sau dòng log 5–30 ms, cộng một lệnh telnet tới UE).
 
 fade_armed() { # dir, du, model, giây [trễ]: fade.py chờ tín hiệu trên FIFO (fd 7: UE, fd 8: DU khi FADE_UL=1),
-  # chạy nền; đặt fade_pid, fade_ul_pid. Đầu ghi của FIFO chỉ lab.sh và fire_when giữ (tiến trình chạy nền sau đây
-  # đóng fd 7, 8): đóng cả hai thì fade.py đang chờ thấy stdin đóng và thoát, không fade.
+  # chạy nền (bỏ qua HUP: xem fade_now); đặt fade_pid, fade_ul_pid. Đầu ghi của FIFO chỉ lab.sh và fire_when giữ (tiến
+  # trình chạy nền sau đây đóng fd 7, 8): đóng cả hai thì fade.py đang chờ thấy stdin đóng và thoát, không fade (docker
+  # compose exec -T thật có chuyển EOF vào container không: cần xác minh).
   mkfifo "$1/.fire"
   exec 7<> "$1/.fire"
-  dcs exec -T oai-nr-ue python3 -u -c "$(cat "$lab_dir/fade.py")" "$4" --model "$3" --wait --delay "${5:-0}" \
-    < "$1/.fire" > "$1/fade.txt" 2>&1 7>&- &
+  { trap '' HUP; dcs exec -T oai-nr-ue python3 -u -c "$(cat "$lab_dir/fade.py")" "$4" --model "$3" --wait \
+    --delay "${5:-0}"; } < "$1/.fire" > "$1/fade.txt" 2>&1 7>&- &
   fade_pid=$!
   fade_ul_pid=""
   if [ "$FADE_UL" = 1 ]; then
     mkfifo "$1/.fire-ul"
     exec 8<> "$1/.fire-ul"
-    dcs exec -T "$2" python3 -u -c "$(cat "$lab_dir/fade.py")" "$4" --model 0 --wait --delay "${5:-0}" \
-      < "$1/.fire-ul" > "$1/fade-ul.txt" 2>&1 7>&- 8>&- &
+    { trap '' HUP; dcs exec -T "$2" python3 -u -c "$(cat "$lab_dir/fade.py")" "$4" --model 0 --wait \
+      --delay "${5:-0}"; } < "$1/.fire-ul" > "$1/fade-ul.txt" 2>&1 7>&- 8>&- &
     fade_ul_pid=$!
   else
     exec 8> /dev/null
@@ -764,7 +770,7 @@ cmd_fault() {
       fade_armed "$dir" "$du" "$model" 2 "${FAULT_DELAY:-0.01}"
       fire_when "$dir" "$du" 'Generating RA-Msg2 DCI'
       say "fade 2 s kênh từ $du, chạy nền; CU-CP rrc ctx_rel_req khi UE bắt đầu re-establish"
-      fade_now "$dir/fade-cause.txt" "$du" "$model" 2 7>&- 8>&- &
+      { trap '' HUP; fade_now "$dir/fade-cause.txt" "$du" "$model" 2; } 7>&- 8>&- &
       fade_bg=$!
       wait_ue_reestab_start "$trigger_iso" 30 > /dev/null
       telnet_cmd oai-cucp "rrc ctx_rel_req" | tee -a "$dir/action.txt" || rc=$?
@@ -1011,9 +1017,10 @@ TRÌNH TỰ MỘT LƯỢT rlf / scenario / fault
   Giá trị hiện tại: CAPTURE_PRE=$capture_pre CAPTURE_POST=$capture_post CAPTURE_IDLE=$capture_idle CAPTURE_MAX=$capture_max CAPTURE_WAIT=$capture_wait (giây, đồng hồ máy)
   Dừng giữa chừng (lỗi, Ctrl-C, đóng terminal) sau bước 4 thì params.txt ghi stop=aborted rc=<mã thoát>, không theo
   ba điều kiện trên: fault e1-pause được unpause CU-UP trước tiên; ping nền bị dừng; log tới lúc dừng được chép như
-  bước 7. fade.py không bị ngắt giữa chừng (từng làm UE crash): Ctrl-C trong lúc fade chạy thì lab.sh chờ fade xong
-  rồi mới dọn; fade.py của fault còn chờ tín hiệu thì tự thoát, không fade. Client docker của fade và của phần dọn
-  chạy trong session riêng nên Ctrl-C lần nữa không cắt ngang. Cần xác minh trên lab (mới thử bằng docker giả).
+  bước 7. fade.py không bị ngắt giữa chừng (từng làm UE crash): Ctrl-C hay đóng terminal trong lúc fade chạy thì
+  lab.sh chờ fade xong rồi mới dọn; fade.py của fault còn chờ tín hiệu thì tự thoát, không fade. Client docker của
+  fade và của phần dọn chạy trong session riêng nên Ctrl-C lần nữa không cắt ngang. Cần xác minh trên lab (mới thử
+  bằng docker giả).
   Mỗi lúc chỉ chạy một lượt.
 EOF
 }

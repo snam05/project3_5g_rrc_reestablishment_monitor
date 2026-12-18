@@ -1,4 +1,4 @@
-# Code review PR #7 và các thay đổi sửa lỗi (10/12/2026; lần hai 12/12/2026)
+# Code review PR #7 và các thay đổi sửa lỗi (10/12/2026; lần hai 12/12/2026; lần ba 19/12/2026)
 
 - Phạm vi review: PR #7 `lab-chuan-hoa-web` (merge `b83ae50`, so với `HEAD~1`), `/code-review max`.
 - Kết quả review: 15 lỗi (3 quan trọng, 6 có từ trước PR, 6 nhỏ), cộng 5 lỗi nhỏ bị cắt vì giới hạn 15 mục.
@@ -126,3 +126,32 @@ Cần xác minh trên máy lab (thêm vào mục 6):
    thì lab.sh dừng sau khi fade xong, lượt kế tiếp không đụng telnet UE của fade cũ.
 2. `fault e1-pause`, Ctrl-C hai lần nhanh: `docker compose ps --status running oai-cuup` thấy CU-UP sau unpause.
 3. Tỉ số wall/ảo 4,5 với fade dài (giới hạn của `rlf`).
+
+## 8. Review lần ba (19/12/2026)
+
+- Phạm vi: PR #8 `sua-loi-review-pr7` (merge `9524328`, so với `HEAD~1`), `/code-review max`. Kết quả: 1 lỗi đáng sửa,
+  3 lỗi nhỏ. Sửa trên branch `sua-loi-review-pr8`.
+- File đổi: `lab/lab.sh`, `lab/fade.py`, `tools/reest_oai/web/server.py`, `CONTEXT.md`, file này.
+
+| # | Chỗ | Lỗi | Cách sửa |
+|---|-----|-----|----------|
+| 29 | `lab.sh` `fade_now … &`, `fade_armed` | Đóng terminal (SIGHUP cho cả nhóm tiến trình) giết ngay lớp bọc ngoài của fade chạy nền (fallback, du-lost, fault msg4, no-complete, no-reconf, msg4-fb): chỉ subshell bên trong `fade_now` và client `setsid` bỏ qua HUP. `run_cleanup` thấy PID đã mất nên không chờ (#20 chưa hết với HUP): chép log khi kênh còn fade, lab.sh thoát khi fade.py còn chạy; fault: `fade-ul.txt` gộp vào `fade.txt` lúc fade.py phía UE còn ghi, các dòng `UL:` bị ghi đè. Ctrl-C không bị vì tiến trình nền tự bỏ qua INT. | Tiến trình nền được lưu PID khởi động bằng `{ trap '' HUP; …; } &`. |
+| 30 | `server.py` `NO_FADE` | `ft-no-drb` bị coi là không fade, nhưng run 20261203T175240Z-ft-no-drb có fade 2 s (chỉ đường xuống). Fault mà dòng kích hoạt không tới (fade.py thoát, không fade) lại hiện nhãn fade. | Bỏ `NO_FADE`: có fade khi `fade.txt` hoặc `fade-cause.txt` có dòng `ploss=` (fade.py in mỗi khi đổi path loss). |
+| 31 | `fade.py` `wall_limit` | "60 s cắt mất fade dài hơn khoảng 12 s ảo" là ngoại suy: fade hai chiều dài nhất từng đo 2,17 s ảo, fade 6 s chỉ đường xuống (wall/ảo khoảng 2,5). Trái CLAUDE.md mục 8. | Ghi "ngoại suy; tỉ số với fade dài: cần xác minh". |
+| 32 | `lab.sh` `fade_armed` | Comment khẳng định đóng FIFO thì fade.py thấy stdin đóng và thoát, mà mục 6.1 ghi việc này cần xác minh. Trái CLAUDE.md mục 8. | Ghi "cần xác minh" ngay trong comment. |
+
+Đã kiểm:
+
+- `bash -n`, `py_compile`, `node --check`, `python3 -m unittest discover -s tools/reest_oai/tests`: qua.
+- Nhãn fade trên 136 run trong `lab/runs`, so với `server.py` cũ: chỉ đổi 20261203T175240Z-ft-no-drb (không có ->
+  chỉ đường xuống).
+- `lab.sh` trong bản sao lab ở thư mục tạm, docker giả viết bằng Python (bắt lại SIGINT như Compose; fade.py giả in
+  `ploss=` và chạy 4 s), SIGHUP hoặc SIGINT gửi cả nhóm tiến trình như terminal; so với bản `9524328`:
+  - SIGHUP lúc fade nền đang chạy, `scenario fallback`, `fault msg4`, `fault msg4-fb`: cũ thoát trước khi fade cuối xong
+    1,5–2,4 s, `fault msg4` mất hết dòng `UL:`. Mới thoát sau fade cuối 0,5–0,6 s, đủ dòng `UL:`, `stop=aborted rc=129`.
+  - Không đổi: Ctrl-C lúc fade nền (`fallback`, `msg4`) vẫn chờ fade xong; `rlf 2` bình thường và SIGHUP lúc fade;
+    `msg4`, `msg4-fb`, `cell-change` bình thường; `msg4` không có dòng kích hoạt: hai fade.py thoát "stdin đóng", web
+    không hiện nhãn fade; `e1-pause` SIGHUP sau pause: CU-UP được unpause. Không còn tiến trình nào sót.
+
+Cần xác minh trên máy lab (thêm vào mục 6): đóng terminal (hoặc mất SSH) giữa `scenario fallback` và giữa
+`fault msg4`: lab.sh chờ fade xong rồi mới chép log, `fade.txt` đủ dòng `UL:`.
