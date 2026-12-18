@@ -48,9 +48,10 @@ LEGACY_KINDS = {
 }
 
 
-# Loại run không fade, và loại chỉ fade đường lên; mọi loại khác fade theo fade_ul trong params.txt.
-NO_FADE = {"sc-reestab", "ft-e1-pause", "ft-no-drb"}
+# Loại run chỉ fade đường lên; run khác có fade thì fade theo fade_ul trong params.txt.
 UL_ONLY = {"sc-ul-only"}
+# Log của fade.py trong thư mục run; fade-cause.txt: fade gây sự cố của fault msg4-fb (fade.txt là fade đúng lúc).
+FADE_LOGS = ("fade.txt", "fade-cause.txt")
 LOSS_DB_DEFAULT = 65.0  # thay bằng LOSS_DB đọc từ lab.sh nếu đọc được
 
 
@@ -108,11 +109,14 @@ def run_kind(kinds: dict, label: str, p: dict):
     return kinds.get(label, (label, ""))
 
 
-def fade_dir(label: str, p: dict):
+def fade_dir(label: str, p: dict, fade_log: str):
     """Chiều fade của run: "both", "dl", "ul" hoặc None (không fade). Run trước 4/12 không có fade_ul: chỉ đường xuống.
 
-    Không có params.txt (baseline, thư mục không do rlf/scenario/fault tạo): None. Mọi run gây sự cố đều có params.txt."""
-    if not p or label in NO_FADE:
+    Có fade hay không xét theo chính run: fade_log (các file FADE_LOGS) có dòng "ploss=" mà fade.py in mỗi khi đổi path
+    loss. Không xét theo loại run: loại cũ ft-no-drb có run fade (20261203T175240Z), có run không; fault mà dòng log
+    kích hoạt không tới thì fade.py thoát, không fade. Không có params.txt (baseline, thư mục không do
+    rlf/scenario/fault tạo): None. Mọi run gây sự cố đều có params.txt."""
+    if not p or "ploss=" not in fade_log:
         return None
     if label in UL_ONLY:
         return "ul"
@@ -254,7 +258,8 @@ class RunStore:
                 info["extra"][f] = p.read_text(errors="replace")[:20000]
         info["params"] = parse_params(info["extra"].get("params.txt", ""))
         info["title"], info["how"] = run_kind(self.kinds, info["label"], info["params"])
-        info["fade"] = fade_dir(info["label"], info["params"])
+        fade_log = "".join((d / f).read_text(errors="replace") for f in FADE_LOGS if (d / f).is_file())
+        info["fade"] = fade_dir(info["label"], info["params"], fade_log)
         if "trigger" in info["params"] and "until" not in info["params"]:
             # lab.sh ghi until= khi chép log xong; trước đó thư mục run chỉ có params.txt, ping.txt.
             info["capturing"] = True
