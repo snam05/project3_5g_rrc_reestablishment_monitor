@@ -153,5 +153,19 @@ Cần xác minh trên máy lab (thêm vào mục 6):
     `msg4`, `msg4-fb`, `cell-change` bình thường; `msg4` không có dòng kích hoạt: hai fade.py thoát "stdin đóng", web
     không hiện nhãn fade; `e1-pause` SIGHUP sau pause: CU-UP được unpause. Không còn tiến trình nào sót.
 
-Cần xác minh trên máy lab (thêm vào mục 6): đóng terminal (hoặc mất SSH) giữa `scenario fallback` và giữa
-`fault msg4`: lab.sh chờ fade xong rồi mới chép log, `fade.txt` đủ dòng `UL:`.
+Đã thử trên máy lab (19/12/2026, sau merge `2e35ae2`): `./lab.sh` chạy trong một pty, đóng pty (như đóng cửa sổ
+terminal) giữa lúc fade. Giờ UTC lấy từ log Docker (lệnh telnet `channelmod modify … ploss 10` trả kênh về).
+
+| Run | Đóng pty | Kênh UE, DU về 10 dB | `until=` | lab.sh thoát |
+|-----|----------|----------------------|----------|--------------|
+| 20261218T192803Z-sc-fallback (sau `rrc ctx_rel_req` 0,5 s) | 19:28:11,77 | 19:28:16,63, 16,75 | 19:28:17,92 | 19:28:35,70, mã 129 |
+| 20261218T192921Z-ft-msg4 (2 s sau khi fade đúng lúc bắt đầu) | 19:29:38,28 | 19:29:42,65, 42,72 | 19:29:43,63 | 19:30:02,10, mã 129 |
+
+- Cả hai: lab.sh chờ fade xong rồi mới chép log (`ue.log`, `du.log` của run có lệnh trả kênh), `fade.txt` đủ dòng
+  đường lên (4 dòng `UL oai-du:`; 5 dòng `UL:`), `stop=aborted rc=129`, không còn client docker nào trên host lúc
+  lab.sh thoát. `fault msg4`: `fire.txt` có dòng kích hoạt và "signal …", fade bắt đầu 0,33 s sau tín hiệu; FIFO đã
+  xóa. Mục 6.1 (EOF tới fade.py còn chờ tín hiệu) chưa thử trên lab.
+- Sau `fault msg4` dừng giữa chừng, UE kẹt: UE coi mình còn CONNECTED với RNTI mới, DU đã ngừng cấp lịch (UL failure
+  lúc fade), 111 s sau DU xin release ("request release after UL failure timer expiry"), ping vẫn không qua; phải
+  `down` + `up`. Bốn run `fault msg4` chạy đủ trước đây đều tự hồi sau 15–24 s, khi ping nền còn chạy. Có phải vì
+  ping nền dừng ngay sau fade (UE không có dữ liệu đường lên để phát hiện lỗi) không: cần xác minh.
