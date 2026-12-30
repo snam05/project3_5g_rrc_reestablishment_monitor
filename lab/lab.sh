@@ -72,7 +72,7 @@ catalog_help() { # nhóm: mỗi tên một khối "tên  tiêu đề / cách gâ
 
 # Fade đường xuống (model của DU ở UE) và, khi FADE_UL=1 (mặc định), đường lên (model 0 ở DU đó) cùng lúc. Hai bản
 # fade.py tự đếm thời gian ảo của rfsim nên cùng hết; lệch lúc bắt đầu là độ trễ docker exec (cỡ 0,1 s đồng hồ máy).
-# Không ngắt fade.py giữa chừng (CLAUDE.md mục 7): mọi client fade.py chạy qua dcs (session riêng, Ctrl-C không tới);
+# Để tránh ngắt fade.py giữa chừng, mọi client fade.py chạy qua dcs (session riêng, Ctrl-C không tới).
 # fade_now và switch_cov chạy trong subshell bỏ qua INT, HUP nên chờ đủ mọi client và gộp log đường lên; trap INT của
 # lab.sh chạy khi subshell xong (xem run_cleanup).
 # Fade chạy nền mà run_cleanup phải chờ (fade_bg, fade_pid, fade_ul_pid) khởi động bằng { trap '' HUP; …; } &: PID lưu
@@ -510,8 +510,8 @@ run_begin() { # nhãn thư mục, kind, name, [key=value của lệnh]; đặt d
 # Khi lệnh kết thúc (bình thường, die hay Ctrl-C): dọn tiến trình nền còn sót của lượt chạy; lab.sh không bỏ bộ hẹn
 # giờ unpause khi CU-UP còn pause (e1-pause); lượt dừng giữa lúc thu vẫn được chép log (như collect_run) và ghi
 # until= stop=aborted.
-# fade.py không bị ngắt giữa lúc nói với telnet (CLAUDE.md mục 7): client của nó chạy trong session riêng (dcs), Ctrl-C
-# không tới. Fade chạy foreground (rlf, phần lớn scenario): bash chỉ chạy trap sau khi lệnh foreground xong, tức là
+# Client của fade.py chạy trong session riêng (dcs) để Ctrl-C không ngắt kết nối telnet giữa chừng.
+# Fade chạy foreground (rlf, phần lớn scenario): bash chỉ chạy trap sau khi lệnh foreground xong, tức là
 # Ctrl-C có tác dụng khi fade xong. Fade chạy nền (fade_bg, fade_armed của fault) đã nhận tín hiệu: chờ nó xong (tối
 # đa 30 s mỗi tiến trình; tiến trình nền bỏ qua cả INT lẫn HUP nên Ctrl-C hay đóng terminal đều chờ được, xem
 # fade_now); fade.py của fault còn chờ tín hiệu: đóng FIFO để nó thấy stdin đóng và tự thoát, không fade.

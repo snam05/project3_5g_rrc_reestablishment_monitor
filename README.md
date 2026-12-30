@@ -2,8 +2,30 @@
 
 Giám sát thủ tục 5G RRC Reestablishment trên mô phỏng OpenAirInterface (RFsimulator).
 
-- Bối cảnh dự án: [CONTEXT.md](CONTEXT.md)
-- Định hướng triển khai: [docs/HUONG-DAN-TRIEN-KHAI.md](docs/HUONG-DAN-TRIEN-KHAI.md)
+## Chạy lab lần đầu
+
+Chuẩn bị máy Linux có Git, Bash, Python 3, Docker và Docker Compose từ 2.36.0. Máy cần hỗ trợ SCTP và có thiết bị `/dev/net/tun`. Mặc định lab dùng các CPU 1–3. Nếu cần đổi, đặt `OAI_LAB_CPUSET` trước khi chạy `up`.
+
+Từ thư mục gốc dự án, tải mã nguồn OAI và các image rồi khởi động lab.
+
+```bash
+lab/lab.sh setup
+lab/lab.sh pull
+lab/lab.sh up
+```
+
+Lệnh `up` hiển thị IP của UE trên `oaitun_ue1`, DU đang phục vụ và kết quả ping tới `192.168.72.135`. Nếu ping thất bại, xem `lab/lab.sh logs` và kiểm tra lại bằng `lab/lab.sh status` trước khi thu log.
+
+Khi ping thành công, thu một lượt bình thường để so sánh, rồi tăng suy hao hai chiều lên 65 dB trong 2 giây mô phỏng.
+
+```bash
+lab/lab.sh baseline
+lab/lab.sh rlf 2
+```
+
+Mỗi lượt được lưu trong một thư mục riêng dưới `lab/runs/`. Chạy `lab/lab.sh web start` rồi mở [trang phân tích](http://127.0.0.1:8765/) trên máy lab. Dùng `lab/lab.sh help scenario` và `lab/lab.sh help fault` để xem các kịch bản khác.
+
+Khi kết thúc, chạy `lab/lab.sh web stop` để tắt trang phân tích và `lab/lab.sh down` để gỡ các container và mạng của lab. Các lượt đã thu vẫn còn trên đĩa.
 
 ## Phân tích các lượt đã thu
 
@@ -68,9 +90,8 @@ Mã thoát 1 báo có `MISMATCH` hoặc lỗi phân tích, 2 báo tham số hay 
 
 `lab/lab.sh rlf`, `scenario` và `fault` khóa lượt chạy đồng thời bằng `flock`. Lab kiểm tra phản hồi ping sau 2 giây trước khi gây sự cố. Lượt lỗi kiểm tra ping, lỗi gây sự cố, lỗi phân tích, dừng giữa chừng hoặc chưa đủ log bị loại khỏi mẫu. Xem `lab/lab.sh help capture` để biết các mốc dừng.
 
+Để kiểm thử định dạng log, cần có mã nguồn OAI ở `lab/upstream/openairinterface5g` từ bước `setup`. Chạy bộ kiểm thử từ thư mục gốc.
+
 ```bash
-lab/lab.sh web start
 python3 -m unittest discover -s tools/reest_oai/tests
 ```
-
-Kiểm thử đối chiếu định dạng log cần checkout OAI ở `lab/upstream/openairinterface5g`.

@@ -1,8 +1,8 @@
 """Gửi lệnh tới telnet server của một softmodem OAI (CU-CP, DU hoặc UE) và in câu trả lời.
 
 Script chạy bên trong container (lab.sh đẩy nó qua stdin vào python3), nói chuyện với 127.0.0.1:9090.
-Mỗi lệnh đều đọc tới prompt "...> " trước khi gửi lệnh sau hoặc đóng socket: đóng sớm từng làm
-nr-uesoftmodem abort (xem CLAUDE.md mục 7).
+Sau mỗi lệnh, đọc tới prompt "...> " trước khi gửi lệnh tiếp theo hoặc đóng socket.
+Đóng socket quá sớm từng khiến nr-uesoftmodem dừng đột ngột.
 
 Ví dụ: python3 - "rrc ctx_rel_req 1"   (CU-CP)
        python3 - "ci force_reestab"     (DU)
