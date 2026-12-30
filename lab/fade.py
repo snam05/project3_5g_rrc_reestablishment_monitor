@@ -24,6 +24,7 @@ Thời gian giữ suy hao tính theo đồng hồ mẫu của RFsimulator (lện
 """
 
 import re
+import select
 import socket
 import sys
 import time
@@ -130,6 +131,19 @@ def switch(conn, src, dst, loss, nominal, ramp_s=0.0):
     print(f"path loss after: model {src}={path_loss(conn, src):g} model {dst}={path_loss(conn, dst):g}", flush=True)
 
 
+def release_current_ue(conn, rnti, deadline):
+    """du-lost dùng chính kết nối đang giữ fade. DU chỉ phục vụ một client telnet mỗi lần."""
+    if not re.fullmatch(r"[0-9a-fA-F]{1,4}", rnti):
+        raise SystemExit("du-lost: thiếu RNTI hợp lệ, bỏ lệnh release")
+    current = command(conn, "ci get_single_rnti")
+    print(f"$ ci get_single_rnti\n{current.strip()}", flush=True)
+    match = re.search(r"\bsingle UE RNTI ([0-9a-fA-F]{1,4})\b", current)
+    if not match or int(match[1], 16) != int(rnti, 16) or virtual_time(conn)[0] >= deadline:
+        raise SystemExit("du-lost: đã hết fade hoặc DU không còn giữ duy nhất RNTI cũ, bỏ lệnh release")
+    text = f"ci force_ue_release {rnti}"
+    print(f"$ {text}\n{command(conn, text).strip()}", flush=True)
+
+
 def main():
     parser = ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("seconds", nargs="?", type=float, default=2.0, help="thời gian giữ suy hao, tính bằng giây ảo")
@@ -141,8 +155,11 @@ def main():
     parser.add_argument("--ramp", type=float, default=0.0, help="đổi dần trong số giây ảo này (0 = một bước)")
     parser.add_argument("--set", type=float, metavar="DB", help="đặt path loss của --model thành DB, giữ nguyên")
     parser.add_argument("--wait", action="store_true", help="chờ một dòng trên stdin rồi mới fade")
+    parser.add_argument("--du-lost", choices=("0", "1"), help="nhận RNTI qua stdin trong fade, 1 nếu gây fade UL")
     parser.add_argument("--delay", type=float, default=0.0, help="với --wait: chờ thêm (giây, đồng hồ máy) sau tín hiệu")
     args = parser.parse_args()
+    if args.du_lost is not None and (args.wait or args.switch or args.set is not None or args.ramp):
+        parser.error("--du-lost chỉ dùng với fade cố định")
     if args.switch:
         with socket.create_connection(TELNET, timeout=5) as conn:
             switch(conn, args.switch[0], args.switch[1], args.loss, args.nominal, args.ramp)
@@ -170,10 +187,12 @@ def main():
         if abs(before - args.nominal) > 1e-6:
             raise SystemExit(f"path loss đang là {before} dB, không phải {args.nominal} dB; dừng để không chồng hai lần fade")
         wall_start = time.monotonic()
+        change_loss = args.du_lost != "0"
+        pending_release = args.du_lost is not None
         try:
             if args.ramp > 0 and not args.wait:
                 ramp(conn, [(m, args.nominal, args.loss)], args.ramp)
-            else:
+            elif change_loss:
                 set_path_loss(conn, m, args.loss)
             ts_start, rate = virtual_time(conn)
             ts_target = ts_start + round(args.seconds * rate)
@@ -183,11 +202,17 @@ def main():
                     raise TimeoutError("RFsimulator không chạy tới thời điểm ảo mong muốn")
                 time.sleep(0.02)
                 ts, _ = virtual_time(conn)
+                if pending_release and ts < ts_target and select.select([sys.stdin], [], [], 0)[0]:
+                    release_current_ue(conn, sys.stdin.readline().strip(), ts_target)
+                    pending_release = False
+            if pending_release:
+                raise SystemExit("du-lost: hết fade trước khi nhận RNTI, bỏ lệnh release")
             print(f"fade virtual={(ts - ts_start) / rate:.3f}s wall={time.monotonic() - wall_start:.3f}s", flush=True)
             if args.ramp > 0 and not args.wait:
                 ramp(conn, [(m, args.loss, args.nominal)], args.ramp)
         finally:
-            set_path_loss(conn, m, args.nominal)
+            if change_loss:
+                set_path_loss(conn, m, args.nominal)
         after = path_loss(conn, m)
         print(f"path loss after: {after:.6f}", flush=True)
         if abs(after - args.nominal) > 1e-6:

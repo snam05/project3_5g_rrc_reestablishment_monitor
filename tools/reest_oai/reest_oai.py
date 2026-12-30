@@ -15,19 +15,19 @@ Quy tắc:
   - Mỗi bản tin nghiệp vụ trong thiết kế OAI phải có bằng chứng log trực tiếp. Không có trạng thái
     "inferred": không suy một bản tin từ bước sau.
   - Chỉ dùng log gNB (du.log, du2.log, cucp.log, cuup.log): ngoài thực tế không lấy được log UE, log AMF.
-  - Bản tin giữa hai node gNB (F1AP, F1-U, E1AP) cần bằng chứng ở CẢ phía gửi và phía nhận. Thiếu một phía
-    -> BLOCKED, ghi rõ phía thiếu và chuỗi log mong đợi.
+  - Bản tin giữa hai node gNB (F1AP, F1-U, E1AP) cần bằng chứng ở CẢ phía gửi và phía nhận.
+    Ghi rõ phía thiếu và chuỗi log mong đợi. Thiếu debug ở #25 hoặc #57 nhưng CU-CP nhận đủ
+    hai Complete thì ghi RRC_CONFIRMED, giữ bản tin thiếu bằng chứng ở INCOMPLETE.
   - Bản tin Uu chỉ có phía DU: UE -> DU cần DU nhận; DU -> UE cần DU gửi, và được xác nhận bằng bản tin UE gửi lên
     sau đó (REPLIES). NGAP chỉ có phía CU-CP.
   - Mỗi thủ tục class 1 (có Response/Complete theo ASN.1) có Response trong cùng bước nghiệp vụ.
-  - FAIL-FAST: sau bản tin BLOCKED, các bản tin sau là NOT_ANALYZED.
+  - Dừng nhánh bị chặn. Nhánh RRC #48–55 chạy song song với E1 #45–47.
   - Thứ tự và tên bản tin theo mã OAI (không theo doc/RRC/rrc-dev.md, xem ghi chú DOC_DEVIATIONS).
 
-Đầu vào: thư mục run của `lab.sh rlf|scenario` (du.log, [du2.log], cucp.log, cuup.log). ue.log và core.log
+Đầu vào: thư mục run của `lab.sh rlf|scenario|fault` (du.log, [du2.log], cucp.log, cuup.log). ue.log và core.log
 nếu có trong thư mục đều bị bỏ qua.
-Log CU-CP/DU cần `--log_config.ASN1_debug 1` để có XER của PDU F1AP nhận được; thiếu XER thì các bản
-tin F1AP mà phía nhận không có log riêng (DU nhận DLRRCMessageTransfer, UEContextModificationRequest)
-sẽ BLOCKED.
+Log CU-CP/DU cần `--log_config.ASN1_debug 1` để có XER của PDU F1AP nhận được. Thiếu XER thì
+không thể kiểm đủ các bản tin F1AP mà phía nhận không có log riêng.
 ====================================================================================================
 """
 
@@ -52,6 +52,10 @@ OAI_COMMIT = "75d439de6f4fb37c7e53b21774273f172f18cecb"
 TOL = 0.003
 # Thời gian chờ mặc định cho một bằng chứng sau bằng chứng trước (giây).
 WAIT = 5.0
+# Cửa sổ ghép thông thường của parser, không phải timer của OAI.
+E1_WINDOW = 1.0
+# NR SRB1 dùng SN 12 bit và luôn có MAC-I (nr_pdcp_entity.c:68–86).
+SRB_OVERHEAD = 2 + 4
 # Log của nguồn thiếu bằng chứng kết thúc trong khoảng này sau bằng chứng cuối -> INCOMPLETE thay vì BLOCKED.
 # Khi đang thu (lab.sh, --check) dùng --gap = CAPTURE_WAIT để không chốt "chặn" lúc log còn chạy.
 INCOMPLETE_GAP = 1.0
@@ -59,7 +63,7 @@ INCOMPLETE_GAP = 1.0
 # trước) mới coi là chặn. #2 của phiên chỉ có UL failure: UE dò cell tới khi đồng bộ hoặc T311 hết.
 SETTLE_MIN = {2: 15.0}
 # Phiên chỉ có UL failure: chờ chừng này giây (log DU) mà CU-CP không nhận request với C-RNTI đó -> UE không
-# re-establish. T311 thực đo hết sau khoảng 7.7 s trên RFsimulator (run 20261202T134603Z), cộng T301 1 s và RA.
+# re-establish. Đây là cửa sổ quan sát theo đồng hồ máy, độc lập với T311/T301 của UE.
 NO_REEST_WAIT = 15.0
 # Request có C-RNTI R: tìm UL failure của R trong chừng này giây trước t_req.
 UL_FAIL_LOOKBACK = 60.0
@@ -150,6 +154,9 @@ class Outcome(Enum):
     DROPPED = "DROPPED"
     FAILED = "FAILED"
     INCOMPLETE = "INCOMPLETE"
+    ANALYSIS_ERROR = "ANALYSIS_ERROR"
+    E1_LATE = "E1_LATE"
+    RRC_CONFIRMED = "RRC_CONFIRMED"  # đủ hai Complete ở CU-CP, thiếu log debug để kiểm toàn tuyến
 
 
 class BusinessStep:
@@ -381,14 +388,27 @@ def parse_log_file(path: str, source: Source) -> Tuple[List[LogRecord], List[str
     def add_text(text: str, idx: int):
         """Dòng không có tiền tố OAI: thuộc khối XER đang mở, hoặc mở/tiếp khối XER in thẳng."""
         nonlocal bare_owner, bare_root
-        if open_blk is not None:
+        # Một luồng E1AP có thể in START ... END bao quanh thẻ đóng RRC của
+        # luồng khác. Phải đóng đúng chủ, tránh nuốt mọi UL-DCCH về sau.
+        if bare_root and text == f"</{bare_root}>":
+            bare_owner.xer_lines.append(text)
+            bare_owner.line_end = idx
+            bare_owner = bare_root = None
+            return
+        if text in ("<UL-DCCH-Message>", "<DL-DCCH-Message>", "<UL-CCCH-Message>", "<DL-CCCH-Message>"):
+            bare_owner = bare_root = None
+            if last is not None and last is not open_blk:
+                bare_owner, bare_root = last, text[1:-1]
+                last.xer_kind = last.xer_kind or "BARE"
+                last.xer_lines.append(text)
+                last.line_end = idx
+                return
+        if open_blk is not None and not (bare_owner and bare_owner.line > open_blk.line):
             open_blk.xer_lines.append(text)
             return
         if bare_root is not None and bare_owner is not None:
             bare_owner.xer_lines.append(text)
             bare_owner.line_end = idx
-            if text == f"</{bare_root}>":
-                bare_root = None
             return
         rm = RE_XER_ROOT.match(text)
         if rm and last is not None:
@@ -1402,32 +1422,52 @@ class PacketParserFramework:
     @staticmethod
     def _f1_ul_rrc(S: ProcedureSession, r: MessageResult, t0: float, what: str):
         c = S.ctx
-        du = S.find(D, r'DU Task Received F1AP_UL_RRC_MESSAGE', t0 - TOL, t0 + 0.5)
+        task = r'DU Task Received F1AP_UL_RRC_MESSAGE'
+        expected = S.r(50).details.get("sdu_size") if r.msg_def.msg_id == 51 else None
+        if expected is not None:
+            # Thread F1 có thể xử lý nhiều gói SRB1 trong 3 ms dung sai.
+            size = S.find(D, rf'size ({expected}) UE RNTI {rx_rnti(c.new_rnti)} in SRB (1)\b', t0, t0 + 0.5)
+            du = S.find(D, task, t0, size.t if size else t0 + 0.5, last=bool(size))
+        else:
+            du = S.find(D, task, t0 - TOL, t0 + 0.5)
+            ts = du.t if du else t0
+            size = S.find(D, rf'size (\d+) UE RNTI {rx_rnti(c.new_rnti)} in SRB (\d+)', ts - TOL, ts + 0.5)
         r.need("SEND", "DU F1AP: DU Task Received F1AP_UL_RRC_MESSAGE", D, du)
         ts = du.t if du else t0
-        size = S.find(D, rf'size (\d+) UE RNTI {rx_rnti(c.new_rnti)} in SRB (\d+)', ts - TOL, ts + 0.5)
-        r.opt("SEND", "DU F1AP: size/RNTI/SRB", size)
+        if expected is not None:
+            r.need("SEND", f"DU F1AP: size {expected}, RNTI và SRB1 của #50", D, size)
+        else:
+            r.opt("SEND", "DU F1AP: size/RNTI/SRB", size)
         t1 = S.until_next(D, r'DU Task Received F1AP_UL_RRC_MESSAGE', ts, 1.0)
-        cu_t1 = t1
+        ind = None
         if size is not None:
             # DU có thể gửi bản UL kế tiếp (ví dụ MeasurementReport khi có cell lân cận) trước khi CU-CP nhận bản
             # này: ghép theo SRB + kích thước ở CU-CP thay vì chặn ở lần gửi kế tiếp của DU.
-            ind = S.find(C, rf'calling pdcp_data_ind for SRB {size.g(2)} with size {size.g(1)}\b', ts - TOL, ts + 1.0)
+            ue = rf'\[UE {c.cu_ue_id}\] ' if expected and c.cu_ue_id is not None else ''
+            ind = S.find(C, ue + rf'calling pdcp_data_ind for SRB {size.g(2)} with size {size.g(1)}\b', ts - TOL, ts + 1.0)
             if ind is not None:
                 # XER và CU_handle_UL_RRC_MESSAGE_TRANSFER in ngay trước dòng pdcp_data_ind của chính bản tin đó
-                cu_t1 = ind.t
-                cu = S.find_xer(C, ts - TOL, cu_t1, root="F1AP-PDU", proc=13, kind="initiatingMessage",
-                                direction="DEC", pred=lambda x: x.ie_int(41) == c.new_rnti, last=True)
-                handler = S.find(C, r'CU_handle_UL_RRC_MESSAGE_TRANSFER', (cu.t if cu else ts) - TOL, cu_t1, last=True)
+                cu = S.find_xer(C, ts - TOL, ind.t, root="F1AP-PDU", proc=13, kind="initiatingMessage",
+                                direction="DEC", last=True)
+                handler = S.find(C, r'CU_handle_UL_RRC_MESSAGE_TRANSFER', (cu.t if cu else ts) - TOL, ind.t, last=True)
                 r.opt("RECV", "CU-CP F1AP: pdcp_data_ind cùng SRB và kích thước", ind)
-        if cu_t1 is t1:
+        if ind is None:
             cu = S.find_xer(C, ts - TOL, t1, root="F1AP-PDU", proc=13, kind="initiatingMessage", direction="DEC",
                             pred=lambda x: x.ie_int(41) == c.new_rnti)
             handler = S.find(C, r'CU_handle_UL_RRC_MESSAGE_TRANSFER', (cu.t if cu else ts) - TOL, t1)
+        if expected and ind is None:
+            r.need("RECV", "CU-CP F1AP: pdcp_data_ind đúng UE, SRB1 và kích thước #50", C, None)
         if cu is not None:
             r.need("RECV", f"CU-CP F1AP: XER proc 13 ULRRCMessageTransfer ({what})", C, cu)
             r.opt("RECV", "CU-CP F1AP: CU_handle_UL_RRC_MESSAGE_TRANSFER", handler)
             r.details.update(cu_ue_id=cu.xer.ie_int(40), du_ue_id=cu.xer.ie_int(41), srb=cu.xer.ie_int(64))
+            if ind is not None:
+                for key, value in (("cu_ue_id", c.cu_ue_id), ("du_ue_id", c.new_rnti), ("srb", int(size.g(2)))):
+                    if value is not None and r.details[key] not in (None, value):
+                        return r.block(f"F1AP {key}={r.details[key]} khác giá trị chờ {value}", hit=cu)
+                container = re.search(r'<RRCContainer>([\s0-9A-Fa-f]+)</RRCContainer>', cu.xer.text)
+                if container and len(re.sub(r'\s', '', container[1])) != 2 * int(size.g(1)):
+                    return r.block("Kích thước RRCContainer khác SDU SRB1", hit=cu)
         else:
             r.need("RECV", "CU-CP F1AP: CU_handle_UL_RRC_MESSAGE_TRANSFER (không có XER)", C, handler)
         if size is not None:
@@ -1441,10 +1481,12 @@ class PacketParserFramework:
     def rrc_reestablishment_complete(S: ProcedureSession, r: MessageResult):
         c = S.ctx
         t0 = S.rt(33, "RECV")
-        ind = S.find(C, r'calling pdcp_data_ind for SRB 1', t0 - TOL, t0 + 0.5)
+        ind = next((Hit(e.rec) for e in S.r(33).ev("RECV") if "calling pdcp_data_ind" in e.rec.msg), None)
+        if ind is None:
+            ind = S.find(C, rf'\[UE {c.cu_ue_id}\] calling pdcp_data_ind for SRB 1', t0 - TOL, t0 + 0.5)
         r.need("SEND", "CU-CP F1AP -> PDCP: pdcp_data_ind SRB1", C, ind)
         ts = ind.t if ind else t0
-        rrc = S.find(C, rf'\[UL\] \(cellID \w+, UE ID (\d+) RNTI {rx_hex(c.new_rnti)}\) Received RRCReestablishmentComplete',
+        rrc = S.find(C, rf'\[UL\] \(cellID \w+, UE ID {c.cu_ue_id} RNTI {rx_hex(c.new_rnti)}\) Received RRCReestablishmentComplete',
                      ts - TOL, ts + 0.5)
         r.need("RECV", "CU-CP RRC: Received RRCReestablishmentComplete (t_rrc)", C, rrc)
         xer = S.find_xer(C, ts - TOL, (rrc.t if rrc else ts + 0.5) + TOL, root="UL-DCCH-Message",
@@ -1452,12 +1494,12 @@ class PacketParserFramework:
         r.opt("PROC", "XER UL-DCCH rrcReestablishmentComplete", xer)
         r.opt("PROC", "CU-CP RRC: Processing NR_RRCReestablishmentComplete",
               S.find(C, r'Processing NR_RRCReestablishmentComplete', ts - TOL, ts + 0.5))
-        if rrc is not None:
-            c.mark("t_rrc", rrc.t)
         if xer is not None:
             r.details["xid"] = xer.xer.xid
             if c.xid_reest is not None and xer.xer.xid != c.xid_reest:
                 return r.block(f"xid của Complete ({xer.xer.xid}) khác RRCReestablishment ({c.xid_reest})")
+        if rrc is not None:
+            c.mark("t_rrc", rrc.t)
 
     # ---------------------------------------------------------------- Step 15: cùng cell, F1 UE Context Modification
     @staticmethod
@@ -1600,8 +1642,27 @@ class PacketParserFramework:
         else:
             r.need("SEND", "CU-CP E1AP: e1apCUCP_send_BEARER_CONTEXT_MODIFICATION_REQUEST", C, send)
         t_tx = send.t if send else ts
-        rcv = S.find(P, r'UE (\d+): updating PDU session ID (\d+) \((\d+) setup, (\d+) modify bearers\)',
-                     lo("rcv", t_tx - TOL), t_tx + 1.0)
+        pattern = r'UE (\d+): updating PDU session ID (\d+) \((\d+) setup, (\d+) modify bearers\)'
+        up_id = enc.xer.ie_tag_int("GNB-CU-UP-UE-E1AP-ID") if enc else None
+        pdu_id = enc.xer.ie_tag_int("pDU-Session-ID") if enc else None
+
+        def matches(m, rec):
+            return ((up_id is None or int(m[1]) == up_id)
+                    and (pdu_id is None or int(m[2]) == pdu_id))
+
+        rcv = S.find(P, pattern, lo("rcv", t_tx - TOL), t_tx + E1_WINDOW, pred=matches)
+        # #45 chạy song song với RRC. Chỉ nhận bằng chứng muộn khi có đủ
+        # định danh, trong cùng phiên và trước Request kế tiếp.
+        if (not rcv and r.msg_def.msg_id == 45 and send and enc and up_id is not None
+                and pdu_id is not None and c.cu_ue_id is not None
+                and enc.xer.ie_tag_int("GNB-CU-CP-UE-E1AP-ID") == c.cu_ue_id):
+            nxt = S.find(C, r'e1apCUCP_send_BEARER_CONTEXT_MODIFICATION_REQUEST', t_tx + 1e-6, S.t_end)
+            end = nxt.t - TOL if nxt else S.t_end
+            candidates = [h for h in S.find_all(P, pattern, t_tx + E1_WINDOW, end) if matches(h.m, h.rec)]
+            if len(candidates) == 1:
+                rcv = candidates[0]
+                r.details["late_ms"] = round((rcv.t - t_tx) * 1000, 3)
+                r.warn(f"CU-UP xử lý sau {r.details['late_ms']} ms, vượt cửa sổ ghép {E1_WINDOW:g} s của tool")
         x["rcv"] = rcv.t if rcv else None
         # SCTP_DATA_IND in ngay trước 'updating PDU session' của chính lần này
         r.opt("RECV", "CU-UP E1AP: CUUP received SCTP_DATA_IND",
@@ -1656,7 +1717,8 @@ class PacketParserFramework:
         # nhau vài µs, trước khi CU-CP decode bản đầu (lab 20261204T094230Z-sc-crossfade). SCTP giữ thứ tự nên
         # bản decode đầu tiên sau lần trao đổi trước (lo) là của Response này.
         t1 = ts + 1.0
-        dec = S.find_xer(C, lo("dec", ts - TOL), t1, root="E1AP-PDU", proc=9, kind="successfulOutcome", direction="DEC")
+        dec = S.find_xer(C, lo("dec", ts - TOL), t1, root="E1AP-PDU", proc=9, kind="successfulOutcome", direction="DEC",
+                         pred=lambda x: x.ie_int(2) in (None, c.cu_ue_id) and x.ie_int(3) in (None, c.cuup_ue_id))
         x["dec"] = dec.t if dec else None
         if dec is not None:
             r.need("RECV", "CU-CP E1AP: XER decode proc 9 BearerContextModificationResponse", C, dec)
@@ -1755,7 +1817,29 @@ class PacketParserFramework:
     # ---------------------------------------------------------------- Step 15: RRCReconfigurationComplete
     @staticmethod
     def uu_reconfiguration_complete(S: ProcedureSession, r: MessageResult):
-        PacketParserFramework._uu_ul_srb1(S, r, S.rt(49, "SEND"), "RRCReconfigurationComplete")
+        # Có thể có MeasurementReport trước, sau hoặc cùng lúc với Complete.
+        # Tìm ngược từ dòng decode của chính UE, rồi đối chiếu độ dài SDU.
+        c = S.ctx
+        t0 = S.rt(49, "SEND")
+        complete = S.find(C, rf'UE ID {c.cu_ue_id} RNTI {rx_hex(c.new_rnti)}\) Received RRCReconfigurationComplete\b',
+                          t0 - TOL, t0 + 4.0)
+        decode = S.find(C, rf'UE {c.cu_ue_id}: Decoding DCCH 1 size (\d+)', t0 - TOL,
+                        complete.t, last=True) if complete else None
+        expected = int(decode.g(1)) + SRB_OVERHEAD if decode else None
+        upper = min(t0 + 3.0, complete.t + TOL) if complete else t0 + 3.0
+        hits = S.find_all(D, rf'Delivering SDU \(ue_id {c.new_rnti} is_srb 1 rb_id 1\) size (\d+)', t0 - TOL, upper)
+        if expected is not None:
+            hits = [h for h in hits if int(h.g(1)) == expected]
+        label = "DU RLC: Delivering SDU SRB1 (RRCReconfigurationComplete)"
+        if expected is not None:
+            label += f", size {expected}"
+        if len(hits) > 1:
+            label += " (nhiều SDU phù hợp, chưa xác định được gói)"
+        du = r.need("RECV", label, D, hits[0] if len(hits) == 1 else None)
+        if du:
+            r.details["sdu_size"] = int(du.g(1))
+            if complete and not decode:
+                r.warn("Thiếu độ dài DCCH để đối chiếu SDU SRB1")
 
     @staticmethod
     def f1_ul_rrc_reconf_complete(S: ProcedureSession, r: MessageResult):
@@ -1765,7 +1849,8 @@ class PacketParserFramework:
     def rrc_reconfiguration_complete(S: ProcedureSession, r: MessageResult):
         c = S.ctx
         t0 = S.rt(51, "RECV")
-        ind = S.find(C, r'calling pdcp_data_ind for SRB 1', t0 - TOL, t0 + 0.5)
+        # Dùng lại chính PDU đã ghép ở #51. Một SDU khác có thể chỉ cách vài µs.
+        ind = next((Hit(e.rec) for e in S.r(51).ev("RECV") if "calling pdcp_data_ind" in e.rec.msg), None)
         r.need("SEND", "CU-CP F1AP -> PDCP: pdcp_data_ind SRB1", C, ind)
         ts = ind.t if ind else t0
         for pattern, text, ref in ((r'Received RRC Reconfiguration Complete with xid (\d+) while no transaction is ongoing',
@@ -1775,21 +1860,26 @@ class PacketParserFramework:
             bad = S.find(C, pattern, ts - TOL, ts + 0.5)
             if bad is not None:
                 return r.block(f"CU-CP RRC: {text}", hit=bad, ref=ref)
-        rrc = S.find(C, rf'\[UL\] \(cellID \w+, UE ID (\d+) RNTI {rx_hex(c.new_rnti)}\) Received RRCReconfigurationComplete',
+        rrc = S.find(C, rf'\[UL\] \(cellID \w+, UE ID {c.cu_ue_id} RNTI {rx_hex(c.new_rnti)}\) Received RRCReconfigurationComplete',
                      ts - TOL, ts + 0.5)
         r.need("RECV", "CU-CP RRC: Received RRCReconfigurationComplete (t_cfg)", C, rrc)
-        xer = S.find_xer(C, ts - TOL, (rrc.t if rrc else ts + 0.5) + TOL, root="UL-DCCH-Message",
-                         rrc_msg="rrcReconfigurationComplete")
+        # Một dòng PDCP có thể xen giữa dòng Decoding và thẻ <UL-DCCH-Message>.
+        end = rrc.t if rrc else ts + 0.5
+        decode = S.find(C, rf'\bUE {c.cu_ue_id}: Decoding DCCH 1 size \d+', ts - TOL, end, last=True)
+        xer = S.find_xer(C, decode.t if decode else ts - TOL, end, root="UL-DCCH-Message",
+                         rrc_msg="rrcReconfigurationComplete", last=True)
         r.opt("PROC", "XER UL-DCCH rrcReconfigurationComplete", xer)
         ongoing = S.find(C, r'transaction (\d+) still ongoing for action (\d+)', ts - TOL, ts + 0.5)
         if ongoing is not None:
             r.warn("còn transaction RRC khác đang chờ", ongoing, ref=f"{RRC_C}:2351")
-        if rrc is not None:
-            c.mark("t_cfg", rrc.t)
-        if xer is not None:
+        if xer is not None and xer.xer.xid is not None:
             r.details["xid"] = xer.xer.xid
             if c.xid_reconf is not None and xer.xer.xid != c.xid_reconf:
                 return r.block(f"xid Complete ({xer.xer.xid}) khác RRCReconfiguration ({c.xid_reconf})")
+        elif rrc:
+            r.warn("Thiếu XID trong XER UL-DCCH, chưa đối chiếu được giao dịch RRC")
+        if rrc is not None:
+            c.mark("t_cfg", rrc.t)
 
     # ---------------------------------------------------------------- Step 16: báo DU, DU re-establish RLC
     @staticmethod
@@ -1841,7 +1931,8 @@ class PacketParserFramework:
     def du_drb_ul_sdu(S: ProcedureSession, r: MessageResult):
         c = S.ctx
         t0 = c.t("t_cfg")
-        sdu = S.find(D, rf'Delivering SDU \(ue_id {c.new_rnti} is_srb 0 rb_id (\d+)\) size (\d+)', t0 - TOL, t0 + 10.0)
+        sdu = S.find(D, rf'Delivering SDU \(ue_id {c.new_rnti} is_srb 0 rb_id (\d+)\) size (\d+)', t0 - TOL, t0 + 10.0,
+                     pred=lambda m, rec: int(m[1]) in c.drbs_reest)
         r.need("RECV", "DU RLC: Delivering SDU DRB (gói UL đầu tiên sau re-establishment)", D, sdu)
         if sdu is not None:
             r.details.update(drb=int(sdu.g(1)), size=int(sdu.g(2)))
@@ -1854,13 +1945,16 @@ class PacketParserFramework:
             return r.block("không biết TEID F1-U phía CU-UP (bước E1 chưa cho ra 'Update tunnel TEID incoming')")
         teid = f"0x{c.f1u_teid_in:x}"
         # DU: "sending a packet to UE:RAB:TEID <RNTI hex>/<bearer>/<TEID phía CU-UP>"
-        du = S.find(D, rf'sending a packet to UE:RAB:TEID {rx_hex(c.new_rnti)}/\d+/{teid}\b', t0 - TOL, t0 + 0.5)
+        drb = S.r(56).details["drb"]
+        du = S.find(D, rf'sending a packet to UE:RAB:TEID {rx_hex(c.new_rnti)}/{drb}/{teid}\b', t0 - TOL, t0 + 0.5)
         if du is None and not S.az.has_pattern(S.real(D), r'\[GTPU\]\s+D '):
-            r.missing.append(("SEND", f"DU GTP-U: sending a packet to TEID {teid} (DU không bật gtpu_log_level debug)", D))
+            r.details["no_gtpu_debug"] = True
+            r.missing.append(("SEND", f"DU GTP-U: sending a packet to TEID {teid} (không thấy log debug GTP-U ở DU)", D))
         else:
             r.need("SEND", f"DU GTP-U: gửi G-PDU tới TEID {teid}", D, du)
         ts = du.t if du else t0
-        cu = S.find(P, rf'Received a (\d+) bytes packet for: TEID:{teid}\b', ts - TOL, ts + 1.0)
+        size = S.r(56).details["size"]
+        cu = S.find(P, rf'Received a ({size}) bytes packet for: TEID:{teid}\b', ts - TOL, ts + 1.0)
         r.need("RECV", f"CU-UP GTP-U: nhận G-PDU TEID {teid}", P, cu)
         if cu is not None:
             c.mark("t_drb_rx", cu.t)
@@ -1870,12 +1964,13 @@ class PacketParserFramework:
     def cuup_pdcp_deliver(S: ProcedureSession, r: MessageResult):
         c = S.ctx
         t0 = S.rt(57, "RECV")
-        dlv = S.find(P, r'deliver_sdu_drb\(\) \(drb (\d+)\) sending message to SDAP size (\d+)', t0 - TOL, t0 + 1.0)
+        drb = S.r(56).details["drb"]
+        dlv = S.find(P, rf'deliver_sdu_drb\(\) \(drb ({drb})\) sending message to SDAP size (\d+)', t0, t0 + 1.0)
         r.need("PROC", "CU-UP PDCP: deliver_sdu_drb -> SDAP (t_drb)", P, dlv)
         if dlv is None:
             return
         c.mark("t_drb", dlv.t)
-        reord = S.find(P, r'check_t_reordering: entity \(DRB\) (\d+)', t0 - TOL, dlv.t + TOL)
+        reord = S.find(P, rf'check_t_reordering: entity \(DRB\) ({drb})\b', t0 - TOL, dlv.t + TOL)
         if reord is not None:
             r.opt("PROC", "CU-UP PDCP: t-Reordering hết hạn trước khi giao", reord)
             r.details["reordering_wait_ms"] = round((dlv.t - t0) * 1000, 3)
@@ -2378,6 +2473,7 @@ class ReestablishmentFlowAnalyzer:
         self._sorted: Dict[Source, Tuple[List[LogRecord], List[float]]] = {}
         self.last_mono: Dict[Source, float] = {}
         self.sessions: List[ProcedureSession] = []
+        self.self_recoveries = 0
         self.notes: List[str] = []
 
     def load_logs(self):
@@ -2392,9 +2488,9 @@ class ReestablishmentFlowAnalyzer:
         for src in DU_SOURCES + (Source.CUCP,):
             recs = self.records.get(src, [])
             active = any("Task Received F1AP_" in r.msg for r in recs) if src in DU_SOURCES else True
-            if recs and active and not any(r.xer_kind in ("DEC", "ENC") for r in recs):
-                self.notes.append(f"{LOG_FILES[src]}: không có khối 'ASN1 ... PRINT START' (ASN1_debug tắt): bản tin "
-                                  "F1AP/E1AP chỉ có log ITTI ở phía nhận sẽ BLOCKED")
+            if recs and active and not self.has_asn1_debug(src):
+                self.notes.append(f"{LOG_FILES[src]}: không thấy khối 'ASN1 ... PRINT START', "
+                                  "không thể kiểm tra đầy đủ các IE của F1AP/E1AP")
             if recs and not any(r.func for r in recs[:200]):
                 self.notes.append(f"{LOG_FILES[src]}: không có '(hàm:dòng)' (thiếu global_log_options line_num,function)")
 
@@ -2404,9 +2500,12 @@ class ReestablishmentFlowAnalyzer:
             self._sorted[src] = (recs, [r.mono for r in recs])
         return self._sorted[src]
 
+    def has_asn1_debug(self, src: Source) -> bool:
+        return any(r.xer_kind in ("DEC", "ENC") for r in self.records.get(src, []))
+
     def has_pattern(self, src: Source, pattern: str) -> bool:
         rx = R(pattern)
-        return any(rx.search(r.raw) for r in self.records.get(src, [])[:20000])
+        return any(rx.search(r.raw) for r in self.records.get(src, []))
 
     def ul_failure_bursts(self) -> List[Hit]:
         """Đợt UL failure ở DU: dòng 'Detected UL Failure' đầu tiên của một RNTI; các dòng sau cùng RNTI thuộc cùng
@@ -2439,19 +2538,19 @@ class ReestablishmentFlowAnalyzer:
         rx_a = R(RE_ANCHOR)
         anchors = [Hit(r, m) for r in self.sorted_records(Source.CUCP)[0] for m in [rx_a.search(r.msg)] if m]
         bursts = self.ul_failure_bursts()
-        recovered: Dict[int, List[float]] = {}
+        recovered = {}
         for src in DU_SOURCES:
             for rec in self.sorted_records(src)[0]:
                 m = R(RE_RA_CRNTI_DONE).search(rec.msg)
                 if m:
-                    recovered.setdefault(int(m.group(1), 16), []).append(rec.mono)
+                    recovered.setdefault((src, int(m.group(1), 16)), []).append(rec.mono)
         used = set()
         items: List[Tuple[float, Optional[Hit], Optional[Hit]]] = []
         for a in anchors:
             old = int(a.g(2), 16)
             cand = [u for u in bursts if id(u) not in used and int(u.g(1), 16) == old
                     and a.t - UL_FAIL_LOOKBACK <= u.t <= a.t + TOL
-                    and not any(u.t < t < a.t for t in recovered.get(old, []))]
+                    and not any(u.t < t < a.t for t in recovered.get((u.rec.source, old), []))]
             uf = cand[-1] if cand else None
             if uf is not None:
                 used.add(id(uf))
@@ -2461,7 +2560,8 @@ class ReestablishmentFlowAnalyzer:
                 continue
             rnti = int(u.g(1), 16)
             nxt_req = min((a.t for a in anchors if int(a.g(2), 16) == rnti and a.t > u.t), default=float("inf"))
-            if any(u.t < t < nxt_req for t in recovered.get(rnti, [])):
+            if any(u.t < t < nxt_req for t in recovered.get((u.rec.source, rnti), [])):
+                self.self_recoveries += 1
                 continue        # UE quay lại bằng RA C-RNTI: tự hồi, không phải re-establishment
             items.append((u.t, None, u))
         items.sort(key=lambda x: x[0])
@@ -2483,8 +2583,45 @@ class ReestablishmentFlowAnalyzer:
         return "Records: " + ", ".join(parts)
 
 
+def confirm_rrc_without_du_xer(S: ProcedureSession, res: MessageResult) -> bool:
+    """Chỉ đọc các mốc CU-CP trực tiếp khi DU không in XER. Không suy ra IE 47, ACK hay DRB."""
+    c = S.ctx
+    if (c.cu_ue_id is None or "du_sctp_line" not in res.details or len(res.missing) != 1
+            or S.az.has_asn1_debug(S.du_new)):
+        return False
+    # S.find cắt tại Request tiếp theo. Giới hạn thêm theo lần gửi tới chính UE này.
+    ident = rf'UE ID {c.cu_ue_id} RNTI {rx_hex(c.new_rnti)}\)'
+    start = max(e.rec.mono for e in res.ev("SEND"))
+    rrc = S.find(C, rf'\[UL\] \(cellID (\w+), {ident} Received RRCReestablishmentComplete\b', start)
+    if not rrc:
+        return False
+    cell = rf'\(cellID {rrc.g(1)}, {ident}'
+    gen = S.find(C, rf'\[DL\] {cell} Generate RRCReconfiguration after re-establishment '
+                    rf'\(bytes \d+, xid (\d+)\)', rrc.t)
+    if not gen:
+        return False
+    cfg = S.find(C, rf'\[UL\] {cell} Received RRCReconfigurationComplete\b', gen.t)
+    if not cfg or S.find(C, rf'\[DL\] {cell} Generate RRCReconfiguration \(bytes', rrc.t, cfg.t):
+        return False
+    # OAI ghi Received trước khi chạy handle_rrcReconfigurationComplete và kiểm transaction.
+    if any(S.find(C, pattern, gen.t, cfg.t + 0.5) for kind, _, pattern, _, _ in GNB_ERRORS[52] if kind == "STOP"):
+        return False
+    for lo, hi, name, xid in ((start, rrc.t, "rrcReestablishmentComplete", c.xid_reest),
+                              (gen.t, cfg.t, "rrcReconfigurationComplete", int(gen.g(1)))):
+        xer = S.find_xer(C, lo, hi, root="UL-DCCH-Message", rrc_msg=name, last=True)
+        if xer and xer.xer.xid is not None and xid is not None and xer.xer.xid != xid:
+            return False
+    c.mark("t_rrc", rrc.t)
+    c.mark("t_cfg", cfg.t)
+    S.context_notes.extend([("CU-CP nhận RRCReestablishmentComplete", rrc),
+                            ("CU-CP tạo RRCReconfiguration sau re-establishment", gen),
+                            ("CU-CP nhận RRCReconfigurationComplete", cfg)])
+    return True
+
+
 def evaluate_session(S: ProcedureSession):
     halted: Optional[MessageResult] = None
+    e1_blocked = False
     S.pick_dus()
     for md in CALL_FLOW_MESSAGES:
         res = MessageResult(md)
@@ -2495,14 +2632,28 @@ def evaluate_session(S: ProcedureSession):
         if why:
             res.skip(why)
             continue
+        if md.msg_id == 48 and halted and 45 <= halted.msg_def.msg_id <= 47 and halted.outcome != Outcome.ANALYSIS_ERROR:
+            # OAI gửi RRCReconfiguration song song với xử lý E1.
+            e1_blocked = True
+            halted = None
+        if md.msg_id >= 56 and (e1_blocked or "late_ms" in S.r(45).details):
+            res.reason = "E1 thiếu hoặc đến muộn, không thể ghép chắc chắn gói DRB qua thời gian gián đoạn"
+            continue
         if halted is not None:
             res.reason = f"dừng sau #{halted.msg_def.msg_id}"
             continue
         try:
             md.handler(S, res)
             check_gnb_errors(S, res)
+            if res.status == FlowStatus.NOT_ANALYZED and res.missing:
+                if md.msg_id == 25 and confirm_rrc_without_du_xer(S, res):
+                    res.outcome = Outcome.RRC_CONFIRMED
+                if md.msg_id == 57 and res.details.get("no_gtpu_debug") and res.ev("RECV"):
+                    # DU RLC (#56) và CU-UP có đúng TEID + số byte. Vẫn kiểm PDCP (#58)
+                    # từ mốc CU-UP nhận, không điền thay bằng chứng gửi còn thiếu.
+                    res.outcome = Outcome.RRC_CONFIRMED
         except Exception as exc:  # lỗi tool không được che thành kết luận nghiệp vụ
-            res.block(f"lỗi tool khi phân tích: {type(exc).__name__}: {exc}")
+            res.block(f"lỗi tool khi phân tích: {type(exc).__name__}: {exc}", outcome=Outcome.ANALYSIS_ERROR)
         res.missing = [(role, label, S.real(src)) for role, label, src in res.missing]
         if res.status == FlowStatus.NOT_ANALYZED:
             if res.missing:
@@ -2510,7 +2661,10 @@ def evaluate_session(S: ProcedureSession):
                 t0 = S.t_ref if S.t_ref else None
                 last_t = max((S.rt(i) or 0) for i in range(1, md.msg_id)) if md.msg_id > 1 else t0
                 gap = max(INCOMPLETE_GAP, SETTLE_MIN.get(md.msg_id, 0.0) if S.anchor is None else 0.0)
-                if all(S.log_ended(s, last_t, gap) for s in srcs):
+                if res.outcome == Outcome.RRC_CONFIRMED:
+                    res.status = FlowStatus.INCOMPLETE
+                    res.reason = "Chưa kiểm chứng được " + res.missing[0][1]
+                elif all(S.log_ended(s, last_t, gap) for s in srcs):
                     res.status = FlowStatus.INCOMPLETE
                     res.reason = "log kết thúc trước khi thấy: " + "; ".join(f"[{m[0]}] {m[1]}" for m in res.missing)
                 else:
@@ -2529,6 +2683,8 @@ def evaluate_session(S: ProcedureSession):
                         res.warnings.append(f"thứ tự thời gian: gửi {min(sends):.6f} sau nhận {max(recvs):.6f}")
                     res.status = FlowStatus.WARN if res.warnings else FlowStatus.SUCCESS
         if res.status in (FlowStatus.BLOCKED, FlowStatus.INCOMPLETE):
+            if md.msg_id == 57 and res.outcome == Outcome.RRC_CONFIRMED:
+                continue
             halted = res
     classify_cell_change(S)
     annotate_replies(S)
@@ -2634,9 +2790,11 @@ def finalize_session(S: ProcedureSession):
             step.status = StepStatus.WARN
         else:
             step.status = StepStatus.PASS
-    blocked = next((r for r in S.results if r.status == FlowStatus.BLOCKED), None)
-    incomplete = next((r for r in S.results if r.status == FlowStatus.INCOMPLETE), None)
-    S.blocked_at = blocked or incomplete
+    error = next((r for r in S.results if r.outcome == Outcome.ANALYSIS_ERROR), None)
+    blocked = error or next((r for r in S.results if r.status == FlowStatus.BLOCKED), None)
+    gap = next((r for r in S.results if r.outcome == Outcome.RRC_CONFIRMED), None)
+    incomplete = next((r for r in S.results if r.status == FlowStatus.INCOMPLETE and r is not gap), None)
+    S.blocked_at = blocked or incomplete or gap
     if blocked is not None:
         step = S.get_step_for_msg(blocked.msg_def.msg_id)
         S.outcome = blocked.outcome or Outcome.FAILED
@@ -2647,9 +2805,16 @@ def finalize_session(S: ProcedureSession):
     elif incomplete is not None:
         S.outcome = Outcome.INCOMPLETE
         S.outcome_reason = f"#{incomplete.msg_def.msg_id} {incomplete.name}: {incomplete.reason}"
+    elif gap is not None:
+        S.outcome = Outcome.RRC_CONFIRMED
+        S.outcome_reason = (f"CU-CP đã nhận cả hai Complete. Thiếu log debug ở #{gap.msg_def.msg_id}. "
+                            f"{gap.reason}.")
     elif S.mode == "fallback":
         S.outcome = Outcome.FALLBACK_RRCSETUP
         S.outcome_reason = S.ctx.fallback_reason or ""
+    elif "late_ms" in S.r(45).details:
+        S.outcome = Outcome.E1_LATE
+        S.outcome_reason = f"#45 CU-UP xử lý muộn sau {S.r(45).details['late_ms']} ms. Chưa xác nhận phục hồi DRB."
     else:
         S.outcome = Outcome.SUCCESS
         nwarn = sum(1 for r in S.results if r.status == FlowStatus.WARN)
@@ -2733,6 +2898,7 @@ class TerminalFlowVisualizer:
     OUTCOME_COLOR = {
         Outcome.SUCCESS: GREEN, Outcome.FALLBACK_RRCSETUP: YELLOW, Outcome.NO_REEST: RED,
         Outcome.DROPPED: RED, Outcome.FAILED: RED, Outcome.INCOMPLETE: DIM,
+        Outcome.ANALYSIS_ERROR: RED, Outcome.E1_LATE: YELLOW, Outcome.RRC_CONFIRMED: YELLOW,
     }
 
     @classmethod
@@ -3055,7 +3221,7 @@ def capture_status(az: "ReestablishmentFlowAnalyzer") -> str:
     """Trạng thái cho vòng thu log của lab.sh. final=1 khi có ít nhất một phiên và mọi phiên đã có kết luận cuối
     (không còn INCOMPLETE). Kết luận "chặn" đã chờ đủ --gap giây nên không bị chốt sớm khi log đang chạy."""
     outs = [s.outcome.value for s in az.sessions]
-    final = bool(outs) and Outcome.INCOMPLETE.value not in outs
+    final = bool(outs) and not {Outcome.INCOMPLETE.value, Outcome.ANALYSIS_ERROR.value}.intersection(outs)
     return f"sessions={len(outs)} final={int(final)} outcomes={','.join(outs) or '-'}"
 
 

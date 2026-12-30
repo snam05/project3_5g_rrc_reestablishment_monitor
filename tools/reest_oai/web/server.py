@@ -33,25 +33,23 @@ from urllib.parse import parse_qs, unquote, urlparse
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import reest_oai as ro  # noqa: E402
+from run_info import capture_metadata, cpu_set, fade_dir, parse_params, ping_stats, read, run_status  # noqa: E402
 
 STATIC = HERE / "static"
 STATIC_TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
                 ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml"}
 RUN_NAME = re.compile(r'^[\w.-]+$')
 RUN_STAMP = re.compile(r'^(\d{8}T\d{6}Z)-(.+)$')
-EXTRA_FILES = ("params.txt", "versions.txt", "summary.txt", "action.txt", "fade.txt")
+EXTRA_FILES = ("params.txt", "versions.txt", "action.txt", "fade.txt", "fade-cause.txt", "fade2.txt")
+WEB_INPUTS = set(EXTRA_FILES) | set(ro.LOG_FILES.values()) | {"gnb.log", "ping.txt"}
 MAX_EXCERPT = 600
 # Loại run cũ đã bỏ khỏi catalog() của lab.sh, vẫn còn thư mục trong lab/runs.
 LEGACY_KINDS = {
     "sc-fallback-t311": ("Fallback, fade 3 s", "fade 3 s; khi UE bắt đầu re-establish, CU-CP \"rrc ctx_rel_req\""),
     "ft-no-drb": ("Thử: UE không còn DRB", "CU-CP \"ci pdu_session_release 1\" rồi DU \"ci force_reestab\" (đã bỏ)"),
 }
-
-
-# Loại run chỉ fade đường lên; run khác có fade thì fade theo fade_ul trong params.txt.
-UL_ONLY = {"sc-ul-only"}
 # Log của fade.py trong thư mục run; fade-cause.txt: fade gây sự cố của fault msg4-fb (fade.txt là fade đúng lúc).
-FADE_LOGS = ("fade.txt", "fade-cause.txt")
+FADE_LOGS = ("fade.txt", "fade-cause.txt", "fade2.txt")
 LOSS_DB_DEFAULT = 65.0  # thay bằng LOSS_DB đọc từ lab.sh nếu đọc được
 
 
@@ -105,22 +103,8 @@ def run_kind(kinds: dict, label: str, p: dict):
         loss = p.get("loss_db")
         if loss is not None and _num(loss) != LOSS_DB_DEFAULT:
             how += f", {show('loss_db', loss)} dB"
-        return "RLF do fade", how
+        return "Thử suy hao kênh", how
     return kinds.get(label, (label, ""))
-
-
-def fade_dir(label: str, p: dict, fade_log: str):
-    """Chiều fade của run: "both", "dl", "ul" hoặc None (không fade). Run trước 4/12 không có fade_ul: chỉ đường xuống.
-
-    Có fade hay không xét theo chính run: fade_log (các file FADE_LOGS) có dòng "ploss=" mà fade.py in mỗi khi đổi path
-    loss. Không xét theo loại run: loại cũ ft-no-drb có run fade (20261203T175240Z), có run không; fault mà dòng log
-    kích hoạt không tới thì fade.py thoát, không fade. Không có params.txt (baseline, thư mục không do
-    rlf/scenario/fault tạo): None. Mọi run gây sự cố đều có params.txt."""
-    if not p or "ploss=" not in fade_log:
-        return None
-    if label in UL_ONLY:
-        return "ul"
-    return "both" if p.get("fade_ul") == "1" else "dl"
 
 
 # ==================================================================================================
@@ -187,13 +171,6 @@ def session_summary(s: dict) -> dict:
             "cfg_ms": m.get("cfg_recovery_ms = t_cfg - t_req"), "drb_ms": m.get("drb_recovery_ms = t_drb - t_req")}
 
 
-def parse_params(text: str) -> dict:
-    out = {}
-    for tok in re.findall(r'(\w+)=(\S+)', text):
-        out.setdefault(tok[0], tok[1])
-    return out
-
-
 # ==================================================================================================
 # Kho run (cache theo mtime của các file log)
 # ==================================================================================================
@@ -209,7 +186,16 @@ class RunStore:
     def names(self):
         if not self.root.is_dir():
             return []
-        return sorted((p.name for p in self.root.iterdir() if p.is_dir() and RUN_NAME.match(p.name)), reverse=True)
+        return sorted((p.name for p in self.root.iterdir() if p.is_dir() and not p.is_symlink()
+                       and not p.name.startswith(".") and RUN_NAME.match(p.name)), reverse=True)
+
+    def preload(self):
+        """Phân tích từng thư mục khi khởi động, trước khi nhận yêu cầu HTTP đầu tiên."""
+        for name in self.names():
+            try:
+                self.get(name)
+            except (OSError, ValueError, KeyError) as exc:
+                sys.stderr.write(f"không nạp được {name}: {exc}\n")
 
     def path(self, name: str) -> Path:
         if not RUN_NAME.match(name) or name in (".", ".."):
@@ -220,7 +206,12 @@ class RunStore:
         return p
 
     def signature(self, d: Path):
-        return tuple((f.name, f.stat().st_mtime_ns, f.stat().st_size) for f in sorted(d.iterdir()) if f.is_file())
+        files = []
+        for f in sorted(d.iterdir()):
+            if f.name in WEB_INPUTS and f.is_file():
+                stat = f.stat()
+                files.append((f.name, stat.st_mtime_ns, stat.st_size))
+        return tuple(files)
 
     def dir_signature(self):
         if not self.root.is_dir():
@@ -249,20 +240,28 @@ class RunStore:
             day, clock = local.strftime("%d/%m/%Y"), local.strftime("%H:%M:%S")
         info = {"name": name, "stamp": m.group(1) if m else None, "day": day, "time": clock,
                 "label": m.group(2) if m else name,
-                "files": sorted(f.name for f in d.iterdir() if f.is_file()), "extra": {}, "params": {},
+                "files": sorted(f.name for f in d.iterdir() if f.name in WEB_INPUTS and f.is_file()),
+                "extra": {}, "params": {},
                 "error": None, "notes": [], "stats": None, "sessions": [], "analyzed_at": time.time(),
                 "capturing": False}
         for f in EXTRA_FILES:
             p = d / f
             if p.is_file():
-                info["extra"][f] = p.read_text(errors="replace")[:20000]
+                raw = p.read_text(errors="replace")[:20000]
+                info["extra"][f] = capture_metadata(raw) if f == "params.txt" else raw
         info["params"] = parse_params(info["extra"].get("params.txt", ""))
         info["title"], info["how"] = run_kind(self.kinds, info["label"], info["params"])
-        fade_log = "".join((d / f).read_text(errors="replace") for f in FADE_LOGS if (d / f).is_file())
+        fade_log = "".join(info["extra"].get(f, "") for f in FADE_LOGS)
         info["fade"] = fade_dir(info["label"], info["params"], fade_log)
-        if "trigger" in info["params"] and "until" not in info["params"]:
+        p = info["params"]
+        info["status"] = run_status(p)
+        info["cpuset"], info["cpu_source"] = cpu_set(parse_params(info["extra"].get("versions.txt", "")))
+        if info["status"] == "CAPTURING":
             # lab.sh ghi until= khi chép log xong; trước đó thư mục run chỉ có params.txt, ping.txt.
             info["capturing"] = True
+            return info
+        info["ping"] = ping_stats(read(d / "ping.txt"), p)
+        if info["status"] == "PREFLIGHT_FAILED" or (info["status"] == "ABORTED" and "trigger" not in p):
             return info
         args = SimpleNamespace(run_dir=str(d), du=None, du2=None, cucp=None, cuup=None)
         try:
@@ -277,6 +276,9 @@ class RunStore:
             info["error"] = f"lỗi khi phân tích: {type(exc).__name__}: {exc}"
             return info
         info["notes"] = az.notes
+        info["status"] = run_status(p, az)
+        if az.self_recoveries:
+            info["notes"].append(f"DU ghi nhận {az.self_recoveries} đợt UL failure tự hồi bằng RA C-RNTI.")
         info["stats"] = {ro.LOG_FILES[s]: len(az.records[s]) for s in ro.Source if s in az.records}
         info["sessions"] = [session_dict(s) for s in az.sessions]
         return info
@@ -284,7 +286,7 @@ class RunStore:
     def summary(self, name: str) -> dict:
         r = self.get(name)
         return {k: r[k] for k in ("name", "stamp", "day", "time", "label", "title", "how", "fade", "params", "error",
-                                  "capturing")} | {
+                                  "capturing", "status", "cpuset", "cpu_source")} | {
             "sessions": [session_summary(s) for s in r["sessions"]]}
 
     def excerpt(self, name: str, fname: str, line: int, end: int, before: int = 6, after: int = 30) -> dict:
@@ -424,20 +426,13 @@ def main(argv=None):
     store = RunStore(Path(args.runs), load_kinds(HERE.parents[2] / "lab" / "lab.sh"))
     Handler.store = store
 
-    def warm():
-        for n in store.names():
-            try:
-                store.get(n)
-            except Exception as exc:  # chỉ làm nóng cache; lỗi sẽ hiện khi mở run
-                sys.stderr.write(f"phân tích {n} lỗi: {exc}\n")
-
+    store.preload()
     hosts = list(dict.fromkeys(args.host or ["127.0.0.1"]))
     servers = []
     for host in hosts:
         httpd = ThreadingHTTPServer((host, args.port), Handler)
         httpd.daemon_threads = True
         servers.append(httpd)
-    threading.Thread(target=warm, daemon=True).start()
     print(f"reest_oai tz: {tz_name} ({ro.tz_abbr()})", flush=True)
     for httpd in servers:
         print(f"reest_oai web: http://{httpd.server_address[0]}:{args.port}/  (runs: {store.root})", flush=True)

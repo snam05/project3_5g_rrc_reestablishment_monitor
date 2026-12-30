@@ -2,6 +2,18 @@
 
 Toàn bộ bối cảnh dự án tính đến 25/11/2026, để Claude Code (local) đọc và hỏi đáp tiếp. Cập nhật file này sau mỗi thay đổi đáng kể.
 
+## Cập nhật 29/12/2026
+
+- Thêm [kiểm chứng trên terminal](README.md#đối-chiếu-gnb-với-ue-trên-terminal) qua `lab/lab.sh validate [tên-lượt] [--issues]`. Chỉ lệnh này chạy bộ đọc UE độc lập để đối chiếu với kết luận gNB. Lượt mới không ghi `summary.txt` hoặc `last_check`. Các file lịch sử giữ nguyên. Mỗi lần `web start` nạp lại mã và phân tích lại toàn bộ lượt trong RAM, kể cả khi web đang chạy.
+- Đối chiếu 138 thư mục ban đầu, 134 lượt đủ điều kiện. Trong 137 lượt split có đúng hai phiên đổi kết luận từ FAILED sang RRC_CONFIRMED. Ở `20261130T103204Z-rlf-split` thiếu XER phía DU tại #25 nhưng CU-CP nhận đủ hai Complete. Ở `20261202T134134Z-rlf-split` thiếu debug GTP-U phía DU tại #57, CU-UP vẫn có log nhận đúng TEID, kích thước và giao DRB. Giữ nguyên mọi mốc đo của 69 phiên SUCCESS cũ. Hai phiên thiếu debug vẫn hiện khi chạy `validate --issues`.
+- Chạy thật 29/12 với OAI 2026.w47, cpuset 1–3, tham số mặc định từng kịch bản. Đủ 18 lệnh gồm `rlf 2`, 11 scenario và 6 fault. Có 24 thư mục mới, 21 lượt hợp lệ kể cả các lần lặp, 1 lỗi ping trước khi gây sự cố và 2 lỗi kích hoạt du-lost. Có 30 phiên gNB, ghép 27/27 Request. UE thử lại trước Msg3 hai lần ở ul-only. Lượt rel-old-du phát sinh thêm phiên do UE chạm giới hạn phát lại RLC của DRB 1. Cả hai lượt msg4 dừng ở #32 vì DU đã nhận ACK. Hai lượt no-reconf lần lượt dừng ở #56 và #50. Không dùng tên kịch bản làm nhãn chuẩn.
+- Hai lượt du-lost lỗi có lệnh release tới sau lúc đổi RNTI, DU dừng do segmentation fault. Server telnet OAI chỉ xử lý một client mỗi lần. `lab/fade.py` giờ đọc RNTI từ stdin và kiểm tra, release ngay trên kết nối điều khiển fade của DU. Lượt `20261229T154723Z-sc-du-lost` có trigger_rc=0, DU bỏ UE Context Modification vì chỉ một LCID (`du.log:1104`, #36), ping mất đến cuối lượt. Sau khi chốt log, trong lúc dừng lab, DU có assertion `rb != NULL` và mã thoát 134. Chưa sửa OAI.
+- Toàn bộ 162 thư mục có 155 lượt hợp lệ, 131 phiên gNB, 129 lần UE khởi tạo. Ghép được 120/120 Request. Cả 87 phiên SUCCESS và 5 fallback khớp các mốc quan sát được ở UE. Đối chiếu cho 116 MATCH, 44 PARTIAL, 13 PEER_DIFFERENCE và 0 REVIEW, MISMATCH hoặc INCONCLUSIVE trong mẫu hợp lệ. Không dùng tỷ lệ ghép để suy ra độ chính xác của bản tin nội bộ gNB.
+
+- Giữ nguyên OAI 2026.w47, cấu hình Compose và cách đo thời gian. Thêm [thống kê và CSV](README.md#phân-tích-các-lượt-đã-thu) qua `lab/lab.sh stats`. Web và thống kê dùng chung cách phân loại lượt, đo ping cuối lượt và nhận diện nguồn thông tin CPU.
+- Phân tích lại 137 lượt split, 105 phiên. Sửa bằng chứng SRB1 ở 7 phiên, giữ nguyên các mốc đo của 69 phiên SUCCESS. Đã xử lý vấn đề E1 còn mở ở ghi chép 4/12. Năm phiên `e1-pause` có bằng chứng CU-UP xử lý muộn, nay ghi `E1_LATE`, có CFG và để trống DRB. Cửa sổ ghép 1 giây do công cụ đặt.
+- Đã kiểm tra trên log lưu, Chromium, Docker giả lập và lab Docker thật. Quan sát được ping ban đầu, CPU trong `versions.txt`, thời điểm hành động thứ hai và unpause CU-UP. Chưa chủ động thử ngắt giữa lúc fade hoặc tranh khóa trên lab đang chạy.
+
 ## 1. Đề tài
 
 - Project 3, IT2 HUST. Người làm: Nam. Hạn bàn giao **21/12/2026**.

@@ -9,6 +9,14 @@ const OUTCOME = {
   DROPPED: ["CU-CP bỏ yêu cầu", "fail"],
   FAILED: ["Thất bại", "fail"],
   INCOMPLETE: ["Chưa đủ log", "inc"],
+  E1_LATE: ["E1 đến muộn", "warn"],
+  RRC_CONFIRMED: ["RRC hoàn tất, thiếu log gNB", "warn"],
+  ANALYSIS_ERROR: ["Lỗi phân tích", "fail"],
+  ABORTED: ["Dừng giữa chừng", "skip"],
+  TRIGGER_ERROR: ["Lỗi gây sự cố", "fail"],
+  PREFLIGHT_FAILED: ["Ping ban đầu lỗi", "skip"],
+  UL_SELF_RECOVERY: ["UL tự hồi", "ok"],
+  NO_UL_FAILURE: ["Chưa thấy UL failure", "skip"],
   PROCESSING: ["Đang xử lý", "proc"],
 };
 const MSG = {
@@ -144,11 +152,11 @@ async function loadRuns() {
 
 function runOutcome(r) {
   if (r.capturing) return ["Đang thu log", "proc"];
-  // lab.sh dừng giữa chừng trước khi có phiên: log chưa đủ để nói là không re-establish
-  if (r.params?.stop === "aborted" && !r.sessions.length) return ["Dừng giữa chừng", "skip"];
+  if (r.params?.stop === "aborted") return OUTCOME.ABORTED;
+  if (r.status && OUTCOME[r.status]) return OUTCOME[r.status];
   if (r.error) return ["Lỗi phân tích", "skip"];
   if (!r.sessions.length) return [OUTCOME.NO_REESTABLISHMENT[0], "skip"];
-  const order = ["PROCESSING", "FAILED", "DROPPED", "NO_REESTABLISHMENT", "INCOMPLETE", "FALLBACK_RRCSETUP", "SUCCESS"];
+  const order = ["PROCESSING", "ANALYSIS_ERROR", "FAILED", "DROPPED", "NO_REESTABLISHMENT", "INCOMPLETE", "E1_LATE", "RRC_CONFIRMED", "FALLBACK_RRCSETUP", "SUCCESS"];
   const worst = order.find((o) => r.sessions.some((s) => s.outcome === o)) || r.sessions[0].outcome;
   return OUTCOME[worst] || [worst, "skip"];
 }
@@ -168,7 +176,8 @@ function renderRunList() {
     shown++;
     const day = r.day || "Không rõ ngày";
     if (day !== lastDay) { html += `<p class="run-day">${esc(day)}</p>`; lastDay = day; }
-    const extra = [cells.join(", "), r.sessions.length > 1 ? `${r.sessions.length} phiên` : ""].filter(Boolean).join(", ");
+    const extra = [cells.join(", "), r.sessions.length > 1 ? `${r.sessions.length} phiên` : "",
+      r.params?.timers_overlay || r.params?.du_t310_ms || r.params?.du_n310 ? "timer tùy chỉnh" : ""].filter(Boolean).join(", ");
     html += `<button class="run-item s-${ocls}" data-run="${esc(r.name)}" aria-current="${r.name === state.runName}">
       <span class="name">${wrapName(runTitle(r))}</span><span class="time">${esc(r.time || "")}</span>
       <span class="res"><b>${esc(olabel)}</b>${extra ? ` ${esc(extra)}` : ""}</span></button>`;
@@ -228,6 +237,10 @@ function renderRun(keepScroll) {
   // Dòng phụ: cách gây (catalog() của lab.sh), giờ, DU, chiều fade (điều kiện lab đi kèm số đo), tên thư mục run.
   const du = p.serving_du ? `${p.serving_du}${p.target_du ? ` → ${p.target_du}` : ""}` : "";
   const bits = [`${r.day || ""} ${r.time || ""}`, du, FADE[r.fade] || ""].filter((b) => b.trim()).map(esc);
+  if (r.cpuset) bits.push(`CPU ${esc(r.cpuset)} (${r.cpu_source === "docker" ? "Docker" : "biến môi trường"})`);
+  if (p.du_t310_ms) bits.push(`T310 ${esc(p.du_t310_ms)} ms`);
+  if (p.du_n310) bits.push(`N310 ${esc(p.du_n310)}`);
+  if (p.timers_overlay) bits.push(esc(p.timers_overlay));
   bits.push(`<code>${esc(r.name)}</code>`);
   $("run-meta").innerHTML = (r.how ? `<span class="how">${esc(r.how)}</span>` : "")
     + `<span class="when">${bits.join(" · ")}</span>`;
@@ -236,11 +249,23 @@ function renderRun(keepScroll) {
     : "";
 
   let notes = "";
-  if (r.capturing) notes += `<p>lab.sh đang thu log (từ ${esc(localClock(p.since))}), kết quả hiện khi thu xong.</p>`;
+  if (r.status === "PREFLIGHT_FAILED") notes += "<p>Chưa nhận được ping ban đầu. Lab dừng trước khi gây sự cố.</p>";
+  if (r.status === "TRIGGER_ERROR") notes += `<p>Gây sự cố lỗi (mã ${esc(p.trigger_rc)}). Lượt này bị loại khỏi thống kê.</p>`;
+  if (r.status === "ANALYSIS_ERROR") notes += "<p>Lỗi công cụ phân tích. Lượt này bị loại khỏi thống kê.</p>";
+  if (r.status === "NO_UL_FAILURE") notes += "<p>Không thấy UL failure hoặc yêu cầu re-establishment trong cửa sổ thu.</p>";
+  if (r.ping?.transmitted != null) {
+    const q = r.ping;
+    const before = q.replies_before == null ? "" : ` · phản hồi trước/sau trigger ${q.replies_before}/${q.replies_after}`;
+    const gap = q.max_gap_ms == null ? "" : ` · khoảng lớn nhất giữa hai phản hồi ${(q.max_gap_ms / 1000).toFixed(3)} s`;
+    notes += `<p>Ping nhận ${q.replies}/${q.transmitted} · mất ${q.packet_loss_percent}%${before}${gap}.</p>`;
+    if (q.ping_recovered === false) notes += `<p><strong>Chưa thấy ping phục hồi.</strong> ${q.trailing_unanswered} gói cuối chưa có phản hồi, khoảng ${(q.trailing_outage_ms / 1000).toFixed(3)} s từ phản hồi cuối tới lúc dừng.</p>`;
+    if (q.ping_recovered === true) notes += "<p>Đã thấy phản hồi ping sau khoảng mất gói.</p>";
+  }
+  if (r.capturing && !p.trigger) notes += "<p>Lab đang kiểm tra ping trước khi gây sự cố.</p>";
+  else if (r.capturing) notes += `<p>lab.sh đang thu log (từ ${esc(localClock(p.since))}), kết quả hiện khi thu xong.</p>`;
   if (p.stop === "aborted") notes += `<p>lab.sh dừng giữa chừng (lỗi hoặc Ctrl-C, mã ${esc(p.rc ?? "?")}); log chép tới lúc dừng, có thể chưa đủ.</p>`;
   if (p.stop === "max") notes += `<p>Dừng thu log sau ${esc(p.capture_max)} s; phiên chưa có kết luận lúc đó ghi là Chưa đủ log.</p>`;
   if (r.notes?.length) notes += r.notes.map((n) => `<p>${esc(n)}</p>`).join("");
-  if (!r.error && !r.capturing && !r.sessions.length && p.stop !== "aborted") notes += `<p>CU-CP không nhận RRCReestablishmentRequest nào, DU không có UL failure nào mà UE không tự hồi.</p>`;
   $("run-notes").innerHTML = (r.error ? `<div class="notice error"><p>${esc(r.error)}</p></div>` : "")
     + (notes ? `<div class="notice">${notes}</div>` : "");
 
@@ -276,6 +301,7 @@ function missingText(list) {
 }
 function why(S) {
   const b = S.blocked_at != null ? msgOf(S, S.blocked_at) : null;
+  if (S.outcome === "RRC_CONFIRMED") return { head: "", msgs: b ? [b] : [], text: S.reason };
   if (b) {
     const st = stepOf(S, b.step);
     return { head: `Dừng ở bước ${b.step}: ${st ? stepName(st) : ""}`, msgs: [b],
@@ -294,7 +320,7 @@ function renderVerdict(S) {
   const figs = [
     ["RRCReestablishmentComplete", "t_rrc − t_req", since("t_rrc")],
     ["RRCReconfigurationComplete", "cfg_recovery_ms", since("t_cfg")],
-    ["Gói DRB đầu tiên ở CU-UP", "drb_recovery_ms", since("t_drb")],
+    ["PDCP giao DRB cho SDAP tại CU-UP", "drb_recovery_ms", since("t_drb")],
   ];
   const facts = [];
   if (c.old_rnti && c.new_rnti) facts.push(["C-RNTI cũ → mới", `${c.old_rnti} → ${c.new_rnti}`]);
